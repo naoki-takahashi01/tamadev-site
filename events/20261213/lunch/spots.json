@@ -150,6 +150,18 @@
       "lng": 139.4469976,
       "postUrl": null,
       "sourceUrl": "https://vitamallseiseki.jp/shop/%E3%83%A2%E3%82%B9%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC/"
+    },
+    {
+      "id": "tokuichiban",
+      "name": "北海道ラーメン 特一番",
+      "searchName": "特一番",
+      "category": "ラーメン",
+      "description": "聖蹟桜ヶ丘駅近くの老舗ラーメン店。コーンたっぷりのバターコーンらーめんで、寒い季節に温まります🌽🍜",
+      "address": "東京都多摩市関戸1-11-5",
+      "lat": 35.65027715,
+      "lng": 139.44792788,
+      "postUrl": null,
+      "sourceUrl": "https://seiseki-s.com/htm/shop/detail.asp?id=c005"
     }
   ]
 }
