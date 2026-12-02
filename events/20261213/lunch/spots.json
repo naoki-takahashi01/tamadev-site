@@ -162,6 +162,18 @@
       "lng": 139.44792788,
       "postUrl": null,
       "sourceUrl": "https://seiseki-s.com/htm/shop/detail.asp?id=c005"
+    },
+    {
+      "id": "yakiniku-kaja",
+      "name": "焼肉 カジャ",
+      "searchName": "カジャ",
+      "category": "焼肉・韓国料理",
+      "description": "焼肉だけでなくランチの定食もおすすめ。甘辛いタレが絡んだヤンニョムチキン定食がおいしい！🍗",
+      "address": "東京都多摩市関戸2-39-9",
+      "lat": 35.6501078,
+      "lng": 139.4487112,
+      "postUrl": null,
+      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13257064/"
     }
   ]
 }
