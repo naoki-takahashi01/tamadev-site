@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:58:53.642Z",
+  "generatedAt": "2026-12-05T03:01:30.484Z",
   "scope": "多摩.devと東京都多摩地域に関する公開情報",
   "community": {
     "name": "多摩.dev",
@@ -175,6 +175,16 @@
       "startDate": "2027-02-10T19:00:00+09:00",
       "venue": "調布市文化会館たづくり 映像シアター（調布）",
       "url": "https://tamadev.jp/events/20270210/",
+      "connpassUrl": ""
+    },
+    {
+      "id": "event-20270313",
+      "type": "event",
+      "name": "多摩.dev #7.5 河川敷LT＆ゆるもく会",
+      "date": "2027-03-13",
+      "startDate": "2027-03-13T10:00:00+09:00",
+      "venue": "せいせきカワマチ（多摩川河川敷芝生広場） 聖蹟桜ヶ丘駅から徒歩約6分",
+      "url": "https://tamadev.jp/events/20270313/",
       "connpassUrl": ""
     }
   ],
