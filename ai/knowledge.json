@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:04:40.924Z",
+  "generatedAt": "2026-12-05T02:50:30.259Z",
   "scope": "多摩.devと東京都多摩地域に関する公開情報",
   "community": {
     "name": "多摩.dev",
@@ -166,6 +166,16 @@
       "venue": "多摩市民館 第1会議室",
       "url": "https://tamadev.jp/events/20270123/",
       "connpassUrl": "https://tamadev.connpass.com/event/413963/"
+    },
+    {
+      "id": "event-20270210",
+      "type": "event",
+      "name": "多摩.dev #7 人見知りする人させない人ナイト",
+      "date": "2027-02-10",
+      "startDate": "2027-02-10T19:00:00+09:00",
+      "venue": "調布市文化会館たづくり 映像シアター（調布） ※会場調整中",
+      "url": "https://tamadev.jp/events/20270210/",
+      "connpassUrl": ""
     }
   ],
   "talks": [
