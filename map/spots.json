@@ -1,5 +1,18 @@
 [
   {
+    "id": "1579025641582502010",
+    "name": "Brasserie BASEL（ブラッスリーバーゼル）",
+    "type": "shop",
+    "genre": "コーヒー",
+    "area": "八王子市",
+    "position": [
+      35.6574607,
+      139.3425729
+    ],
+    "sourceUrl": "https://hachioji.mypl.net/shop/00000338286/",
+    "revision": "2026-12-06T06:44:09.831000+00:00:v30"
+  },
+  {
     "id": "1571037777989210153",
     "name": "logi",
     "type": "shop",
