@@ -186,6 +186,19 @@
       "lng": 139.44740834,
       "postUrl": null,
       "sourceUrl": "https://mansyu.co.jp/shop/"
+    },
+    {
+      "id": "freshness-seiseki",
+      "name": "フレッシュネスバーガー聖蹟桜ヶ丘店",
+      "searchName": "フレッシュネスバーガー",
+      "category": "ハンバーガー・カフェ",
+      "description": "駅前のA館1階。ランチにハンバーガーを楽しむのも、16時からの「フレバル」でひと休みするのもおすすめ。喫煙専用室もあります🍔",
+      "address": "東京都多摩市関戸1-11-1 京王聖蹟桜ヶ丘SC A館1F",
+      "lat": 35.65060234,
+      "lng": 139.44740663,
+      "postUrl": null,
+      "articleUrl": "https://kikurine.surge.sh/1796640883744/",
+      "sourceUrl": "https://search.freshnessburger.co.jp/detail/3031010/"
     }
   ]
 }
