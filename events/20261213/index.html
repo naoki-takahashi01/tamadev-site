@@ -1555,22 +1555,12 @@
   }
 
   /*
-   * ピンの重複回避。
-   *
-   * 【今回の修正】
-   * 以前は近くに他のピンがあるだけで
-   * 位置を大きく移動させていた。
-   *
-   * 新しい処理では、同じ建物のマーカーだけを
-   * 画面上で最大42px程度離して配置する。
-   *
-   * 異なる建物のマーカーは本来の位置のまま。
-   * ジャサナなどが遠くへ移動する問題を防ぐ。
+   * 同じ建物のピンのみ表示位置を調整する。
+   * 異なる建物のピンは座標どおりに表示する。
    */
   function positionPins() {
     const groups = new Map();
 
-    // 同じ建物のマーカーをまとめる
     for (const entry of markerEntries) {
       if (!groups.has(entry.building)) {
         groups.set(entry.building, []);
@@ -1580,7 +1570,6 @@
     }
 
     for (const group of groups.values()) {
-      // 1つだけなら必ず元の位置に戻す
       if (group.length === 1) {
         group[0].marker.setLatLng(group[0].origin);
         continue;
@@ -1594,7 +1583,7 @@
         entry => entry.kind !== "venue"
       );
 
-      // カンファレンス会場は元の正確な場所に置く
+      // カンファレンス会場のピンは元の座標を優先
       for (const venue of venues) {
         venue.marker.setLatLng(venue.origin);
       }
@@ -1602,19 +1591,8 @@
       let offsets;
 
       if (venues.length > 0) {
-        /*
-         * 同じ建物に会場がある場合。
-         *
-         * 関戸公民館：中央
-         * 髙木珈琲：左側
-         * れすとなな：右側
-         *
-         * すべてを押せるようにする。
-         */
         if (others.length === 1) {
-          offsets = [
-            [42, 0]
-          ];
+          offsets = [[42, 0]];
         } else {
           offsets = [
             [-42, 0],
@@ -1624,12 +1602,6 @@
           ];
         }
       } else {
-        /*
-         * 飲食店だけが同じ建物にある場合。
-         *
-         * 鳥はな・三九三などは
-         * 元の位置から左右21pxずつ移動する。
-         */
         if (others.length === 2) {
           offsets = [
             [-21, 0],
@@ -1647,12 +1619,8 @@
       }
 
       others.forEach((entry, index) => {
-        // グループが想定数を超えた場合は元の位置を使用
         const offset = offsets[index] || [0, 0];
-
-        const base = map.latLngToLayerPoint(
-          entry.origin
-        );
+        const base = map.latLngToLayerPoint(entry.origin);
 
         const shifted = L.point(
           base.x + offset[0],
@@ -1666,10 +1634,6 @@
     }
   }
 
-  /*
-   * 拡大・縮小、地図サイズの変更時にも再計算。
-   * 元の座標から計算するため、ずれは累積しない。
-   */
   map.on("zoomend resize", positionPins);
 
   function makeIcon(symbol, color) {
@@ -1763,10 +1727,6 @@
     opened.update();
   });
 
-  /*
-   * カードをタップしたとき、
-   * 地図のピンと吹き出しを表示する。
-   */
   function focusMarker(marker, lat, lng) {
     map.setView(
       [lat, lng],
@@ -1784,10 +1744,6 @@
       });
   }
 
-  /*
-   * カード全体のクリック・キーボード操作。
-   * カード内のリンクは通常の動作を優先。
-   */
   function makeCardClickable(article, label, onActivate) {
     article.tabIndex = 0;
     article.setAttribute("role", "button");
@@ -1845,10 +1801,6 @@
     bounds.push(position);
   }
 
-  /*
-   * 懇親会会場。
-   * ランチ営業もあるが、ランチ紹介店舗数には含めない。
-   */
   function addAfterparty(place) {
     if (!place ||
         !Number.isFinite(place.lat) ||
@@ -1934,9 +1886,6 @@
     afterpartyContainer.replaceChildren(article);
   }
 
-  /*
-   * #techtama26lunch の紹介店舗。
-   */
   function addSpot(spot) {
     if (!Number.isFinite(spot.lat) ||
         !Number.isFinite(spot.lng)) {
@@ -1964,15 +1913,22 @@
         .replace(/\s*VITA MALL SEISEKI店$/u, "")
         .replace(/\s*聖蹟桜ヶ丘店$/u, "");
 
+    // 紹介記事がある店舗はX検索より記事リンクを優先
+    const hasArticleUrl =
+      typeof spot.articleUrl === "string" &&
+      /^https:\/\/[^\s]+$/i.test(spot.articleUrl);
+
     const hasPostUrl = isValidPostUrl(spot.postUrl);
 
-    const postUrl = hasPostUrl
-      ? spot.postUrl
-      : xSearchUrl(searchName);
+    const postUrl = hasArticleUrl
+      ? spot.articleUrl
+      : (hasPostUrl ? spot.postUrl : xSearchUrl(searchName));
 
-    const postLabel = hasPostUrl
-      ? "紹介投稿を見る"
-      : "Xで紹介投稿を探す";
+    const postLabel = hasArticleUrl
+      ? "紹介記事を見る"
+      : (hasPostUrl
+          ? "紹介投稿を見る"
+          : "Xで紹介投稿を探す");
 
     const popup = document.createElement("div");
 
@@ -2025,11 +1981,6 @@
     list.append(article);
   }
 
-  /*
-   * データ読み込み。
-   * 会場 → 懇親会 → ランチ店舗の順にピンを登録。
-   * 右側の一覧はHTMLの並び順で表示する。
-   */
   fetch("./lunch/spots.json", {
     cache: "no-cache"
   })
