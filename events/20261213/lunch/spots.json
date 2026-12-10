@@ -199,6 +199,18 @@
       "postUrl": null,
       "articleUrl": "https://kikurine.surge.sh/1796640883744/",
       "sourceUrl": "https://search.freshnessburger.co.jp/detail/3031010/"
+    },
+    {
+      "id": "local-india-seiseki",
+      "name": "ローカルインディア 京王聖蹟桜ヶ丘店",
+      "searchName": "ローカルインディア",
+      "category": "インドカレー・インド料理",
+      "description": "京王SC B館8階のインド料理店。チキンキーマパラグとナンがおいしい！同じフロアには飲食店も多く、ランチにおすすめです🍛",
+      "address": "東京都多摩市関戸1-10-1 京王聖蹟桜ヶ丘SC B館8F",
+      "lat": 35.6516551,
+      "lng": 139.4470788,
+      "postUrl": null,
+      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000100"
     }
   ]
 }
