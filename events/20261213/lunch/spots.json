@@ -1,3 +1,4 @@
+
 {
   "venues": [
     {
@@ -220,6 +221,19 @@
       "postUrl": null,
       "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000100",
       "seats": 58
+    },
+    {
+      "id": "goemon-seiseki",
+      "name": "洋麺屋五右衛門 聖蹟桜ケ丘店",
+      "searchName": "洋麺屋五右衛門",
+      "category": "スパゲッティー・パスタ",
+      "description": "京王SC B館8階のスパゲッティー専門店。たっぷりの粉チーズと濃厚なミートソースが楽しめる「五右衛門伝統のミートソース」がおすすめ！🍝",
+      "address": "東京都多摩市関戸1-10-1 京王聖蹟桜ヶ丘SC B館8F",
+      "lat": 35.6516551,
+      "lng": 139.4470788,
+      "postUrl": null,
+      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000099",
+      "seats": 52
     }
   ]
 }
