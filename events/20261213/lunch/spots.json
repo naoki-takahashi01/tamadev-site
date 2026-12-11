@@ -1,4 +1,3 @@
-
 {
   "venues": [
     {
@@ -45,7 +44,8 @@
       "lat": 35.65060234,
       "lng": 139.44740663,
       "postUrl": null,
-      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000079"
+      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000079",
+      "seats": 46
     },
     {
       "id": "takagi-coffee",
@@ -78,7 +78,8 @@
       "lat": 35.65184375,
       "lng": 139.44592618,
       "postUrl": null,
-      "sourceUrl": "https://square-sc.com/gourmet-search/sankyusan/"
+      "sourceUrl": "https://square-sc.com/gourmet-search/sankyusan/",
+      "seats": 29
     },
     {
       "id": "sushimatsu",
@@ -101,7 +102,8 @@
       "lat": 35.65133569,
       "lng": 139.44980366,
       "postUrl": null,
-      "sourceUrl": "https://tamashi-oka.jp/story/mascot"
+      "sourceUrl": "https://tamashi-oka.jp/story/mascot",
+      "seats": 10
     },
     {
       "id": "uguisu",
@@ -113,7 +115,8 @@
       "lat": 35.65013588,
       "lng": 139.44823314,
       "postUrl": null,
-      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13276418/"
+      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13276418/",
+      "seats": 16
     },
     {
       "id": "resuto-nana",
@@ -137,7 +140,8 @@
       "lat": 35.650478,
       "lng": 139.448645,
       "postUrl": null,
-      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13259905/"
+      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13259905/",
+      "seats": 34
     },
     {
       "id": "mosburger-vita",
@@ -149,7 +153,8 @@
       "lat": 35.6495785,
       "lng": 139.4469976,
       "postUrl": null,
-      "sourceUrl": "https://vitamallseiseki.jp/shop/%E3%83%A2%E3%82%B9%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC/"
+      "sourceUrl": "https://vitamallseiseki.jp/shop/%E3%83%A2%E3%82%B9%E3%83%90%E3%83%BC%E3%82%AC%E3%83%BC/",
+      "seats": 35
     },
     {
       "id": "tokuichiban",
@@ -173,7 +178,8 @@
       "lat": 35.6501078,
       "lng": 139.4487112,
       "postUrl": null,
-      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13257064/"
+      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13257064/",
+      "seats": 50
     },
     {
       "id": "gyoza-mansyu",
@@ -185,7 +191,8 @@
       "lat": 35.65027628,
       "lng": 139.44740834,
       "postUrl": null,
-      "sourceUrl": "https://mansyu.co.jp/shop/"
+      "sourceUrl": "https://mansyu.co.jp/shop/",
+      "seats": 64
     },
     {
       "id": "freshness-seiseki",
@@ -198,7 +205,8 @@
       "lng": 139.44740663,
       "postUrl": null,
       "articleUrl": "https://kikurine.surge.sh/1796640883744/",
-      "sourceUrl": "https://search.freshnessburger.co.jp/detail/3031010/"
+      "sourceUrl": "https://search.freshnessburger.co.jp/detail/3031010/",
+      "seats": 39
     },
     {
       "id": "local-india-seiseki",
@@ -210,7 +218,8 @@
       "lat": 35.6516551,
       "lng": 139.4470788,
       "postUrl": null,
-      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000100"
+      "sourceUrl": "https://www.keio-sc.jp/shop/?cd=000100",
+      "seats": 58
     }
   ]
 }
