@@ -1363,7 +1363,8 @@
     <p class="lunch-note">
       ※ 地図の位置は目安です。
       同じ建物に複数のピンがある場合は、重なりを避けるため表示位置を少しずらしています。<br>
-      ※ 営業時間や提供メニューは、当日の店舗情報をご確認ください。
+      ※ 営業時間や提供メニューは、当日の店舗情報をご確認ください。<br>
+      ※ 席数は公開情報に基づく参考値です。実際の空席状況とは異なります。
     </p>
   </section>
 
@@ -1964,6 +1965,13 @@
       textElement("p", spot.description),
       textElement("p", spot.address)
     );
+
+    // 席数は公開情報で確認できた店舗に限って参考表示する。
+    if (Number.isInteger(spot.seats) && spot.seats > 0) {
+      const seats = textElement("p", `席数：${spot.seats}席`);
+      seats.className = "lunch-seats";
+      article.append(seats);
+    }
 
     const actions = document.createElement("div");
     actions.className = "lunch-actions";
