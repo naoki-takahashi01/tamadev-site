@@ -1,0 +1,82 @@
+import test, {before, mock} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import fs from 'node:fs';
+import worker from './src/index.mjs';
+const db=new DatabaseSync(':memory:');
+db.exec(fs.readFileSync(new URL('./migrations/0001_extension.sql',import.meta.url),'utf8'));
+const issuer='https://tamadev-test.cloudflareaccess.com';
+const aud='example-audience';
+const env={REGISTRATION_OPEN:'true',ACCESS_TEAM_DOMAIN:issuer,ACCESS_AUD:aud,ORGANIZER_EMAIL:'host@example.test',DB:{prepare(sql){
+ const stmt=db.prepare(sql);
+ const bound=(params)=>({
+  all:async()=>({results:stmt.all(...params)}),
+  run:async()=>({meta:{changes:stmt.run(...params).changes}})
+ });
+ return {...bound([]),bind:(...params)=>bound(params)};
+}}};
+const base='https://example.test', day='2026-12-26';
+let owner;
+const algorithm={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+let keys;
+async function token(overrides={}){
+ const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+ const p=b64({alg:'RS256',kid:'key'})+'.'+b64({iss:issuer,aud:[aud],email:env.ORGANIZER_EMAIL,exp:Math.floor(Date.now()/1000)+900,...overrides});
+ const sig=await crypto.subtle.sign({name:algorithm.name},keys.privateKey,new TextEncoder().encode(p));
+ return p+'.'+Buffer.from(sig).toString('base64url');
+}
+before(async()=>{
+ mock.method(Date,'now',()=>Date.parse('2026-12-30T00:00:00Z'));
+ keys=await crypto.subtle.generateKey({...algorithm,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['sign','verify']);
+ const jwk=await crypto.subtle.exportKey('jwk',keys.publicKey);
+ mock.method(globalThis,'fetch',async url=>{assert.equal(url,issuer+'/cdn-cgi/access/certs');return Response.json({keys:[{...jwk,kid:'key'}]})});
+ owner={'Cf-Access-Jwt-Assertion':await token()};
+});
+const get=(path,admin=false)=>worker.fetch(new Request(base+path,{headers:admin?owner:{}}),env);
+const post=(path,data,admin=false,origin=base)=>worker.fetch(new Request(base+path,{method:'POST',headers:{Origin:origin,...(admin?owner:{})},body:new URLSearchParams(data)}),env);
+test('original embed, all seven dates, moderated submit, publish, edit and duplicate handling',async()=>{
+ let r=await get('/'); let html=await r.text();
+ assert.equal(r.status,200);
+ assert.match(html,/adventar\.org\/calendars\/12773\/embed/);
+ assert.equal([...html.matchAll(/datetime="/g)].length,7);
+ assert.match(html,/1\/1（金）/);
+ assert(html.includes('href="/manage"'));
+ assert.equal((await get('/manage')).status,403);
+ const t={day,author:'架空の多摩さん',title:'<年末LT>',url:''};
+ assert.equal((await post('/register',{...t,url:'http://example.test'})).headers.get('Location'),'/?status=invalid#register');
+ assert.equal((await post('/register',t,false,'https://other.example.test')).status,403);
+ assert.equal((await post('/register',t)).headers.get('Location'),'/?status=sent#register');
+ assert.equal((await post('/register',t)).headers.get('Location'),'/?status=taken#register');
+ const b={...t,author:'別の人'};
+ assert.equal((await post('/register',b)).headers.get('Location'),'/?status=sent#register');
+ assert(!(await (await get('/')).text()).includes(t.author));
+ assert((await (await get('/manage',true)).text()).includes(t.author));
+ const id=db.prepare('select id from extension_entries where author=?').get(t.author).id;
+ const id2=db.prepare('select id from extension_entries where author=?').get(b.author).id;
+ assert.equal((await post('/manage/action',{id,action:'approve'})).status,403);
+ assert.equal((await post('/manage/action',{id,action:'approve'},true)).headers.get('Location'),'/manage?status=done');
+ html=await (await get('/')).text();
+ assert(html.includes(t.author));assert(html.includes('&lt;年末LT&gt;'));assert(!html.includes(b.author));
+ assert.equal((await post('/manage/action',{id:id2,action:'approve'},true)).headers.get('Location'),'/manage?status=busy');
+ assert.equal((await post('/manage/edit',{id,...t,url:'https://example.org/story'},true)).headers.get('Location'),'/manage?status=done');
+ assert((await (await get('/')).text()).includes('href="https://example.org/story"'));
+ assert.equal((await post('/manage/action',{id,action:'unpublish'},true)).headers.get('Location'),'/manage?status=done');
+ assert(!(await (await get('/')).text()).includes(t.author));
+});
+
+test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
+ for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){
+   const r=await worker.fetch(new Request(base+'/manage',{headers:{'Cf-Access-Jwt-Assertion':await token(overrides)}}),env);
+   assert.equal(r.status,403);
+ }
+ const forged=new Request(base+'/manage',{headers:{'oai-authenticated-user-id':'owner','oai-authenticated-user-email':env.ORGANIZER_EMAIL}});
+ assert.equal((await worker.fetch(forged,env)).status,403);
+ const req=()=>new Request(base+'/register',{method:'POST',headers:{Origin:base,'CF-Connecting-IP':'192.0.2.1'},body:new URLSearchParams({day,author:'確認',title:'確認'})});
+ assert.equal((await worker.fetch(req(),{...env,REGISTRATION_OPEN:'false'})).status,403);
+ assert.equal((await worker.fetch(req(),{...env,SUBMIT_LIMITER:{limit:async()=>({success:false})}})).status,429);
+ mock.method(Date,'now',()=>Date.parse('2027-01-02T00:00:00+09:00'));
+ assert.equal((await worker.fetch(req(),env)).status,403);
+ const archived=await (await get('/')).text();
+ assert(!archived.includes('action="/register"'));
+ assert.equal([...archived.matchAll(/datetime="/g)].length,7);
+});
