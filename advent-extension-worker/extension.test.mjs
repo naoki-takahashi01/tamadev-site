@@ -107,13 +107,26 @@ test('retired January 1 slot is not public or bookable, but existing data is pre
 });
 test('optional website profile and avatar are public only after approval',async()=>{
  const pic='UklGRlgAAABXRUJQVlA4IEwAAABwBgCdASqAAIAAPm02mkmkIyKhIIgAgA2JaW7hdJAAVnYi8QVHPbEXiCo57Yi8QVHPbEXiCo57Yi8QU9AA/vrbO//160tzbiAAAAAA';
+ const simpleWebp=Buffer.from(pic,'base64');
+ const chunk=(tag,payload)=>{
+  const size=Buffer.alloc(4);size.writeUInt32LE(payload.length);
+  return Buffer.concat([Buffer.from(tag),size,payload,Buffer.alloc(payload.length%2)]);
+ };
+ const wrap=(...chunks)=>{
+  const body=Buffer.concat([Buffer.from('WEBP'),...chunks]);
+  const size=Buffer.alloc(4);size.writeUInt32LE(body.length);
+  return Buffer.concat([Buffer.from('RIFF'),size,body]).toString('base64');
+ };
+ const ext=chunk('VP8X',Buffer.from([40,0,0,0,127,0,0,127,0,0]));
+ const canvasLike=wrap(ext,chunk('ICCP',Buffer.from('test-color-profile')),simpleWebp.subarray(12),chunk('EXIF',Buffer.from('not persisted')));
  const profile='https://github.com/example';
- const d={day:'2026-12-28',author:'プロフィールテスト',title:'任意入力',profile,avatar:pic};
+ const d={day:'2026-12-28',author:'プロフィールテスト',title:'',profile,avatar:canvasLike};
  for(const invalid of ['javascript:alert(1)','https://example.com@evil.example/','http://example.com/']){
   assert.equal((await post('/register',{...d,profile:invalid})).headers.get('Location'),'/?status=invalid#register');
  }
  assert.equal((await post('/register',{...d,avatar:btoa('<svg onload=alert(1)>')})).headers.get('Location'),'/?status=badimage#register');
  assert.equal((await post('/register',{...d,avatar:pic+'A'.repeat(24576)})).headers.get('Location'),'/?status=badimage#register');
+ assert.equal((await post('/register',{...d,avatar:wrap(ext,chunk('ANIM',Buffer.alloc(6)),simpleWebp.subarray(12))})).headers.get('Location'),'/?status=badimage#register');
  assert.equal((await post('/register',d)).headers.get('Location'),'/?status=sent#register');
  let html=await (await get('/')).text();
  assert(!html.includes(pic)&&!html.includes(profile));
@@ -123,6 +136,8 @@ test('optional website profile and avatar are public only after approval',async(
  assert.equal((await post('/manage/action',{id,action:'approve'},true)).headers.get('Location'),'/manage?status=done');
  html=await (await get('/')).text();
  assert(html.includes('data:image/webp;base64,'+pic));
+ assert(html.includes('タイトル未定'));
+ assert(!html.includes(canvasLike));
  assert(html.includes('href="'+profile+'" target="_blank" rel="noopener noreferrer"'));
  assert.equal((await post('/manage/edit',{id,author:d.author,title:'変更'},true)).headers.get('Location'),'/manage?status=done');
  assert((await (await get('/')).text()).includes(pic));
@@ -130,6 +145,14 @@ test('optional website profile and avatar are public only after approval',async(
  html=await (await get('/')).text();
  assert(!html.includes(pic)&&html.includes('https://x.com/example'));
  assert((await (await get('/avatar.js')).text()).includes('canvas'));
+});
+test('only date and display name are required',async()=>{
+ const html=await (await get('/')).text();
+ assert.match(html,/name="title"[^>]*maxlength="120">/);
+ assert.equal((await post('/register',{day:'2026-12-29',author:'タイトル空欄'})).headers.get('Location'),'/?status=sent#register');
+ assert.equal((await post('/register',{day:'2026-12-29'})).headers.get('Location'),'/?status=invalid#register');
+ assert.equal((await post('/manage/edit',{day:'2026-12-30',author:'主催者登録',url:'https://example.org/article'},true)).headers.get('Location'),'/manage?status=done');
+ assert.match(await (await get('/')).text(),/https:\/\/example.org\/article" target="_blank" rel="noopener noreferrer">記事を読む/);
 });
 test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
  for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){

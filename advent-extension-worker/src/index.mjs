@@ -6,19 +6,39 @@ const dayText=d=>{const [,m,n]=d.split('-').map(Number);return m+'/'+n+'（'+(we
 const clean=(s,n)=>typeof s==='string'?s.trim().replace(/[\u0000-\u001f\u007f]/g,' ').slice(0,n):'';
 function link(s){if(!s)return ''; if(s.length>1500)return null;try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}}
 import {isAdmin} from './access.mjs';
-// Only accept a small, metadata-free canvas WebP (one VP8 chunk).
+// Retain only the 128x128 image chunk. Some browsers wrap it in VP8X
+// with a color profile; never preserve metadata or multiple image frames.
 function avatar(value){
  if(!value)return '';
  if(value.length>24576||!(/^[A-Za-z0-9+/]+={0,2}$/).test(value)||value.length%4)return null;
  try{
   const raw=atob(value);
-  if(btoa(raw)!==value||raw.length<32||raw.slice(0,4)!=='RIFF'||raw.slice(8,16)!=='WEBPVP8 ')return null;
   const n=i=>raw.charCodeAt(i);
   const le=i=>n(i)+n(i+1)*256+n(i+2)*65536+n(i+3)*16777216;
-  const len=le(16);
-  if(le(4)!==raw.length-8||20+len+(len%2)!==raw.length||len<12||n(20)%2||raw.slice(23,26)!=='\x9d\x01\x2a')return null;
-  if(((n(26)+256*n(27))&16383)!==128||((n(28)+256*n(29))&16383)!==128)return null;
-  return value;
+  if(btoa(raw)!==value||raw.length<25||raw.slice(0,4)!=='RIFF'||raw.slice(8,12)!=='WEBP'||le(4)!==raw.length-8)return null;
+  let image='';
+  for(let i=12;i<raw.length;){
+   if(i+8>raw.length)return null;
+   const type=raw.slice(i,i+4), len=le(i+4), p=i+8, end=p+len+(len%2);
+   if(end>raw.length)return null;
+   if(type==='VP8 '||type==='VP8L'){
+    if(image)return null;
+    if(type==='VP8 '){
+     if(len<10||n(p)%2||raw.slice(p+3,p+6)!=='\x9d\x01\x2a')return null;
+     if(((n(p+6)+256*n(p+7))&16383)!==128||((n(p+8)+256*n(p+9))&16383)!==128)return null;
+    }else{
+     if(len<5||n(p)!==47||n(p+4)>>5)return null;
+     if(1+n(p+1)+(n(p+2)&63)*256!==128||1+(n(p+2)>>6)+n(p+3)*4+(n(p+4)&15)*1024!==128)return null;
+    }
+    image=raw.slice(i,p+len)+(len%2?'\0':'');
+   }else if(type==='VP8X'){
+    if(i!==12||len!==10||n(p)&2)return null;
+   }else if(!['ICCP','ALPH','EXIF','XMP '].includes(type))return null;
+   i=end;
+  }
+  if(!image)return null;
+  const size=image.length+4;
+  return btoa('RIFF'+String.fromCharCode(size&255,(size>>8)&255,(size>>16)&255,(size>>24)&255)+'WEBP'+image);
  }catch{return null}
 }
 const avatarScript=String.raw`
@@ -42,7 +62,7 @@ for(const picker of document.querySelectorAll('[data-avatar]')){
    ctx.drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,128,128);
    const result=canvas.toDataURL('image/webp',.8);
    if(!result.startsWith('data:image/webp;base64,')||result.length>24598)throw Error();
-   hidden.value=result.slice(23);
+   hidden.value=result.slice('data:image/webp;base64,'.length);
    status.textContent='アイコンを添付しました。';
   }catch{
    if(seq===serial){picker.value='';status.textContent='画像を添付できませんでした。5 MB以下のJPEG・PNG・WebPをお試しください。画像なしでも送信できます。'}
@@ -58,12 +78,12 @@ const style=`
 `;
 function wrap(body,admin){return new Response(`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多摩.dev アドカレ2026｜年末の延長戦</title><style>${style}</style><script src="/avatar.js" defer></script></head><body><header class="top"><div class="inside"><div class="tag">多摩.dev · ADVENT CALENDAR 2026</div><h1>年末の延長戦</h1><p>12月25日で終わらず、大晦日まで。技術の話も、まちの話も、気軽に一つ。</p><nav aria-label="期間を選ぶ"><a href="/#adventar">12/1〜12/25</a><a href="/#extension">12/26〜12/31</a></nav></div></header><main>${body}<footer><a href="https://tamadev.jp/">多摩.dev</a> ・ 元の登録と編集は<a href="${original}">Adventar</a>で行えます。 ・ <a href="/manage">主催者用</a></footer></main></body></html>`,{headers})}
 const msg={
-sent:'申込みを受け付けました。主催者の確認後にカレンダーに表示されます。',invalid:'日付・名前・タイトルを入力してください。記事URLとプロフィールURLは https:// から始まるものに限ります。',badimage:'画像を読み取れませんでした。選び直すか、画像なしでお申し込みください。',taken:'この日には公開済みの枠があるか、同じ名前で申込み済みです。空いている日をご確認ください。',done:'変更を反映しました。',busy:'この日にはすでに公開済みの枠があります。先に公開済みの枠を確認してください。'
+sent:'申込みを受け付けました。主催者の確認後にカレンダーに表示されます。',invalid:'日付と表示名を入力してください。記事URLとプロフィールURLは https:// から始まるものに限ります。',badimage:'画像を読み取れませんでした。選び直すか、画像なしでお申し込みください。',taken:'この日には公開済みの枠があるか、同じ名前で申込み済みです。空いている日をご確認ください。',done:'変更を反映しました。',busy:'この日にはすでに公開済みの枠があります。先に公開済みの枠を確認してください。'
 };
 const notice=c=>msg[c]?'<p role="status" class="notice'+(['invalid','badimage','taken','busy'].includes(c)?' bad':'')+'">'+msg[c]+'</p>':'';
 const options=(list,pick)=>list.map(d=>`<option value="${d}" ${d===pick?'selected':''}>${dayText(d)}</option>`).join('');
-const fields=(r={}, prefix="")=>`<label for="${prefix}author">表示名</label><input id="${prefix}author" name="author" value="${esc(r.author)}" maxlength="50" required><label for="${prefix}title">記事タイトル／予定テーマ</label><input id="${prefix}title" name="title" value="${esc(r.title)}" maxlength="120" required><label for="${prefix}url">記事URL（あとからでも可）</label><input id="${prefix}url" type="url" inputmode="url" name="url" value="${esc(r.url)}" maxlength="1500" placeholder="https://…"><label for="${prefix}profile">プロフィールURL（任意）</label><input id="${prefix}profile" type="url" inputmode="url" name="profile" value="${esc(r.profile_url)}" maxlength="1500" placeholder="https://…"><p class="hint">GitHub、X、個人サイトなど</p><div hidden><label for="${prefix}avatar-file">アイコン画像（任意、5 MBまで）</label><input id="${prefix}avatar-file" type="file" data-avatar accept="image/jpeg,image/png,image/webp"><p class="hint" role="status"></p><input type="hidden" name="avatar" value=""></div>${r.avatar_webp?`<label><input type="checkbox" name="remove_avatar" value="1"> 登録済みのアイコン画像を削除する</label>`:''}`;
-function article(r){return r.url&&link(r.url)?`<a href="${esc(link(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a>`:esc(r.title)}
+const fields=(r={}, prefix="")=>`<label for="${prefix}author">表示名</label><input id="${prefix}author" name="author" value="${esc(r.author)}" maxlength="50" required><label for="${prefix}title">記事タイトル／予定テーマ（任意）</label><input id="${prefix}title" name="title" value="${esc(r.title)}" maxlength="120"><label for="${prefix}url">記事URL（あとからでも可）</label><input id="${prefix}url" type="url" inputmode="url" name="url" value="${esc(r.url)}" maxlength="1500" placeholder="https://…"><label for="${prefix}profile">プロフィールURL（任意）</label><input id="${prefix}profile" type="url" inputmode="url" name="profile" value="${esc(r.profile_url)}" maxlength="1500" placeholder="https://…"><p class="hint">GitHub、X、個人サイトなど</p><div hidden><label for="${prefix}avatar-file">アイコン画像（任意、5 MBまで）</label><input id="${prefix}avatar-file" type="file" data-avatar accept="image/jpeg,image/png,image/webp"><p class="hint" role="status"></p><input type="hidden" name="avatar" value=""></div>${r.avatar_webp?`<label><input type="checkbox" name="remove_avatar" value="1"> 登録済みのアイコン画像を削除する</label>`:''}`;
+function article(r){const url=link(r.url); const label=esc(r.title||(url?'記事を読む':'タイトル未定'));return url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`:label}
 function author(r){
  const profile=link(r.profile_url);
  const icon=avatar(r.avatar_webp);
@@ -77,7 +97,7 @@ async function home(url,env,admin){
  const listed=days.map(d=>{const r=results.find(x=>x.day===d);return `<li class="slot"><time datetime="${d}">${dayText(d)}</time><div>${r?`<h3>${article(r)}</h3><div class="hint">${author(r)}${r.url?'':'記事URLは後日'}</div>`:`<p class="empty">${active?'募集中':'掲載なし'}</p>${active?`<a class="reserve" href="/?day=${d}#register">この日に申し込む</a>`:''}`}</div></li>`}).join('');
  return wrap(`<section id="adventar"><div class="kicker">DEC 01–25</div><h2>12月25日まではAdventar</h2><p>元のカレンダーをそのまま表示しています。記事一覧や参加登録は<a href="${original}" target="_blank" rel="noopener noreferrer">Adventar本体を開く</a>。</p><div class="embed"><iframe src="${original}/embed" title="多摩.dev Advent Calendar 2026（12/1〜12/25）" loading="lazy"></iframe></div></section>
  <section id="extension"><div class="kicker">DEC 26–31</div><h2>延長戦の6日間</h2><p>2026年12月26日から12月31日まで。各日1枠です。</p><ol class="schedule">${listed}</ol></section>
- <section id="register"><h2>延長戦に申し込む</h2>${notice(url.searchParams.get('status'))}${!active?'<p>延長戦の申込み受付は開いていません。公開済みの記事は引き続き読めます。</p>':open.length?`<p>記事URLがまだなくても、テーマだけで申込みできます。プロフィールURLとアイコン画像は任意です。入力内容は、主催者が確認してから公開されます。修正・URL追記は主催者にお知らせください。</p><form class="entry" action="/register" method="post"><label for="day">希望日</label><select id="day" name="day" required>${options(open,url.searchParams.get('day'))}</select>${fields()}<button type="submit">申し込む</button></form>`:'<p>延長枠はすべて埋まりました。</p>'}</section>`,admin);
+ <section id="register"><h2>延長戦に申し込む</h2>${notice(url.searchParams.get('status'))}${!active?'<p>延長戦の申込み受付は開いていません。公開済みの記事は引き続き読めます。</p>':open.length?`<p>希望日と表示名だけで申し込めます。記事タイトル・記事URL・プロフィールURL・アイコン画像は任意です。入力内容は、主催者が確認してから公開されます。修正・URL追記は主催者にお知らせください。</p><form class="entry" action="/register" method="post"><label for="day">希望日</label><select id="day" name="day" required>${options(open,url.searchParams.get('day'))}</select>${fields()}<button type="submit">申し込む</button></form>`:'<p>延長枠はすべて埋まりました。</p>'}</section>`,admin);
 }
 const buttonForm=(id,op,label,cls='')=>`<form method="post" action="/manage/action"><input type="hidden" name="id" value="${esc(id)}"><button name="action" value="${op}" class="${cls}">${label}</button></form>`;
 async function manage(url,env){
@@ -105,7 +125,7 @@ async function post(req,url,env,admin){
   const ip=req.headers.get('CF-Connecting-IP');
   if(env.SUBMIT_LIMITER&&ip&&!(await env.SUBMIT_LIMITER.limit({key:ip})).success)return simple('少し時間を空けてからお試しください。',429);
   if(icon===null)return go('/','badimage','#register');
-  if(!days.includes(d)||!a||!t||l===null||profile===null)return go('/','invalid','#register');
+  if(!days.includes(d)||!a||l===null||profile===null)return go('/','invalid','#register');
   const res=await env.DB.prepare(`INSERT OR IGNORE INTO extension_entries(id,day,author,title,url,profile_url,avatar_webp)
     SELECT ?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM extension_entries WHERE day=? AND approved=1)
     AND (SELECT count(*) FROM extension_entries WHERE day=? AND approved=0)<15`).bind(crypto.randomUUID(),d,a,t,l,profile,icon,d,d).run();
@@ -113,7 +133,7 @@ async function post(req,url,env,admin){
  }
  if(url.pathname==='/manage/edit'){
   if(icon===null)return go('/manage','badimage');
-  if(!a||!t||l===null||profile===null)return go('/manage','invalid');
+  if(!a||l===null||profile===null)return go('/manage','invalid');
   if(id){
    const nextIcon=f.get('remove_avatar')==='1'?'':icon||null;
    await env.DB.prepare('UPDATE extension_entries SET author=?,title=?,url=?,profile_url=COALESCE(?,profile_url),avatar_webp=COALESCE(?,avatar_webp) WHERE id=? AND approved=1').bind(a,t,l,f.has('profile')?profile:null,nextIcon,id).run();
