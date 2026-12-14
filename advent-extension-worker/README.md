@@ -2,7 +2,7 @@
 
 12/1〜12/25は[Adventarの公式埋め込み](https://adventar.org/calendars/12773/embed)。このWorkerは12/26〜12/31の6枠だけを扱います。
 
-- 各日先着1枠。登録すると公開されます。希望日と表示名だけが必須で、記事タイトル、記事URL、プロフィールURL、アイコンは任意です。
+- 各日先着1枠。登録すると公開されます。希望日と表示名だけが必須で、記事タイトル、記事URL、プロフィールURLは任意です。
 - 自分の投稿は、登録したブラウザの「自分の投稿を削除」から削除できます。表示名やプロフィールURLでは本人判定しません。ログインやメール収集はありません。別ブラウザやCookie消去後の復旧はありません（Cookieの有効期限は1年）。
 - このブラウザのCookieはランダムな値で、DBにはハッシュのみ保存します。他のブラウザの削除ボタンは表示されず、サーバーも投稿IDと本人のハッシュの一致を要求します。削除は確認を開いた後のPOSTのみ。同一Originチェックを維持しています。
 - 2027年1月1日 00:00 JSTに新規登録終了。閲覧と本人の削除はその後も可能です。
@@ -10,7 +10,8 @@
 
 ## 既存の本番環境
 
-本番URL: https://tamadev-advent-2026.hiliteeternal.workers.dev/  
+本番URL: https://tamadev-advent-2026.hiliteeternal.workers.dev/
+
 専用Worker/D1: `tamadev-advent-2026`。D1バインディングは `DB`。既存のランチマッチングと公式サイトには触れないでください。
 
 1. 本番D1では `0001_extension.sql` と `0002_profiles.sql` は手動適用済みです。再適用せず、`0003_entry_ownership.sql` の列が未追加の場合だけ適用してください。既存行の削除や更新は不要です。
@@ -20,4 +21,4 @@
 
 ## 新規の検証環境
 
-独立した検証用D1のIDに設定を置き換え、`npx wrangler d1 migrations apply tamadev-advent-2026 --local`、`npx wrangler dev` の順で実行します。ローカルで受付を試す場合だけ `REGISTRATION_OPEN` を `true` にします。テストはNode.js 24の `node --test`。プロフィールと記事のURLはHTTPSのみ。アイコンはブラウザで128×128に縮小し、サーバーでメタデータを除いたWebPのみ保存します。XやGitHub APIは呼びません。
+独立した検証用D1のIDに設定を置き換え、`npx wrangler d1 migrations apply tamadev-advent-2026 --local`、`npx wrangler dev` の順で実行します。ローカルで受付を試す場合だけ `REGISTRATION_OPEN` を `true` にします。テストはNode.js 24の `node --test`。プロフィールと記事のURLはHTTPSのみ。アイコン画像の登録・表示は行いません。既存本番DBの構造変更は不要です。旧添付データを公開・更新・削除する処理はありません。

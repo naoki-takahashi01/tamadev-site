@@ -69,39 +69,27 @@ test('only the registering browser can see and execute delete, never another bro
 });
 test('previously published entries stay visible, not claimable by someone with the same name',async()=>{
  const day='2026-12-29', id='00000000-0000-0000-0000-000000000029';
- db.prepare("INSERT INTO extension_entries(id,day,author,title,approved) VALUES(?,?,'旧登録者','旧記事',1)").run(id,day);
+ db.prepare("INSERT INTO extension_entries(id,day,author,title,approved,avatar_webp) VALUES(?,?,'旧登録者','旧記事',1,'old-image-bytes')").run(id,day);
  const cookie=await newCookie();
  const html=await (await get('/',cookie)).text();
  assert.match(html,/旧記事/);
- assert(!html.includes(id));
+ assert(!html.includes(id)&&!html.includes('old-image-bytes'));
  assert.equal(await location(post('/delete',{id},cookie)),'/?status=notmine#register');
  assert.equal(await location(post('/register',{day,author:'旧登録者'},cookie)),'/?status=taken#register');
 });
-test('safe optional URLs and images; browser-style WebP accepted; blank titles allowed',async()=>{
- const pic='UklGRlgAAABXRUJQVlA4IEwAAABwBgCdASqAAIAAPm02mkmkIyKhIIgAgA2JaW7hdJAAVnYi8QVHPbEXiCo57Yi8QVHPbEXiCo57Yi8QU9AA/vrbO//160tzbiAAAAAA', simpleWebp=Buffer.from(pic,'base64');
- const chunk=(tag,payload)=>{
-  const size=Buffer.alloc(4);size.writeUInt32LE(payload.length);
-  return Buffer.concat([Buffer.from(tag),size,payload,Buffer.alloc(payload.length%2)]);
- };
- const wrap=(...chunks)=>{
-  const body=Buffer.concat([Buffer.from('WEBP'),...chunks]);
-  const size=Buffer.alloc(4);size.writeUInt32LE(body.length);
-  return Buffer.concat([Buffer.from('RIFF'),size,body]).toString('base64');
- };
- const ext=chunk('VP8X',Buffer.from([40,0,0,0,127,0,0,127,0,0]));
- const canvasLike=wrap(ext,chunk('ICCP',Buffer.from('test-color-profile')),simpleWebp.subarray(12),chunk('EXIF',Buffer.from('not persisted')));
+test('safe optional profile URLs; title optional; file contents are never accepted or served',async()=>{
  const day='2026-12-28', profile='https://github.com/example', cookie=await newCookie();
- const d={day,author:'<登録者>',profile,avatar:canvasLike};
+ const d={day,author:'<登録者>',profile,avatar:'unexpected-file-data', avatar_url:'https://avatars.githubusercontent.com/u/583231?v=4'};
  for(const invalid of ['javascript:alert(1)','https://example.com@evil.example/','http://example.com/']){
   assert.equal(await location(post('/register',{...d,profile:invalid},cookie)),'/?status=invalid#register');
  }
- assert.equal(await location(post('/register',{...d,avatar:btoa('<svg onload=alert(1)>')},cookie)),'/?status=badimage#register');
- assert.equal(await location(post('/register',{...d,avatar:wrap(ext,chunk('ANIM',Buffer.alloc(6)),simpleWebp.subarray(12))},cookie)),'/?status=badimage#register');
  assert.equal(await location(post('/register',d,cookie)),'/?status=sent#register');
+ assert.equal(db.prepare('SELECT avatar_webp FROM extension_entries WHERE day=?').get(day).avatar_webp,'');
  const html=await (await get()).text();
- assert(html.includes('data:image/webp;base64,'+pic)&&!html.includes(canvasLike));
+ assert(!html.includes('type="file"')&&!html.includes('data:image')&&!html.includes('/u/583231')&&!html.includes('アイコン画像URL'));
  assert(html.includes('href="'+profile+'" target="_blank" rel="noopener noreferrer"'));
  assert(html.includes('タイトル未定')&&html.includes('&lt;登録者&gt;')&&!html.includes('<登録者>'));
+ assert.equal((await get('/avatar.js')).status,404);
 });
 test('rate limit, JST cutoff, and deletion after signup closes',async()=>{
  const day='2026-12-31', cookie=await newCookie();
