@@ -2,7 +2,7 @@ import test, {before, mock} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import fs from 'node:fs';
-import worker from './src/index.mjs';
+import worker, { previewSource, previewImage, articleCard } from './src/index.mjs';
 
 const db=new DatabaseSync(':memory:');
 db.exec('PRAGMA foreign_keys=ON');
@@ -177,4 +177,33 @@ test('edit can be stopped without affecting reading, secure restoration, or dele
  assert.equal(await location(post('/restore',{id,day:editDay,revision:3,target:2},editorOwner,base,stopped)),'/?status=restored#extension');
  assert.equal(await location(post('/delete',{id},editorOwner,base,stopped)),'/?status=removed#register');
  assert.equal(db.prepare('SELECT count(*) AS n FROM extension_article_history WHERE entry_id=?').get(id).n,0);
+});
+
+test('preview fetches known article origins only and strips query and fragment',()=>{
+ const known='https://hiliteeternal.hatenablog.com/entry/2026/12/06/081157';
+ assert.equal(previewSource(known+'?private_token=no#body'),known);
+ assert.equal(previewSource('https://note.com/example/n/n123abc'),'https://note.com/example/n/n123abc');
+ assert.equal(previewSource('https://zenn.dev/example/articles/my-article'),'https://zenn.dev/example/articles/my-article');
+ assert.equal(previewSource('https://qiita.com/example/items/a1010'),'https://qiita.com/example/items/a1010');
+ for(const url of ['https://127.0.0.1/entry/a','https://blog.hatenablog.com.evil.example/entry/a','https://blog.hatenablog.com:444/entry/a','https://blog.hatenablog.com@evil.example/entry/a','https://note.com/api/admin','https://note.com/example/../api/admin','http://blog.hatenablog.com/entry/a','https://note.com/example/n/not-an-article']){
+  assert.equal(previewSource(url),null,url);
+ }
+});
+test('only supported HTTPS image sources appear; metadata is escaped and card remains usable without it',()=>{
+ const r={url:'https://blog.hatenablog.com/entry/abc',title:'仮タイトル'};
+ const image='https://cdn.image.st-hatena.com/image/abc';
+ assert.equal(previewImage(image,r.url),image);
+ assert.equal(previewImage('https://evil.example/pixel.png',r.url),'');
+ assert.equal(previewImage('https://cdn.image.st-hatena.com@evil.example/image',r.url),'');
+ assert.equal(previewImage('http://cdn.image.st-hatena.com/pixel.png',r.url),'');
+ const card=articleCard(r,{title:'<試し書き>',description:'a & b',image});
+ assert.match(card,/article-card-rich/);
+ assert.match(card,/class="article-preview-image"/);
+ assert.match(card,/referrerpolicy="no-referrer"/);
+ assert.match(card,/&lt;試し書き&gt;/);
+ assert.match(card,/a &amp; b/);
+ assert.doesNotMatch(card,/<試し書き>/);
+ assert.doesNotMatch(articleCard(r,null),/<img/);
+ assert.match(articleCard(r,null),/記事を読む/);
+ assert.equal(articleCard({...r,url:''},null),'');
 });
