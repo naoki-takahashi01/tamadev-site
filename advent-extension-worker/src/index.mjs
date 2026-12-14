@@ -15,12 +15,15 @@ function wrap(body){return new Response(`<!doctype html><html lang="ja"><head><m
 const msg=new Map([
  ['sent','登録しました。カレンダーに公開されました。'],
  ['removed','自分の投稿を削除しました。'],
+ ['edited','記事タイトル・URLを保存しました。'],
+ ['badedit','記事URLは https:// から始まるものに限ります。自分の投稿を開いて入力し直してください。'],
+ ['cantedit','このブラウザから編集できる投稿が見つかりませんでした。'],
  ['invalid','日付と表示名を入力してください。記事URLとプロフィールURLは https:// から始まるものに限ります。'],
  ['taken','この日はすでに登録されています。空いている日を選んでください。'],
  ['cookies','Cookieを有効にしてから、もう一度お申し込みください。'],
  ['notmine','このブラウザから削除できる投稿が見つかりませんでした。']
 ]);
-const notice=c=>msg.has(c)?'<p role="status" class="notice'+(['sent','removed'].includes(c)?'':' bad')+'">'+msg.get(c)+'</p>':'';
+const notice=c=>msg.has(c)?'<p role="status" class="notice'+(['sent','removed','edited'].includes(c)?'':' bad')+'">'+msg.get(c)+'</p>':'';
 const options=(list,pick)=>list.map(d=>`<option value="${d}" ${d===pick?'selected':''}>${dayText(d)}</option>`).join('');
 const fields=()=>`<label for="author">表示名</label><input id="author" name="author" maxlength="50" required><label for="title">記事タイトル／予定テーマ（任意）</label><input id="title" name="title" maxlength="120"><label for="url">記事URL（任意）</label><input id="url" type="url" inputmode="url" name="url" maxlength="1500" placeholder="https://…"><label for="profile">プロフィールURL（任意）</label><input id="profile" type="url" inputmode="url" name="profile" maxlength="1500" placeholder="https://…"><p class="hint">GitHub、X、個人サイトなど</p>`;
 function article(r){const url=link(r.url); const label=esc(r.title||(url?'記事を読む':'タイトル未定'));return url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`:label}
@@ -37,28 +40,33 @@ function browserKey(req){
  return /^[a-f0-9]{64}$/.test(key)?key:null;
 }
 const ownerHash=async key=>key?hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)))):null;
+const editStates=new Set(['edited','badedit','cantedit']);
+function editControl(r,status){
+ const prefix='edit-'+r.day;
+ return `<details${status==='badedit'?' open':''}><summary>自分の投稿を編集</summary><form class="entry" method="post" action="/edit"><input type="hidden" name="id" value="${esc(r.id)}"><label for="${prefix}-title">記事タイトル／予定テーマ（任意）</label><input id="${prefix}-title" name="title" maxlength="120" value="${esc(r.title)}"><label for="${prefix}-url">記事URL（任意）</label><input id="${prefix}-url" name="url" type="url" inputmode="url" maxlength="1500" placeholder="https://…" value="${esc(r.url)}"><button type="submit">変更を保存</button></form></details>`;
+}
 function deleteControl(id){
  return `<details><summary>自分の投稿を削除</summary><p>カレンダーから投稿を削除します。この操作は取り消せません。</p><form method="post" action="/delete"><input type="hidden" name="id" value="${esc(id)}"><button type="submit" class="muted">削除する</button></form></details>`;
 }
 async function home(url,env,owner){
  const {results}=await env.DB.prepare('SELECT id,day,author,title,url,profile_url,owner_hash FROM extension_entries WHERE approved=1 ORDER BY day').all();
- const active=registrationOpen(env);
+ const active=registrationOpen(env), status=url.searchParams.get('status');
  const open=days.filter(d=>!results.some(r=>r.day===d));
- const listed=days.map(d=>{const r=results.find(x=>x.day===d);return `<li class="slot"><time datetime="${d}">${dayText(d)}</time><div>${r?`<h3>${article(r)}</h3><div class="hint">${author(r)}${r.url?'':'記事URLは後日'}</div>${owner&&r.owner_hash===owner?deleteControl(r.id):''}`:`<p class="empty">${active?'募集中':'掲載なし'}</p>${active?`<a class="reserve" href="/?day=${d}#register">この日に申し込む</a>`:''}`}</div></li>`}).join('');
+ const listed=days.map(d=>{const r=results.find(x=>x.day===d);return `<li class="slot"><time datetime="${d}">${dayText(d)}</time><div>${r?`<h3>${article(r)}</h3><div class="hint">${author(r)}${r.url?'':'記事URLは後日'}</div>${owner&&r.owner_hash===owner?editControl(r,status)+deleteControl(r.id):''}`:`<p class="empty">${active?'募集中':'掲載なし'}</p>${active?`<a class="reserve" href="/?day=${d}#register">この日に申し込む</a>`:''}`}</div></li>`}).join('');
  return wrap(`<section id="adventar"><div class="kicker">DEC 01–25</div><h2>12月25日まではAdventar</h2><p>元のカレンダーをそのまま表示しています。記事一覧や参加登録は<a href="${original}" target="_blank" rel="noopener noreferrer">Adventar本体を開く</a>。</p><div class="embed"><iframe src="${original}/embed" title="多摩.dev Advent Calendar 2026（12/1〜12/25）" loading="lazy"></iframe></div></section>
- <section id="extension"><div class="kicker">DEC 26–31</div><h2>延長戦の6日間</h2><p>2026年12月26日から12月31日まで。各日先着1枠です。</p><ol class="schedule">${listed}</ol></section>
- <section id="register"><h2>延長戦に申し込む</h2>${notice(url.searchParams.get('status'))}${!active?'<p>延長戦の申込み受付は開いていません。公開済みの記事は引き続き読めます。</p>':open.length?`<p>希望日と表示名だけで申し込めます。記事タイトル・記事URL・プロフィールURLは任意です。登録すると、入力した内容がすぐ公開されます。削除は、登録したときと同じブラウザからできます。Cookieを削除すると投稿を削除できなくなるのでご注意ください。</p><form class="entry" action="/register" method="post"><label for="day">希望日</label><select id="day" name="day" required>${options(open,url.searchParams.get('day'))}</select>${fields()}<button type="submit">申し込む</button></form>`:'<p>延長枠はすべて埋まりました。</p>'}</section>`);
+ <section id="extension"><div class="kicker">DEC 26–31</div><h2>延長戦の6日間</h2><p>2026年12月26日から12月31日まで。各日先着1枠です。</p>${editStates.has(status)?notice(status):''}<ol class="schedule">${listed}</ol></section>
+ <section id="register"><h2>延長戦に申し込む</h2>${editStates.has(status)?'':notice(status)}${!active?'<p>延長戦の申込み受付は開いていません。公開済みの記事は引き続き読めます。</p>':open.length?`<p>希望日と表示名だけで申し込めます。記事タイトル・記事URL・プロフィールURLは任意です。登録すると、入力した内容がすぐ公開されます。記事タイトル・URLの編集と投稿の削除は、登録したときと同じブラウザからできます。Cookieを削除すると編集や削除ができなくなります。</p><form class="entry" action="/register" method="post"><label for="day">希望日</label><select id="day" name="day" required>${options(open,url.searchParams.get('day'))}</select>${fields()}<button type="submit">申し込む</button></form>`:'<p>延長枠はすべて埋まりました。</p>'}</section>`);
 }
-const go=(status)=>new Response(null,{status:303,headers:{Location:'/?status='+status+'#register','Cache-Control':'no-store'}});
+const go=(status)=>new Response(null,{status:303,headers:{Location:'/?status='+status+(editStates.has(status)?'#extension':'#register'),'Cache-Control':'no-store'}});
 const simple=(text,status)=>new Response(text,{status,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 async function post(req,url,env){
  if(req.headers.get('Origin')!==url.origin)return simple('同じページから操作してください。',403);
- if(!['/register','/delete'].includes(url.pathname))return simple('ページが見つかりません。',404);
+ if(!['/register','/edit','/delete'].includes(url.pathname))return simple('ページが見つかりません。',404);
  if(!req.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded'))return simple('フォーム形式を確認してください。',415);
- const deleting=url.pathname==='/delete';
- if(!deleting&&!registrationOpen(env))return simple('延長戦の申込み受付は開いていません。',403);
+ const deleting=url.pathname==='/delete', editing=url.pathname==='/edit';
+ if(!deleting&&!editing&&!registrationOpen(env))return simple('延長戦の申込み受付は開いていません。',403);
  const owner=await ownerHash(browserKey(req));
- if(!owner)return go(deleting?'notmine':'cookies');
+ if(!owner)return go(deleting?'notmine':editing?'cantedit':'cookies');
  const ip=req.headers.get('CF-Connecting-IP');
  if(!deleting&&env.SUBMIT_LIMITER&&ip&&!(await env.SUBMIT_LIMITER.limit({key:ip})).success)return simple('少し時間を空けてからお試しください。',429);
  const reader=req.body?.getReader();let size=0;const decoder=new TextDecoder();let raw='';
@@ -71,6 +79,14 @@ async function post(req,url,env){
   const res=await env.DB.prepare('DELETE FROM extension_entries WHERE id=? AND owner_hash=? AND approved=1').bind(id,owner).run();
   return go(res.meta.changes?'removed':'notmine');
  }
+ if(editing){
+  const id=f.get('id')??'';
+  if(!/^[a-f0-9-]{36}$/.test(id))return go('cantedit');
+  const title=clean(f.get('title'),120), articleUrl=link(f.get('url')?.trim());
+  if(!f.has('title')||!f.has('url')||articleUrl===null)return go('badedit');
+  const res=await env.DB.prepare('UPDATE extension_entries SET title=?, url=? WHERE id=? AND owner_hash=? AND approved=1').bind(title,articleUrl,id,owner).run();
+  return go(res.meta.changes?'edited':'cantedit');
+ }
  const d=f.get('day'), a=clean(f.get('author'),50), t=clean(f.get('title'),120), l=link(f.get('url')?.trim());
  const profile=link(f.get('profile')?.trim());
  if(!days.includes(d)||!a||l===null||profile===null)return go('invalid');
@@ -82,7 +98,7 @@ async function post(req,url,env){
 export default {async fetch(req,env){
  const url=new URL(req.url);
  try{
-  if(!['/','/register','/delete'].includes(url.pathname))return simple('ページが見つかりません。',404);
+  if(!['/','/register','/edit','/delete'].includes(url.pathname))return simple('ページが見つかりません。',404);
   if(req.method==='POST')return await post(req,url,env);
   if(req.method!=='GET'&&req.method!=='HEAD')return simple('未対応です。',405);
   if(url.pathname!=='/')return simple('ページが見つかりません。',404);

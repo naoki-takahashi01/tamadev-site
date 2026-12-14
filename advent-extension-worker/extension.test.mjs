@@ -104,3 +104,29 @@ test('rate limit, JST cutoff, and deletion after signup closes',async()=>{
  assert.doesNotMatch(await (await get('/',cookie)).text(),/action="\/register"/);
  assert.equal(await location(post('/delete',{id:slotId(day)},cookie)),'/?status=removed#register');
 });
+
+test('only entry owner may update title and HTTPS article URL, even after the signup deadline',async()=>{
+ now();
+ const day='2026-12-30', owner=await newCookie(), other=await newCookie();
+ const original={day,author:'後日追記の人',profile:'https://example.org/author'};
+ assert.equal(await location(post('/register',original,owner)),'/?status=sent#register');
+ const id=slotId(day);
+ const form={id,title:'記事「完成」',url:'https://example.org/story?x=1&y=2',day:'2026-12-31',author:'別人',profile:'https://example.org/other'};
+ assert.match(await (await get('/',owner)).text(),/自分の投稿を編集/);
+ assert.doesNotMatch(await (await get('/',other)).text(),/自分の投稿を編集/);
+ assert.equal((await get('/edit?id='+id,owner)).status,404);
+ assert.equal((await post('/edit',form,owner,'https://other.example')).status,403);
+ assert.equal(await location(post('/edit',form,other)),'/?status=cantedit#extension');
+ assert.equal(await location(post('/edit',form)),'/?status=cantedit#extension');
+ assert.equal(await location(post('/edit',{...form,url:'http://example.org'},owner)),'/?status=badedit#extension');
+ const oldId=slotId('2026-12-29');
+ assert.equal(await location(post('/edit',{...form,id:oldId},owner)),'/?status=cantedit#extension');
+ now('2027-01-01T00:00:00+09:00');
+ assert.equal(await location(post('/edit',form,owner)),'/?status=edited#extension');
+ const stored=db.prepare('SELECT day,author,title,url,profile_url FROM extension_entries WHERE id=?').get(id);
+ assert.deepEqual({...stored},{day,author:original.author,title:form.title,url:form.url,profile_url:original.profile});
+ const publicHtml=await (await get()).text();
+ assert(publicHtml.includes('href="https://example.org/story?x=1&amp;y=2"')&&publicHtml.includes(form.title));
+ assert.equal(await location(post('/edit',{id,title:'',url:''},owner)),'/?status=edited#extension');
+ assert.doesNotMatch(await (await get()).text(),/example.org\/story/);
+});
