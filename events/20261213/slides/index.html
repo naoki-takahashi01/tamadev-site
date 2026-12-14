@@ -11,82 +11,34 @@
 :root{color-scheme:light;--paper:#f4fbfa;--ink:#203a43;--muted:#4b626a;--line:#cadee0;--tama:#07534f;--tama-bg:#dff1ee;--okuri:#81401f;--okuri-bg:#f9e8db}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Hiragino Sans",Meiryo,sans-serif;overflow-wrap:anywhere}.wrap{width:min(100% - 36px,69rem);margin-inline:auto}a{color:var(--tama);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #aa4919;outline-offset:3px}p{margin:.25em 0 .7em}.hero{background:linear-gradient(122deg,#123e46,#156961);color:#fff;padding:1.4rem 0 1.8rem;border-bottom:5px solid #e3a677}.back{color:#e7faf7}.eyebrow{font-size:.87rem;font-weight:750;letter-spacing:.045em;margin:1.35rem 0 .35rem;color:#e5f4ef}h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.14;margin:0 0 .35em}.lead{font-size:1.02rem;color:#f4fffc}.nav,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}.nav{margin-top:1.15rem}.nav a{padding:.35rem .76rem;border:1px solid #8ab7b3;border-radius:100px;color:#fff;text-decoration:none}.nav a:hover{background:#235d60}
 .intro{margin:1.35rem 0 2.1rem;background:#e6f4f0;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}.intro p:last-child{margin:0;font-size:.9rem}section{margin:0 0 2.2rem}h2{font-size:clamp(1.25rem,4vw,1.65rem);margin:0 0 .65rem}h3{font-size:1.07rem;line-height:1.48;margin:.38rem 0 .28rem}.single,.pair,.track-head{display:grid;gap:.72rem}.pair,.track-head{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-bottom:.72rem;align-items:start}.track-head{margin-bottom:.6rem}.track-head div{padding:.55rem .9rem;border-radius:10px;background:var(--tama-bg);color:var(--tama);font-weight:800}.track-head div+div{background:var(--okuri-bg);color:var(--okuri)}.track-head small{display:inline-block;margin-left:.4rem;font-weight:500}
-.session{min-width:0;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid #338579;border-radius:12px;background:white}.session[data-track="大栗川"]{border-inline-start-color:#bf713e}.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .48rem;font-size:.82rem}.clock{font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{margin:0 .14rem}.track,.state{font-weight:700;padding:.05rem .48rem;border-radius:4px}.track{color:var(--tama);background:var(--tama-bg)}.session[data-track="大栗川"] .track{background:var(--okuri-bg);color:var(--okuri)}.state.available{background:#eef6f1;color:#265a43}.state.pending,.speaker,.muted{color:var(--muted)}.speaker,.muted{font-size:.9rem;margin-bottom:.45rem}.actions{font-size:.9rem}.direct{font-weight:730}.deck{margin-top:.65rem}.deck summary{cursor:pointer;display:list-item;width:fit-content;max-width:100%;padding:.43rem .74rem;border-radius:8px;background:var(--tama-bg);color:var(--tama);font-weight:750}.deck summary:hover{background:#cae8e0}.deck-frame{width:min(100%,50rem);margin-top:.75rem}.deck-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#e6f0ef}.deck-frame iframe[src^="https://www.docswell.com/"]{aspect-ratio:1.6}footer{padding:0 0 2rem}
+.session{min-width:0;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid #338579;border-radius:12px;background:white}.session[data-track="大栗川"]{border-inline-start-color:#bf713e}.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .48rem;font-size:.82rem}.clock{font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{margin:0 .14rem}.track,.state{font-weight:700;padding:.05rem .48rem;border-radius:4px}.track{color:var(--tama);background:var(--tama-bg)}.session[data-track="大栗川"] .track{background:var(--okuri-bg);color:var(--okuri)}.state.available{background:#eef6f1;color:#265a43}.state.pending,.speaker,.muted{color:var(--muted)}.speaker,.muted{font-size:.9rem;margin-bottom:.45rem}.actions{font-size:.9rem}.direct{font-weight:730}.deck-frame{width:min(100%,50rem);margin-top:.75rem}.deck-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#e6f0ef}.deck-frame iframe[src^="https://www.docswell.com/"]{aspect-ratio:1.6}footer{padding:0 0 2rem}
 @media(max-width:650px){.wrap{width:calc(100% - 24px)}.track-head{display:none}.pair{grid-template-columns:minmax(0,1fr);gap:.45rem;position:relative;margin-bottom:1.12rem}.session{padding:.72rem}.eyebrow{font-size:.78rem}}
 
-/* Colors and card styling from the official event page. */
-    :root {
-      --tamadev-orange: #e47b47;
-      --tamadev-blue: #283f7b;
-      --tamadev-sky: #73bfdc;
-      --tamadev-bg: #f4fbfa;
-      --tamadev-mint: #dff2ef;
-      --tamadev-card: #ffffff;
-      --tamadev-text: #22313f;
-      --tamadev-subtext: #5d6b78;
-      --tamadev-border: #d7e7e4;
-      --tamadev-shadow: 0 10px 30px rgba(26,49,69,.08);
-      --tamadev-radius: 20px;
-      --container: 1100px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 18px;
-    }
-    .card {
-      padding: 20px;
-      background: #fff;
-      border: 1px solid var(--tamadev-border);
-      border-radius: 18px;
-    }
-    .proposal-link {
-      display: block;
-      color: var(--tamadev-subtext);
-      text-decoration: none;
-      transition:
-        border-color .2s ease,
-        background-color .2s ease,
-        transform .2s ease,
-        box-shadow .2s ease;
-    }
-body{background:radial-gradient(circle at top right,rgba(115,191,220,.18),transparent 28%),radial-gradient(circle at top left,rgba(228,123,71,.10),transparent 24%),var(--tamadev-bg);color:var(--tamadev-text);line-height:1.7}
-a{color:var(--tamadev-blue)}
-.wrap{width:min(calc(100% - 32px),var(--container))}
-.hero{background:transparent;color:var(--tamadev-text);padding:18px 0 0;border:0}
-.hero-panel,main.wrap>section{margin:28px 0;padding:28px 24px;background:var(--tamadev-card);border:1px solid var(--tamadev-border);border-radius:var(--tamadev-radius);box-shadow:var(--tamadev-shadow)}
-.hero-panel{margin-bottom:0}
-.back,.eyebrow,.lead,.speaker,.muted{color:var(--tamadev-subtext)}
-.eyebrow{margin-top:0}
-h1,h2,.session h3{color:var(--tamadev-blue)}
-h1{font-size:clamp(1.8rem,5vw,3rem)}
-h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.3;margin:0 0 18px}
-.nav a{color:var(--tamadev-blue);border-color:var(--tamadev-border);background:var(--tamadev-bg)}
-.nav a:hover,.proposal-link:hover{background:#f2f9f8;border-color:var(--tamadev-sky)}
-.intro{margin:18px 0 0;background:var(--tamadev-mint);border-color:var(--tamadev-border)}
-.session{border-color:var(--tamadev-border);border-inline-start-color:#338579;border-radius:18px}
-section[id]{scroll-margin-top:16px}
-.section-header p{color:var(--tamadev-subtext)}
-#reports h3{margin:22px 0 10px;color:var(--tamadev-blue)}
-.proposal-link strong,.proposal-link span{display:block}
-.proposal-link strong,.proposal-link-arrow{color:var(--tamadev-blue)}
-.proposal-link strong{font-size:1.05rem;margin:.2rem 0}
-.proposal-link-arrow{margin-top:8px;font-weight:700}
-@media(max-width:650px){.wrap{width:calc(100% - 24px)}.hero-panel,main.wrap>section{margin-top:18px;padding:18px 12px}.grid-2{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:14px}}
+/* Keep the archive's original colors and use the same card language for reports. */
+.hero{border-bottom-color:#e3a677}
+.deck-frame iframe[src^="https://docs.google.com/"]{aspect-ratio:16/10}
+.section-header p{color:var(--muted)}
+#reports{border-top:1px solid var(--line);padding-top:1.5rem;scroll-margin-top:1rem}
+#reports h3{margin:1.3rem 0 .6rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem}
+.proposal-link{display:block;min-width:0;padding:.9rem 1rem;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);text-decoration:none}
+.proposal-link:hover{background:#e6f4f0;border-color:#8ab7b3}
+.proposal-link span,.proposal-link strong{display:block}
+.proposal-link strong{color:var(--ink);margin:.2rem 0}
+.proposal-link-arrow{color:var(--tama);font-weight:750;margin-top:.4rem}
+@media(max-width:650px){.grid-2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <a class="back" href="https://tamadev.jp/events/20261213/#timetable">← イベントページへ戻る</a>
-  <div class="hero-panel">
+  <a class="back" href="https://tamadev.jp/events/20261213/#slides">← イベントページへ戻る</a>
   <p class="eyebrow">TechTAMA 2026 Conference · 多摩.dev #6</p>
   <h1>登壇資料・開催レポート</h1>
   <p class="lead"><time datetime="2026-12-13">2026年12月13日（日）</time>・聖蹟桜ヶ丘<br>登壇資料を当日のタイムテーブル順に掲載。参加者・登壇者のレポートと、当日のX投稿もまとめました。</p>
   <nav class="nav" aria-label="掲載内容へ移動"><a href="#morning">午前</a><a href="#parallel">午後・2トラック</a><a href="#evening">夕方・LT</a><a href="#reports">開催レポート・関連記事</a></nav>
-  </div>
 </div></header>
 <main class="wrap">
-  <aside class="intro"><strong>スライドの見方</strong><p>「スライドを表示」でページ内に開きます。表示されない場合は「資料を別タブで開く」をお使いください。公開資料が確認できていない枠には、確認状況を表示しています。</p><p>出典：<a href="https://fortee.jp/techtama-26-conf/timetable" target="_blank" rel="noopener noreferrer">Forteeのタイムテーブル</a>・<a href="https://tamadev.connpass.com/event/408780/presentation/" target="_blank" rel="noopener noreferrer">connpassの資料一覧</a>・登壇者の公開ページ</p></aside>
+  <aside class="intro"><strong>スライドの見方</strong><p>公開スライドは各セッションのカード内で閲覧できます。表示されないときは「資料を別タブで開く」をお使いください。</p><p>出典：<a href="https://fortee.jp/techtama-26-conf/timetable" target="_blank" rel="noopener noreferrer">Forteeのタイムテーブル</a>・<a href="https://tamadev.connpass.com/event/408780/presentation/" target="_blank" rel="noopener noreferrer">connpassの資料一覧</a>・登壇者の公開ページ</p></aside>
 <section id="morning" aria-labelledby="morning-title"><h2 id="morning-title">午前｜オープニング・キーノート・トーク</h2>
 <div class="single">
     <article class="session" data-track="多摩川" id="slot-1015-1">
@@ -95,8 +47,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">高橋直規</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/hiliteeternal/techtama26conf" target="_blank" rel="noopener noreferrer" aria-label="オープニングの資料を別タブで開く">資料を別タブで開く</a></div>
-      <details class="deck"><summary aria-label="オープニングのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/c7120c39baf74e76b61c15e87ff7d3e0" title="オープニングのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/c7120c39baf74e76b61c15e87ff7d3e0" title="オープニングのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1040-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T10:40:00+09:00">10:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:20:00+09:00">11:20</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -104,8 +55,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">こうの</p>
       
       <div class="actions"><a class="direct" href="https://www.docswell.com/s/hk_it7/KX2RWM-2026-12-12-techtama" target="_blank" rel="noopener noreferrer" aria-label="地域コミュニティってなんだっけ？の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://note.com/hk_it7/n/nc9de6cfab172" target="_blank" rel="noopener noreferrer">キーノートの要約</a></div>
-      <details class="deck"><summary aria-label="地域コミュニティってなんだっけ？のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://www.docswell.com/slide/KX2RWM/embed" title="地域コミュニティってなんだっけ？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://www.docswell.com/slide/KX2RWM/embed" title="地域コミュニティってなんだっけ？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1125-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:25:00+09:00">11:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:45:00+09:00">11:45</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -113,8 +63,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">77web</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/77web/what-are-newbies-afraid-of-dot-key" target="_blank" rel="noopener noreferrer" aria-label="勉強会・技術コミュニティの何が怖いのか？の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/2ac54e5d-5f58-4c53-b88f-baf6e5baf2dc" target="_blank" rel="noopener noreferrer" aria-label="勉強会・技術コミュニティの何が怖いのか？のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="勉強会・技術コミュニティの何が怖いのか？のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/7d3779cfa49e45188b8bc85844198de1" title="勉強会・技術コミュニティの何が怖いのか？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/7d3779cfa49e45188b8bc85844198de1" title="勉強会・技術コミュニティの何が怖いのか？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1150-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:50:00+09:00">11:50</time><span aria-hidden="true">–</span><time datetime="2026-12-13T12:10:00+09:00">12:10</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -123,8 +72,7 @@ section[id]{scroll-margin-top:16px}
       
       <div class="actions"><a class="direct" href="https://www.docswell.com/s/Insurtech-lab/Z6NQJ4-2026-12-13-082250" target="_blank" rel="noopener noreferrer" aria-label="メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたことの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/62dcf70d-e91c-454d-8f85-b8736e5ab6a9" target="_blank" rel="noopener noreferrer" aria-label="メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたことのセッション概要（Fortee、別タブ）">セッション概要</a><a class="secondary" href="https://note.com/rich_hyssop406/n/nb7935732a428" target="_blank" rel="noopener noreferrer">登壇レポート</a></div>
       
-      <details class="deck"><summary aria-label="メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたことのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://www.docswell.com/slide/Z6NQJ4/embed" title="メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたことのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://www.docswell.com/slide/Z6NQJ4/embed" title="メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたことのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
 </div>
 </section>
@@ -137,8 +85,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">おおくらまさふみ</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/okuramasafumi/techtama" target="_blank" rel="noopener noreferrer" aria-label="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/2b2f560c-eaf4-449a-82bf-b6960000e01b" target="_blank" rel="noopener noreferrer" aria-label="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/f58223bdbe184ad5bf2faa372ac73d64" title="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/f58223bdbe184ad5bf2faa372ac73d64" title="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1320-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T13:20:00+09:00">13:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:00:00+09:00">14:00</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
@@ -156,8 +103,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">AkitoTsukahara</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/akitotsukahara/chuudoutai-toiu-kirikuchi-de-enjiniaringu-o-torae-naoshi-te-miru" target="_blank" rel="noopener noreferrer" aria-label="中動態という切り口で、エンジニアリングを捉え直してみるの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/795d5248-36c3-4824-91da-9778c43c7dbe" target="_blank" rel="noopener noreferrer" aria-label="中動態という切り口で、エンジニアリングを捉え直してみるのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="中動態という切り口で、エンジニアリングを捉え直してみるのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/b1882369a9c74789a6a596525d5b5a93" title="中動態という切り口で、エンジニアリングを捉え直してみるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/b1882369a9c74789a6a596525d5b5a93" title="中動態という切り口で、エンジニアリングを捉え直してみるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1405-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:05:00+09:00">14:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:25:00+09:00">14:25</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
@@ -175,8 +121,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">gara</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/contour_gara/shitagaki-toiu-joutai-to-keiyaku-niyoru-sekkei" target="_blank" rel="noopener noreferrer" aria-label="下書きという状態と契約による設計の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/7b22197e-9ef8-4486-bb65-2ad654d6e8d3" target="_blank" rel="noopener noreferrer" aria-label="下書きという状態と契約による設計のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="下書きという状態と契約による設計のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/94d47141068146baa0b117b8debeb75a" title="下書きという状態と契約による設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/94d47141068146baa0b117b8debeb75a" title="下書きという状態と契約による設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1440-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:40:00+09:00">14:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:00:00+09:00">15:00</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
@@ -185,8 +130,7 @@ section[id]{scroll-margin-top:16px}
       
       <div class="actions"><a class="direct" href="https://www.docswell.com/s/yoheiyohei4/KL34V4-pair-programming-again-with-ai" target="_blank" rel="noopener noreferrer" aria-label="AIでペアプロを減らし、そしてまた増やしたの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/0ecc6d51-c0a9-41b2-a69e-0121239a427e" target="_blank" rel="noopener noreferrer" aria-label="AIでペアプロを減らし、そしてまた増やしたのセッション概要（Fortee、別タブ）">セッション概要</a></div>
       
-      <details class="deck"><summary aria-label="AIでペアプロを減らし、そしてまた増やしたのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://www.docswell.com/slide/KL34V4/embed" title="AIでペアプロを減らし、そしてまた増やしたのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://www.docswell.com/slide/KL34V4/embed" title="AIでペアプロを減らし、そしてまた増やしたのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
 </div>
 <div class="pair">
@@ -196,16 +140,13 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">hmatsu47(まつ)</p>
       
       <div class="actions"><a class="direct" href="https://www.docswell.com/s/hmatsu47/ZR8V82-techtama2026" target="_blank" rel="noopener noreferrer" aria-label="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/ef6f7eb3-59b0-4be3-874b-e4c8f15000ca" target="_blank" rel="noopener noreferrer" aria-label="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://www.docswell.com/slide/ZR8V82/embed" title="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://www.docswell.com/slide/ZR8V82/embed" title="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1505-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">大栗川</span><span class="state pending">当日変更</span></div>
-      <h3>当日のプログラム変更</h3>
-      
-      <p class="muted">15:05の予定セッションは当日のプログラム変更により掲載対象外です。</p>
-      
-      
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
+      <h3>AIエージェントに社内情報を渡しても権限は壊さない ― MCPで作る権限付きエンタープライズ検索</h3>
+      <p class="speaker">木村聡</p>
+      <div class="actions"><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/7a0c5923-4e4b-4de2-8759-bcc0480e6166" target="_blank" rel="noopener noreferrer">セッション概要</a></div>
     </article>
 </div>
 <div class="pair">
@@ -215,8 +156,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">nikkie</p>
       
       <div class="actions"><a class="direct" href="https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1" target="_blank" rel="noopener noreferrer" aria-label="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/1fa681a9-b224-4fab-a20e-9a09fad7941a" target="_blank" rel="noopener noreferrer" aria-label="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1" title="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1" title="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1540-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:40:00+09:00">15:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:00:00+09:00">16:00</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
@@ -224,8 +164,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">ゆきお</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/yukio0113/techtama2026firstpenguinyukio" target="_blank" rel="noopener noreferrer" aria-label="2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/d0dfdd43-7d67-44cd-bb36-50641a8a5200" target="_blank" rel="noopener noreferrer" aria-label="2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/1f88e457c1b7406cb90def0c2abe3ad3" title="2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/1f88e457c1b7406cb90def0c2abe3ad3" title="2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
 </div>
 <div class="pair">
@@ -235,8 +174,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">ktaira</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/kt52/slide-show" target="_blank" rel="noopener noreferrer" aria-label="絵文字の国のたぬき ~ Raccoons in Emojiland ~の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/8a0c97de-6a15-4466-84a9-f9a645e46095" target="_blank" rel="noopener noreferrer" aria-label="絵文字の国のたぬき ~ Raccoons in Emojiland ~のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="絵文字の国のたぬき ~ Raccoons in Emojiland ~のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/fb67fa0532ff402d890af1b09f7a3258" title="絵文字の国のたぬき ~ Raccoons in Emojiland ~のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/fb67fa0532ff402d890af1b09f7a3258" title="絵文字の国のたぬき ~ Raccoons in Emojiland ~のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1605-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:05:00+09:00">16:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:25:00+09:00">16:25</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
@@ -244,8 +182,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">イデー</p>
       
       <div class="actions"><a class="direct" href="https://www.docswell.com/s/idee_tm/Z3J2EE-2026-12-13-010152" target="_blank" rel="noopener noreferrer" aria-label="越境型キャリアの実践の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/3c3fbbfd-a5fa-4b76-8bd3-590ab41297bb" target="_blank" rel="noopener noreferrer" aria-label="越境型キャリアの実践のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="越境型キャリアの実践のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://www.docswell.com/slide/Z3J2EE/embed" title="越境型キャリアの実践のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://www.docswell.com/slide/Z3J2EE/embed" title="越境型キャリアの実践のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
 </div>
 <div class="pair">
@@ -255,8 +192,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">川崎 雄太</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/cscengineer/tachikawa-engineer-unplanned-career" target="_blank" rel="noopener noreferrer" aria-label="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/fcac8409-0b97-446f-8ed3-b4ee55fc8961" target="_blank" rel="noopener noreferrer" aria-label="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計のセッション概要（Fortee、別タブ）">セッション概要</a><a class="secondary" href="https://zenn.dev/yuta_k0911/articles/7ee38034750d57" target="_blank" rel="noopener noreferrer">登壇レポート</a></div>
-      <details class="deck"><summary aria-label="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/fc2e69c079a44ddcbce854540493f426" title="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/fc2e69c079a44ddcbce854540493f426" title="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1640-2">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:40:00+09:00">16:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T17:20:00+09:00">17:20</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
@@ -276,8 +212,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">Steve Aoki</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/aokiplayer/eating-weeds-growing-connections" target="_blank" rel="noopener noreferrer" aria-label="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/5a7ec86a-fd0f-494d-8337-f828939449f7" target="_blank" rel="noopener noreferrer" aria-label="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/b65e75f83466440b88f0fbd4a222b52f" title="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/b65e75f83466440b88f0fbd4a222b52f" title="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1805-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:05:00+09:00">18:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:10:00+09:00">18:10</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -285,8 +220,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">西から来た馬づらの男 · LT</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/nishiuma/techtama-2026-conference-beppu01" target="_blank" rel="noopener noreferrer" aria-label="地域コミュニティという優しいアウトプットの挑戦の場、と私の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/e53fcf95-e2f1-4fd7-90b7-7ced87685697" target="_blank" rel="noopener noreferrer" aria-label="地域コミュニティという優しいアウトプットの挑戦の場、と私のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="地域コミュニティという優しいアウトプットの挑戦の場、と私のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/c3c734ae5e5e4091bbf2b27aafe8f628" title="地域コミュニティという優しいアウトプットの挑戦の場、と私のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/c3c734ae5e5e4091bbf2b27aafe8f628" title="地域コミュニティという優しいアウトプットの挑戦の場、と私のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1810-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:10:00+09:00">18:10</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:15:00+09:00">18:15</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -294,8 +228,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">てらうちたかし · LT</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/takter00/presen-50454211-ab52-4778-b799-93752ce335af" target="_blank" rel="noopener noreferrer" aria-label="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたものの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/0228e721-bfdc-4582-beb1-052460edea77" target="_blank" rel="noopener noreferrer" aria-label="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもののセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもののスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/59deae260aa94b72a4fde5f54b3eaf36" title="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもののスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/59deae260aa94b72a4fde5f54b3eaf36" title="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもののスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1815-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:15:00+09:00">18:15</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:20:00+09:00">18:20</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -303,8 +236,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">ほにゃにゃ · LT</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/honyanya/same-reading-different-meaning" target="_blank" rel="noopener noreferrer" aria-label="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/dbdb94b6-3e8f-4367-af12-51c343c365f0" target="_blank" rel="noopener noreferrer" aria-label="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/ce4797ced01546e89e803f1d3b9b16f4" title="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/ce4797ced01546e89e803f1d3b9b16f4" title="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1820-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:20:00+09:00">18:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:25:00+09:00">18:25</time></span><span class="track">多摩川</span><span class="state pending">公開資料未確認</span></div>
@@ -315,12 +247,12 @@ section[id]{scroll-margin-top:16px}
       
     </article>
     <article class="session" data-track="多摩川" id="slot-1825-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:25:00+09:00">18:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:30:00+09:00">18:30</time></span><span class="track">多摩川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:25:00+09:00">18:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:30:00+09:00">18:30</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
       <h3>エンジニアリングとはPDCAを回すことと見つけたり</h3>
       <p class="speaker">TDD野郎 · LT</p>
       
-      <div class="actions"><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/269dee7d-fbe3-40e9-90c2-7d0c2d87ac85" target="_blank" rel="noopener noreferrer" aria-label="エンジニアリングとはPDCAを回すことと見つけたりのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      
+      <div class="actions"><a class="direct" href="https://speakerdeck.com/letsdotdd/the-way-of-engineering-is-found-in-running-the-pdca-cycle" target="_blank" rel="noopener noreferrer">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/269dee7d-fbe3-40e9-90c2-7d0c2d87ac85" target="_blank" rel="noopener noreferrer" aria-label="エンジニアリングとはPDCAを回すことと見つけたりのセッション概要（Fortee、別タブ）">セッション概要</a></div>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/af747cb1972b47509243660efea449a6" title="TDD野郎さんのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1830-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:30:00+09:00">18:30</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:35:00+09:00">18:35</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -328,8 +260,7 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">とりい · LT</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/hiro_torii/kojin-kaihatsu-ni-chousen-shita-karakoso-erareta-koto" target="_blank" rel="noopener noreferrer" aria-label="個人開発に挑戦したからこそ得られたことの資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/795fbaf8-94e5-412a-bf21-4a17d2fde6fe" target="_blank" rel="noopener noreferrer" aria-label="個人開発に挑戦したからこそ得られたことのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="個人開発に挑戦したからこそ得られたことのスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/76059bdd948947bf97c2a4d9268c24d9" title="個人開発に挑戦したからこそ得られたことのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/76059bdd948947bf97c2a4d9268c24d9" title="個人開発に挑戦したからこそ得られたことのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1835-1">
       <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:35:00+09:00">18:35</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:40:00+09:00">18:40</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
@@ -337,24 +268,22 @@ section[id]{scroll-margin-top:16px}
       <p class="speaker">うーたん · LT</p>
       
       <div class="actions"><a class="direct" href="https://speakerdeck.com/ohmori_yusuke/eigo-ga-hotondo-hanasenai-boku-ga-taiwan-no-kanfarensu-de-kaiwa-dekita-riyuu" target="_blank" rel="noopener noreferrer" aria-label="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由の資料を別タブで開く">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/f0f27dbf-8eee-4004-8ea7-f43ed5c6263a" target="_blank" rel="noopener noreferrer" aria-label="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由のセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      <details class="deck"><summary aria-label="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由のスライドを表示">スライドを表示</summary>
-        <div class="deck-frame"></div><template><iframe src="https://speakerdeck.com/player/f1e29a7a67cb4b26b2a999b794658b17" title="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></template></details>
+      <div class="deck-frame"><iframe src="https://speakerdeck.com/player/f1e29a7a67cb4b26b2a999b794658b17" title="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1840-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:40:00+09:00">18:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:45:00+09:00">18:45</time></span><span class="track">多摩川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:40:00+09:00">18:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:45:00+09:00">18:45</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
       <h3>西多摩のど田舎に移住した私が獅子舞で笛を吹くまで</h3>
       <p class="speaker">かはぴぴ · LT</p>
       
-      <div class="actions"><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/b717d1ca-2ced-40e5-966e-fe005bc222be" target="_blank" rel="noopener noreferrer" aria-label="西多摩のど田舎に移住した私が獅子舞で笛を吹くまでのセッション概要（Fortee、別タブ）">セッション概要</a></div>
-      
+      <div class="actions"><a class="direct" href="https://docs.google.com/presentation/d/1NaJsagYh9KqHLJSk0hBngd4ppPMlwScuUcPwvrFQfD8/edit?slide=id.h777aba2ec63a37be_0_3#slide=id.h777aba2ec63a37be_0_3" target="_blank" rel="noopener noreferrer">資料を別タブで開く</a><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/b717d1ca-2ced-40e5-966e-fe005bc222be" target="_blank" rel="noopener noreferrer" aria-label="西多摩のど田舎に移住した私が獅子舞で笛を吹くまでのセッション概要（Fortee、別タブ）">セッション概要</a></div>
+      <div class="deck-frame"><iframe src="https://docs.google.com/presentation/d/1NaJsagYh9KqHLJSk0hBngd4ppPMlwScuUcPwvrFQfD8/preview?slide=id.h777aba2ec63a37be_0_3" title="かはぴぴさんのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1905-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T19:05:00+09:00">19:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T19:15:00+09:00">19:15</time></span><span class="track">多摩川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T19:05:00+09:00">19:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T19:15:00+09:00">19:15</time></span><span class="track">多摩川</span><span class="state pending">29ページ目は公開確認待ち</span></div>
       <h3>クロージング</h3>
       <p class="speaker">高橋直規</p>
-      
-      
-      
+      <p class="muted">クロージングはオープニングと同じ資料の29ページ目からです。</p>
+      <div class="actions"><a class="direct" href="https://speakerdeck.com/hiliteeternal/techtama26conf?slide=29" target="_blank" rel="noopener noreferrer">オープニングと共通の資料（別タブ）</a></div>
     </article>
 </div>
 </section>
@@ -445,18 +374,6 @@ section[id]{scroll-margin-top:16px}
     </div>
   </section>
 </main>
-<footer class="wrap"><a href="https://tamadev.jp/events/20261213/#timetable">イベントページへ戻る</a></footer>
-<script>
-for (const deck of document.querySelectorAll('.deck')) {
-  deck.addEventListener('toggle', () => {
-    if (!deck.open) return;
-    const frame = deck.querySelector('.deck-frame');
-    const template = deck.querySelector('template');
-    if (!template) return;
-    frame.append(template.content.cloneNode(true));
-    template.remove();
-  });
-}
-</script>
+<footer class="wrap"><a href="https://tamadev.jp/events/20261213/#slides">イベントページへ戻る</a></footer>
 </body>
 </html>
