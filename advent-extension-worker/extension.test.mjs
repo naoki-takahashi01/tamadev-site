@@ -5,13 +5,18 @@ import fs from 'node:fs';
 import worker from './src/index.mjs';
 
 const db=new DatabaseSync(':memory:');
-for(const file of ['0001_extension.sql','0002_profiles.sql','0003_entry_ownership.sql','0004_edit_device.sql']){
+db.exec('PRAGMA foreign_keys=ON');
+for(const file of ['0001_extension.sql','0002_profiles.sql','0003_entry_ownership.sql','0004_edit_device.sql','0005_article_history.sql']){
  db.exec(fs.readFileSync(new URL('./migrations/'+file,import.meta.url),'utf8'));
 }
 const env={REGISTRATION_OPEN:'true',DB:{prepare(sql){
  const stmt=db.prepare(sql);
- const bound=params=>({all:async()=>({results:stmt.all(...params)}),run:async()=>({meta:{changes:stmt.run(...params).changes}})});
+ const bound=params=>({first:async()=>stmt.get(...params)??null,all:async()=>({results:stmt.all(...params)}),execute:()=>({meta:{changes:stmt.run(...params).changes}}),run:async()=>({meta:{changes:stmt.run(...params).changes}})});
  return {...bound([]),bind:(...params)=>bound(params)};
+},async batch(statements){
+ db.exec('BEGIN');
+ try{const out=statements.map(stmt=>stmt.execute()); db.exec('COMMIT'); return out;}
+ catch(e){db.exec('ROLLBACK');throw e;}
 }}};
 const base='https://example.test';
 const get=(path='/',cookie='',e=env)=>worker.fetch(new Request(base+path,{headers:{Cookie:cookie}}),e);
@@ -105,75 +110,66 @@ test('rate limit, JST cutoff, and deletion after signup closes',async()=>{
  assert.equal(await location(post('/delete',{id:slotId(day)},cookie)),'/?status=removed#register');
 });
 
-test('only entry owner may update title and HTTPS article URL, even after the signup deadline',async()=>{
+const editDay='2026-12-30', editPage='/edit?day='+editDay;
+const original={day:editDay,author:'後日追記の人',title:'最初のタイトル',profile:'https://example.org/author'};
+let editorOwner;
+const articleRow=()=>db.prepare('SELECT day,author,title,url,profile_url FROM extension_entries WHERE id=?').get(slotId(editDay));
+const versions=()=>db.prepare('SELECT revision,title,url FROM extension_article_history WHERE entry_id=? ORDER BY revision').all(slotId(editDay));
+test('anyone can open the edit form and update the article alone, even after signup closes',async()=>{
  now();
- const day='2026-12-30', owner=await newCookie(), other=await newCookie();
- const original={day,author:'後日追記の人',profile:'https://example.org/author'};
- assert.equal(await location(post('/register',original,owner)),'/?status=sent#register');
- const id=slotId(day);
- const form={id,title:'記事「完成」',url:'https://example.org/story?x=1&y=2',day:'2026-12-31',author:'別人',profile:'https://example.org/other'};
- assert.match(await (await get('/',owner)).text(),/自分の投稿を編集/);
- assert.doesNotMatch(await (await get('/',other)).text(),/自分の投稿を編集/);
- assert.equal((await get('/edit?id='+id,owner)).status,404);
- assert.equal((await post('/edit',form,owner,'https://other.example')).status,403);
- assert.equal(await location(post('/edit',form,other)),'/?status=cantedit#extension');
- assert.equal(await location(post('/edit',form)),'/?status=cantedit#extension');
- assert.equal(await location(post('/edit',{...form,url:'http://example.org'},owner)),'/?status=badedit#extension');
- const oldId=slotId('2026-12-29');
- assert.equal(await location(post('/edit',{...form,id:oldId},owner)),'/?status=cantedit#extension');
- now('2027-01-01T00:00:00+09:00');
- assert.equal(await location(post('/edit',form,owner)),'/?status=edited#extension');
- const stored=db.prepare('SELECT day,author,title,url,profile_url FROM extension_entries WHERE id=?').get(id);
- assert.deepEqual({...stored},{day,author:original.author,title:form.title,url:form.url,profile_url:original.profile});
- const publicHtml=await (await get()).text();
- assert(publicHtml.includes('href="https://example.org/story?x=1&amp;y=2"')&&publicHtml.includes(form.title));
- assert.equal(await location(post('/edit',{id,title:'',url:''},owner)),'/?status=edited#extension');
- assert.doesNotMatch(await (await get()).text(),/example.org\/story/);
-});
-
-test('existing owners may link one edit-only device, even after closing; codes expire and are single-use',async()=>{
- now();
- const day='2026-12-30', owner=await newCookie(), other=await newCookie(), third=await newCookie();
- const id=slotId(day);
- // Reuse the already-populated test day after removing its earlier synthetic fixture.
- db.prepare('DELETE FROM extension_entries WHERE id=?').run(id);
- assert.equal(await location(post('/register',{day,author:'端末連携の人'},owner)),'/?status=sent#register');
- const ownId=slotId(day);
- const old=await (await get('/',owner)).text();
- assert(old.includes('/edit-code'));
- assert(!((await (await get('/',other)).text()).includes('/edit-code')));
- assert.equal(await location(post('/edit-code',{id:ownId},other)),'/?status=cantedit#extension');
- assert.equal((await post('/edit-code',{id:ownId},owner,'https://other.example')).status,403);
- async function issue(){
-  const response=await post('/edit-code',{id:ownId},owner);
-  assert.equal(response.status,200);
-  assert.match(response.headers.get('Cache-Control'),/no-store/);
-  const code=(await response.text()).match(/value="([a-f0-9]{8}(?:-[a-f0-9]{8}){3})"/)[1];
-  return code;
+ editorOwner=await newCookie();
+ assert.equal(await location(post('/register',original,editorOwner)),'/?status=sent#register');
+ const id=slotId(editDay);
+ const start={id,day:editDay,revision:0,title:'記事「完成」',url:'https://example.org/story?x=1&y=2'};
+ assert.match(await (await get()).text(),/href="\/edit\?day=2026-12-30">最初のタイトル/);
+ const edit=await (await get(editPage)).text();
+ assert.match(edit,/id="edit-title"[^>]+value="最初のタイトル"/);
+ assert.doesNotMatch(edit,/name="author"|name="profile"|action="\/restore"/);
+ assert.equal((await post('/edit',start,'','https://other.example')).status,403);
+ assert.equal((await post('/edit',start,'',base,{...env,SUBMIT_LIMITER:{limit:async()=>({success:false})}})).status,429);
+ for(const url of ['http://example.org','javascript:alert(1)','https://user@example.org','https://example.org/'+ 'x'.repeat(1500)]){
+  assert.equal(await location(post('/edit',{...start,url})),editPage+'&status=badedit');
  }
- const first=await issue();
- const second=await issue();
- assert.notEqual(first,second);
- assert(!((await (await get()).text()).includes(second)));
- assert.equal(await location(post('/connect-edit',{code:first},other)),'/?status=badcode&connect=1#edit-device');
- assert.equal(await location(post('/connect-edit',{code:second})),'/?status=needcookie&connect=1#edit-device');
- assert.equal(await location(post('/connect-edit',{code:second},owner)),'/?status=badcode&connect=1#edit-device');
- const result=await Promise.all([location(post('/connect-edit',{code:second},other)),location(post('/connect-edit',{code:second},third))]);
- assert.deepEqual(result.slice().sort(),['/?status=badcode&connect=1#edit-device','/?status=connected#extension']);
- const linked=result[0].includes('connected')?other:third;
- const linkedPage=await (await get('/',linked)).text();
- assert(linkedPage.includes('自分の投稿を編集')&&!linkedPage.includes('/edit-code')&&!linkedPage.includes('自分の投稿を削除'));
- assert.equal(await location(post('/delete',{id:ownId},linked)),'/?status=notmine#register');
- assert.equal(await location(post('/edit',{id:ownId,title:'端末から追記',url:'https://example.org/article'},linked)),'/?status=edited#extension');
+ assert.equal((await get('/edit?day=2026-12-25')).status,404);
+ assert.equal((await post('/edit',{...start,day:'2027-01-01'})).status,400);
+ assert.equal(await location(post('/edit',{...start,id:slotId('2026-12-29')})),editPage+'&status=conflict');
  now('2027-01-01T00:00:00+09:00');
- assert((await get('/?connect=1')).headers.get('Set-Cookie'));
- const expired=await issue();
- now('2027-01-01T00:15:00+09:00');
- assert.equal(await location(post('/connect-edit',{code:expired},third)),'/?status=badcode&connect=1#edit-device');
- const fresh=await issue(), replacement=result[0].includes('connected')?third:other;
- assert.equal(await location(post('/connect-edit',{code:fresh},replacement)),'/?status=connected#extension');
- assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},linked)),'/?status=cantedit#extension');
- assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},replacement)),'/?status=edited#extension');
- assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},owner)),'/?status=edited#extension');
- assert.equal(await location(post('/delete',{id:ownId},owner)),'/?status=removed#register');
+ assert.equal(await location(post('/edit',{...start,author:'編集者',profile:'https://example.net/'})),'/?status=edited#extension');
+ assert.deepEqual({...articleRow()},{day:editDay,author:original.author,title:start.title,url:start.url,profile_url:original.profile});
+ const publicHtml=await (await get()).text();
+ assert(publicHtml.includes('href="https://example.org/story?x=1&amp;y=2"')&&publicHtml.includes(start.title));
+ assert.equal(versions().length,1);
+ assert.equal(await location(post('/edit',{...start,revision:1})),'/?status=edited#extension');
+ assert.equal(versions().length,1);
+});
+test('competing edits use one revision and only the registering browser can restore earlier text',async()=>{
+ const id=slotId(editDay), team2=await (await get('/',editorOwner)).headers.get('Set-Cookie'), fields={id,day:editDay,revision:1,url:''};
+ assert.equal(team2,null);
+ const concurrent=await Promise.all([location(post('/edit',{...fields,title:'次の版'})),location(post('/edit',{...fields,title:'もう一つの版'}))]);
+ assert.deepEqual(concurrent.sort(),[editPage+'&status=conflict','/?status=edited#extension'].sort());
+ assert.equal(versions().length,2);
+ const ownerHtml=await (await get(editPage,editorOwner)).text(), guest=await (await get(editPage)).text();
+ assert.match(ownerHtml,/変更履歴・復元/);
+ assert.match(ownerHtml,/最初のタイトル/);
+ assert.doesNotMatch(guest,/最初のタイトル|変更履歴・復元/);
+ const restore={id,day:editDay,revision:2,target:1};
+ assert.equal(await location(post('/restore',restore)),editPage+'&status=notrestore');
+ const other=(await (await get('/',editorOwner)).text()).includes('自分の投稿を削除');
+ assert.equal(other,true);
+ assert.equal(await location(post('/restore',restore,'__Host-tamadev-advent-owner='+'1'.repeat(64))),editPage+'&status=notrestore');
+ assert.equal(await location(post('/delete',{id})),'/?status=notmine#register');
+ assert.equal((await post('/restore',restore,editorOwner,'https://other.example')).status,403);
+ assert.equal(await location(post('/restore',{...restore,revision:1},editorOwner)),editPage+'&status=conflict');
+ assert.equal(await location(post('/restore',restore,editorOwner)),'/?status=restored#extension');
+ assert.equal(articleRow().title,original.title);
+ assert.equal(versions().length,3);
+});
+test('edit can be stopped without affecting reading, secure restoration, or deleting',async()=>{
+ const id=slotId(editDay), stopped={...env,PUBLIC_EDIT_ENABLED:'false'};
+ assert.doesNotMatch(await (await get('/', '', stopped)).text(),/href="\/edit\?day=/);
+ assert.match(await (await get(editPage,editorOwner,stopped)).text(),/変更履歴・復元/);
+ assert.equal((await post('/edit',{id,day:editDay,revision:3,title:'停止中',url:''},'',base,stopped)).status,403);
+ assert.equal(await location(post('/restore',{id,day:editDay,revision:3,target:2},editorOwner,base,stopped)),'/?status=restored#extension');
+ assert.equal(await location(post('/delete',{id},editorOwner,base,stopped)),'/?status=removed#register');
+ assert.equal(db.prepare('SELECT count(*) AS n FROM extension_article_history WHERE entry_id=?').get(id).n,0);
 });
