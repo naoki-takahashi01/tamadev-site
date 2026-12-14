@@ -27,6 +27,15 @@
 .proposal-link strong{color:var(--ink);margin:.2rem 0}
 .proposal-link-arrow{color:var(--tama);font-weight:750;margin-top:.4rem}
 @media(max-width:650px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+/* Use each article's published preview, not a live embed. */
+#reports .article-preview{overflow:hidden;padding:0}
+.article-preview-media{background:#e6f4f0;aspect-ratio:1200/630}
+.article-preview-media img{display:block;width:100%;height:100%;object-fit:contain}
+.article-preview-body{padding:.9rem 1rem;min-width:0}
+@media(min-width:651px){
+  #reports .article-preview-featured{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);align-items:center}
+  #reports .article-preview-featured:has(.article-preview-media[hidden]){display:block}
+}
 </style>
 </head>
 <body>
@@ -294,69 +303,107 @@
       <p>TechTAMAの一日を、参加者・登壇者が公開したレポートや感想から振り返れます。</p>
     </div>
 
-    <a class="card proposal-link" href="https://posfie.com/@asagayanaoki/p/HtcnyoQ" target="_blank" rel="noopener noreferrer">
-      <span>主催者によるまとめ｜Posfie</span>
-      <strong>TechTAMA 2026 ConferenceのX投稿まとめ</strong>
-      <span>当日の会場の様子や、参加者・登壇者の感想を振り返れます。</span>
-      <span class="proposal-link-arrow" aria-hidden="true">Posfieで見る →</span>
+    <a class="card proposal-link article-preview article-preview-featured" href="https://posfie.com/@asagayanaoki/p/HtcnyoQ" target="_blank" rel="noopener noreferrer">
+      <div class="article-preview-media"><img src="https://s.tgstc.com/ogp3/9a32893de970489f754c5aa302f991b9-1200x630.jpeg" alt="" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+      <div class="article-preview-body">
+        <span>主催者によるまとめ｜Posfie</span>
+        <strong>TechTAMA 2026 ConferenceのX投稿まとめ</strong>
+        <span>当日の会場の様子や、参加者・登壇者の感想を振り返れます。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">Posfieで見る →</span>
+      </div>
     </a>
 
     <!-- 主催の開催レポートが公開されたら、この位置に追加 -->
     <h3>参加・登壇レポート</h3>
     <div class="grid-2">
-      <a class="card proposal-link" href="https://note.com/mob_engineer/n/n4e3ca7787ed7" target="_blank" rel="noopener noreferrer">
-        <span>参加レポート｜note</span>
-        <strong>TechTAMA 2026 Conference イベントレポート</strong>
-        <span>モブエンジニアさんが、オープニングから各セッションでの学びを振り返ります。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://note.com/mob_engineer/n/n4e3ca7787ed7" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://assets.st-note.com/production/uploads/images/348859249/rectangle_large_type_2_93f9b2e0995aa03df8ed5ffbbcaf39cf.png?fit=bounds&amp;quality=85&amp;width=1280" alt="" width="1280" height="670" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>参加レポート｜note</span>
+          <strong>TechTAMA 2026 Conference イベントレポート</strong>
+          <span>モブエンジニアさんが、オープニングから各セッションでの学びを振り返ります。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://five-hun.hatenablog.com/entry/2026/12/14/013847" target="_blank" rel="noopener noreferrer">
-        <span>参加レポート｜はてなブログ</span>
-        <strong>TechTAMA 2026 Conference に参加した</strong>
-        <span>5hunさんによる、多摩.devに初参加した日の記録です。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://five-hun.hatenablog.com/entry/2026/12/14/013847" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://ogimage.blog.st-hatena.com/14945776032081963412/14729835035354536221/1797210555" alt="" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>参加レポート｜はてなブログ</span>
+          <strong>TechTAMA 2026 Conference に参加した</strong>
+          <span>5hunさんによる、多摩.devに初参加した日の記録です。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://note.com/rich_hyssop406/n/nb7935732a428" target="_blank" rel="noopener noreferrer">
-        <span>参加・登壇レポート｜note</span>
-        <strong>TechTAMA2026 Conferenceに参加してきました</strong>
-        <span>小泉岳人さんが、ご自身の登壇や聴講したセッションを振り返ります。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://note.com/rich_hyssop406/n/nb7935732a428" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://assets.st-note.com/production/uploads/images/349345543/rectangle_large_type_2_737f2ec666bfc0ca3b0426e07504d0c4.png?fit=bounds&amp;quality=85&amp;width=1280" alt="" width="1280" height="670" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>参加・登壇レポート｜note</span>
+          <strong>TechTAMA2026 Conferenceに参加してきました</strong>
+          <span>小泉岳人さんが、ご自身の登壇や聴講したセッションを振り返ります。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://zenn.dev/yuta_k0911/articles/7ee38034750d57" target="_blank" rel="noopener noreferrer">
-        <span>登壇レポート｜Zenn</span>
-        <strong>地元・多摩のTechTAMA 2026 Conferenceで登壇してきました！</strong>
-        <span>川崎雄太さんが、地元で登壇した経緯と発表後の感想をまとめています。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://zenn.dev/yuta_k0911/articles/7ee38034750d57" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://res.cloudinary.com/zenn/image/upload/s--Y7E6PM8c--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%259C%25B0%25E5%2585%2583%25E3%2583%25BB%25E5%25A4%259A%25E6%2591%25A9%25E3%2581%25AETechTAMA%25202026%2520Conference%25E3%2581%25A7%25E7%2599%25BB%25E5%25A3%2587%25E3%2581%2597%25E3%2581%25A6%25E3%2581%258D%25E3%2581%25BE%25E3%2581%2597%25E3%2581%259F%25EF%25BC%2581%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:yuta_k0911%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUdObXl4WVhtUjlJaW9Yc0ZSam1DVGxxX2VLcG9MWHVOeVRheEZmUmtmbmhrQT1zOTYtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE" alt="" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>登壇レポート｜Zenn</span>
+          <strong>地元・多摩のTechTAMA 2026 Conferenceで登壇してきました！</strong>
+          <span>川崎雄太さんが、地元で登壇した経緯と発表後の感想をまとめています。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://nikkie-ftnext.hatenablog.com/entry/thank-you-awesome-techtama26conf-spread-your-area" target="_blank" rel="noopener noreferrer">
-        <span>参加・登壇レポート｜はてなブログ</span>
-        <strong>面積を増やす #techtama26conf</strong>
-        <span>nikkieさんが、発信で見つけてもらう機会を広げるという学びを振り返ります。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://nikkie-ftnext.hatenablog.com/entry/thank-you-awesome-techtama26conf-spread-your-area" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://ogimage.blog.st-hatena.com/8599973812319890363/14729835035354502682/1797173173" alt="" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>参加・登壇レポート｜はてなブログ</span>
+          <strong>面積を増やす #techtama26conf</strong>
+          <span>nikkieさんが、発信で見つけてもらう機会を広げるという学びを振り返ります。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://note.com/hk_it7/n/nc9de6cfab172" target="_blank" rel="noopener noreferrer">
-        <span>キーノート｜note</span>
-        <strong>地域コミュニティってなんだっけ？</strong>
-        <span>こうのさんが公開した、キーノートのエッセンシャル版です。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://note.com/hk_it7/n/nc9de6cfab172" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://assets.st-note.com/production/uploads/images/349029759/rectangle_large_type_2_d3846349e331844fb2b89cecd9ed1071.png?fit=bounds&amp;quality=85&amp;width=1280" alt="" width="1280" height="670" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>キーノート｜note</span>
+          <strong>地域コミュニティってなんだっけ？</strong>
+          <span>こうのさんが公開した、キーノートのエッセンシャル版です。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
     </div>
 
     <h3>関連記事</h3>
     <div class="grid-2">
-      <a class="card proposal-link" href="https://note.com/beppu01/n/ne68a8de399f5" target="_blank" rel="noopener noreferrer">
-        <span>開催当日のアドベントカレンダー｜note</span>
-        <strong>多摩.devの魅力はなんぼあっても良いですからね</strong>
-        <span>西から来た馬ヅラの男さんが、TechTAMA当日の朝に多摩.devの各回を振り返った記事です。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://note.com/beppu01/n/ne68a8de399f5" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://assets.st-note.com/production/uploads/images/348773520/rectangle_large_type_2_f79dfcb816ceb1f3f43ac40b505dd3f5.png?fit=bounds&amp;quality=85&amp;width=1280" alt="" width="1280" height="670" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>開催当日のアドベントカレンダー｜note</span>
+          <strong>多摩.devの魅力はなんぼあっても良いですからね</strong>
+          <span>西から来た馬ヅラの男さんが、TechTAMA当日の朝に多摩.devの各回を振り返った記事です。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
-      <a class="card proposal-link" href="https://yagamo-style.com/2026/tamadev-advent-2026/" target="_blank" rel="noopener noreferrer">
-        <span>登壇テーマの背景｜Yagamo Style</span>
-        <strong>多摩.dev で多摩川を味わうことになった（みんなで）</strong>
-        <span>Steve Aokiさんが、多摩川をきっかけにしたつながりと、TechTAMAでスタッフを務めるまでの経緯を紹介しています。</span>
-        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      <a class="card proposal-link article-preview" href="https://yagamo-style.com/2026/tamadev-advent-2026/" target="_blank" rel="noopener noreferrer">
+        <div class="article-preview-media"><img src="https://yagamo-style.com/images/open_graph_logo.png" alt="" width="1200" height="630" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+        <div class="article-preview-body">
+          <span>登壇テーマの背景｜Yagamo Style</span>
+          <strong>多摩.dev で多摩川を味わうことになった（みんなで）</strong>
+          <span>Steve Aokiさんが、多摩川をきっかけにしたつながりと、TechTAMAでスタッフを務めるまでの経緯を紹介しています。</span>
+          <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+        </div>
       </a>
     </div>
+
+    <h3>ポッドキャスト</h3>
+    <a class="card proposal-link article-preview article-preview-featured" href="https://fortegp05.github.io/aozorafm/episode/507" target="_blank" rel="noopener noreferrer">
+      <div class="article-preview-media"><img src="https://fortegp05.github.io/aozorafm/images/artwork.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+      <div class="article-preview-body">
+        <span>ポッドキャスト｜aozora.fm</span>
+        <strong>507. TechTAMA 2026 Conference感想</strong>
+        <span>FORTEさんが、TechTAMAに参加した感想を音声で振り返ります。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">エピソードを聴く →</span>
+      </div>
+    </a>
 
     <h3>Xの投稿</h3>
     <div class="grid-2">
@@ -376,5 +423,12 @@
   </section>
 </main>
 <footer class="wrap"><a href="https://tamadev.jp/events/20261213/#slides">イベントページへ戻る</a></footer>
+<script>
+for (const cover of document.querySelectorAll('.article-preview-media img')) {
+  const hideCover = () => { cover.parentElement.hidden = true; };
+  cover.addEventListener('error', hideCover, { once: true });
+  if (cover.complete && cover.naturalWidth === 0) hideCover();
+}
+</script>
 </body>
 </html>
