@@ -82,6 +82,16 @@ test('browser Access cookie uses the same full verification and cannot override 
  const cookiePost=new Request(base+'/manage/action',{method:'POST',headers:{Cookie:'CF_Authorization='+valid,Origin:'https://other.example.test'},body:new URLSearchParams({action:'approve'})});
  assert.equal((await worker.fetch(cookiePost,env)).status,403);
 });
+test('verified Cloudflare runtime identity still requires the expected application and organizer',async()=>{
+ const request=()=>new Request(base+'/manage');
+ const access=(email,audience=aud)=>({access:{aud:audience,getIdentity:async()=>({email})}});
+ assert.equal((await worker.fetch(request(),env,access(env.ORGANIZER_EMAIL))).status,200);
+ assert.equal((await worker.fetch(request(),env,access('other@example.test'))).status,403);
+ assert.equal((await worker.fetch(request(),env,access(env.ORGANIZER_EMAIL,'different-app'))).status,403);
+ assert.equal((await worker.fetch(request(),env,{access:{aud,getIdentity:async()=>null}})).status,403);
+ assert.equal((await worker.fetch(new Request(base+'/manage',{headers:owner}),env,{access:{aud,getIdentity:async()=>null}})).status,200);
+ assert.equal((await worker.fetch(request(),{...env,ACCESS_AUD:''},access(env.ORGANIZER_EMAIL))).status,403);
+});
 test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
  for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){
    const r=await worker.fetch(new Request(base+'/manage',{headers:{'Cf-Access-Jwt-Assertion':await token(overrides)}}),env);

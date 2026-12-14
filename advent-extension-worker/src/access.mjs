@@ -22,11 +22,20 @@ function applicationToken(req){
   .filter(x=>x.startsWith("CF_Authorization="));
  return values.length===1?values[0].slice("CF_Authorization=".length):null;
 }
-export async function isAdmin(req,env){
+export async function isAdmin(req,env,ctx){
  try{
   const issuer=String(env.ACCESS_TEAM_DOMAIN||"").trim().replace(/\/$/,"");
   const aud=String(env.ACCESS_AUD||"").trim();
   const email=String(env.ORGANIZER_EMAIL||"").trim().toLowerCase();
+  if(!aud||!email)return false;
+  // Cloudflare, not the caller, supplies this context for authenticated Worker invocations.
+  if(ctx?.access){
+   if(ctx.access.aud!==aud)return false;
+   try{
+    const identity=await ctx.access.getIdentity();
+    if(typeof identity?.email==="string")return identity.email.trim().toLowerCase()===email;
+   }catch{/* Fall back to validating the signed application token. */}
+  }
   if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer)||!aud||!email)return false;
   const token=applicationToken(req);
   if(!token||token.length>16384)return false;

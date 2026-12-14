@@ -69,11 +69,11 @@ async function post(req,url,env,admin){
  if(!sql||typeof sql!=='string')return simple('操作が正しくありません。',400);
  const res=await env.DB.prepare(sql).bind(id).run();return go('/manage',res.meta.changes?'done':'busy');
 }
-export default {async fetch(req,env){
+export default {async fetch(req,env,ctx){
  const url=new URL(req.url);
  try{
   const management=url.pathname==='/manage'||url.pathname.startsWith('/manage/');
-  const admin=management&&await isAdmin(req,env);
+  const admin=management&&await isAdmin(req,env,ctx);
   if(management&&!admin)return simple('主催者のみ閲覧・操作できます。',403);
   if(req.method==='POST')return await post(req,url,env,admin);
   if(req.method!=='GET'&&req.method!=='HEAD')return simple('未対応です。',405);
