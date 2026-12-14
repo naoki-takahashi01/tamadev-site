@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import worker from './src/index.mjs';
 const db=new DatabaseSync(':memory:');
 db.exec(fs.readFileSync(new URL('./migrations/0001_extension.sql',import.meta.url),'utf8'));
+db.exec(fs.readFileSync(new URL('./migrations/0002_profiles.sql',import.meta.url),'utf8'));
 const issuer='https://tamadev-test.cloudflareaccess.com';
 const aud='example-audience';
 const env={REGISTRATION_OPEN:'true',ACCESS_TEAM_DOMAIN:issuer,ACCESS_AUD:aud,ORGANIZER_EMAIL:'host@example.test',DB:{prepare(sql){
@@ -103,6 +104,32 @@ test('retired January 1 slot is not public or bookable, but existing data is pre
  assert(admin.includes('対象期間外（保存済み）'));
  assert(admin.includes(retired.author));
  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM extension_entries WHERE id='retired'").get().n,1);
+});
+test('optional website profile and avatar are public only after approval',async()=>{
+ const pic='UklGRlgAAABXRUJQVlA4IEwAAABwBgCdASqAAIAAPm02mkmkIyKhIIgAgA2JaW7hdJAAVnYi8QVHPbEXiCo57Yi8QVHPbEXiCo57Yi8QU9AA/vrbO//160tzbiAAAAAA';
+ const profile='https://github.com/example';
+ const d={day:'2026-12-28',author:'プロフィールテスト',title:'任意入力',profile,avatar:pic};
+ for(const invalid of ['javascript:alert(1)','https://example.com@evil.example/','http://example.com/']){
+  assert.equal((await post('/register',{...d,profile:invalid})).headers.get('Location'),'/?status=invalid#register');
+ }
+ assert.equal((await post('/register',{...d,avatar:btoa('<svg onload=alert(1)>')})).headers.get('Location'),'/?status=badimage#register');
+ assert.equal((await post('/register',{...d,avatar:pic+'A'.repeat(24576)})).headers.get('Location'),'/?status=badimage#register');
+ assert.equal((await post('/register',d)).headers.get('Location'),'/?status=sent#register');
+ let html=await (await get('/')).text();
+ assert(!html.includes(pic)&&!html.includes(profile));
+ const id=db.prepare('SELECT id FROM extension_entries WHERE author=?').get(d.author).id;
+ const adminHtml=await (await get('/manage',true)).text();
+ assert(adminHtml.includes(pic)&&adminHtml.includes(profile));
+ assert.equal((await post('/manage/action',{id,action:'approve'},true)).headers.get('Location'),'/manage?status=done');
+ html=await (await get('/')).text();
+ assert(html.includes('data:image/webp;base64,'+pic));
+ assert(html.includes('href="'+profile+'" target="_blank" rel="noopener noreferrer"'));
+ assert.equal((await post('/manage/edit',{id,author:d.author,title:'変更'},true)).headers.get('Location'),'/manage?status=done');
+ assert((await (await get('/')).text()).includes(pic));
+ assert.equal((await post('/manage/edit',{id,author:d.author,title:'更新',remove_avatar:'1',profile:'https://x.com/example'},true)).headers.get('Location'),'/manage?status=done');
+ html=await (await get('/')).text();
+ assert(!html.includes(pic)&&html.includes('https://x.com/example'));
+ assert((await (await get('/avatar.js')).text()).includes('canvas'));
 });
 test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
  for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){
