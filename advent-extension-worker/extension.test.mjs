@@ -120,6 +120,8 @@ test('anyone can open the edit form and update the article alone, even after sig
  editorOwner=await newCookie();
  assert.equal(await location(post('/register',original,editorOwner)),'/?status=sent#register');
  const id=slotId(editDay);
+ const initialHome=await (await get()).text();
+ assert.doesNotMatch(initialHome,/<a class="article-card"/);
  const start={id,day:editDay,revision:0,title:'記事「完成」',url:'https://example.org/story?x=1&y=2'};
  assert.match(await (await get()).text(),/href="\/edit\?day=2026-12-30">最初のタイトル/);
  const edit=await (await get(editPage)).text();
@@ -138,6 +140,9 @@ test('anyone can open the edit form and update the article alone, even after sig
  assert.deepEqual({...articleRow()},{day:editDay,author:original.author,title:start.title,url:start.url,profile_url:original.profile});
  const publicHtml=await (await get()).text();
  assert(publicHtml.includes('href="https://example.org/story?x=1&amp;y=2"')&&publicHtml.includes(start.title));
+ assert.match(publicHtml,/<a class="article-card" href="https:\/\/example\.org\/story\?x=1&amp;y=2" target="_blank" rel="noopener noreferrer"><span class="article-card-content"><span class="article-card-label">記事を読む<\/span><span class="article-card-domain">example\.org<\/span>/);
+ assert.match(publicHtml, /href="\/edit\?day=2026-12-30">記事「完成」<\/a>/);
+
  assert.equal(versions().length,1);
  assert.equal(await location(post('/edit',{...start,revision:1})),'/?status=edited#extension');
  assert.equal(versions().length,1);
