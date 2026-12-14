@@ -1,0 +1,20 @@
+{
+  "name": "tamadev-advent-2026",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "REGISTRATION_OPEN": "false" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "tamadev-advent-2026",
+    // 実際に作った専用D1のIDに置換する。本番ランチのIDは使わない。
+    "database_id": "00000000-0000-4000-8000-000000000000",
+    "migrations_dir": "migrations"
+  }],
+  "ratelimits": [{
+    "name": "SUBMIT_LIMITER",
+    "namespace_id": "2026122601",
+    "simple": { "limit": 10, "period": 60 }
+  }]
+}
