@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>登壇資料 | TechTAMA 2026 Conference | 多摩.dev</title>
-<meta name="description" content="2026年12月13日のTechTAMA 2026 Conference。公開された登壇資料を当日のタイムテーブル順にまとめています。">
+<title>登壇資料・開催レポート | TechTAMA 2026 Conference | 多摩.dev</title>
+<meta name="description" content="2026年12月13日のTechTAMA 2026 Conference。登壇資料と開催レポート、当日のX投稿まとめを掲載しています。">
 <link rel="canonical" href="https://tamadev.jp/events/20261213/slides/">
 <link rel="icon" href="/favicon.ico">
 <style>
@@ -13,15 +13,77 @@
 .intro{margin:1.35rem 0 2.1rem;background:#e6f4f0;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}.intro p:last-child{margin:0;font-size:.9rem}section{margin:0 0 2.2rem}h2{font-size:clamp(1.25rem,4vw,1.65rem);margin:0 0 .65rem}h3{font-size:1.07rem;line-height:1.48;margin:.38rem 0 .28rem}.single,.pair,.track-head{display:grid;gap:.72rem}.pair,.track-head{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-bottom:.72rem;align-items:start}.track-head{margin-bottom:.6rem}.track-head div{padding:.55rem .9rem;border-radius:10px;background:var(--tama-bg);color:var(--tama);font-weight:800}.track-head div+div{background:var(--okuri-bg);color:var(--okuri)}.track-head small{display:inline-block;margin-left:.4rem;font-weight:500}
 .session{min-width:0;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid #338579;border-radius:12px;background:white}.session[data-track="大栗川"]{border-inline-start-color:#bf713e}.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .48rem;font-size:.82rem}.clock{font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{margin:0 .14rem}.track,.state{font-weight:700;padding:.05rem .48rem;border-radius:4px}.track{color:var(--tama);background:var(--tama-bg)}.session[data-track="大栗川"] .track{background:var(--okuri-bg);color:var(--okuri)}.state.available{background:#eef6f1;color:#265a43}.state.pending,.speaker,.muted{color:var(--muted)}.speaker,.muted{font-size:.9rem;margin-bottom:.45rem}.actions{font-size:.9rem}.direct{font-weight:730}.deck{margin-top:.65rem}.deck summary{cursor:pointer;display:list-item;width:fit-content;max-width:100%;padding:.43rem .74rem;border-radius:8px;background:var(--tama-bg);color:var(--tama);font-weight:750}.deck summary:hover{background:#cae8e0}.deck-frame{width:min(100%,50rem);margin-top:.75rem}.deck-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#e6f0ef}.deck-frame iframe[src^="https://www.docswell.com/"]{aspect-ratio:1.6}footer{padding:0 0 2rem}
 @media(max-width:650px){.wrap{width:calc(100% - 24px)}.track-head{display:none}.pair{grid-template-columns:minmax(0,1fr);gap:.45rem;position:relative;margin-bottom:1.12rem}.session{padding:.72rem}.eyebrow{font-size:.78rem}}
+
+/* Colors and card styling from the official event page. */
+    :root {
+      --tamadev-orange: #e47b47;
+      --tamadev-blue: #283f7b;
+      --tamadev-sky: #73bfdc;
+      --tamadev-bg: #f4fbfa;
+      --tamadev-mint: #dff2ef;
+      --tamadev-card: #ffffff;
+      --tamadev-text: #22313f;
+      --tamadev-subtext: #5d6b78;
+      --tamadev-border: #d7e7e4;
+      --tamadev-shadow: 0 10px 30px rgba(26,49,69,.08);
+      --tamadev-radius: 20px;
+      --container: 1100px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 18px;
+    }
+    .card {
+      padding: 20px;
+      background: #fff;
+      border: 1px solid var(--tamadev-border);
+      border-radius: 18px;
+    }
+    .proposal-link {
+      display: block;
+      color: var(--tamadev-subtext);
+      text-decoration: none;
+      transition:
+        border-color .2s ease,
+        background-color .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+body{background:radial-gradient(circle at top right,rgba(115,191,220,.18),transparent 28%),radial-gradient(circle at top left,rgba(228,123,71,.10),transparent 24%),var(--tamadev-bg);color:var(--tamadev-text);line-height:1.7}
+a{color:var(--tamadev-blue)}
+.wrap{width:min(calc(100% - 32px),var(--container))}
+.hero{background:transparent;color:var(--tamadev-text);padding:18px 0 0;border:0}
+.hero-panel,main.wrap>section{margin:28px 0;padding:28px 24px;background:var(--tamadev-card);border:1px solid var(--tamadev-border);border-radius:var(--tamadev-radius);box-shadow:var(--tamadev-shadow)}
+.hero-panel{margin-bottom:0}
+.back,.eyebrow,.lead,.speaker,.muted{color:var(--tamadev-subtext)}
+.eyebrow{margin-top:0}
+h1,h2,.session h3{color:var(--tamadev-blue)}
+h1{font-size:clamp(1.8rem,5vw,3rem)}
+h2{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.3;margin:0 0 18px}
+.nav a{color:var(--tamadev-blue);border-color:var(--tamadev-border);background:var(--tamadev-bg)}
+.nav a:hover,.proposal-link:hover{background:#f2f9f8;border-color:var(--tamadev-sky)}
+.intro{margin:18px 0 0;background:var(--tamadev-mint);border-color:var(--tamadev-border)}
+.session{border-color:var(--tamadev-border);border-inline-start-color:#338579;border-radius:18px}
+section[id]{scroll-margin-top:16px}
+.section-header p{color:var(--tamadev-subtext)}
+#reports h3{margin:22px 0 10px;color:var(--tamadev-blue)}
+.proposal-link strong,.proposal-link span{display:block}
+.proposal-link strong,.proposal-link-arrow{color:var(--tamadev-blue)}
+.proposal-link strong{font-size:1.05rem;margin:.2rem 0}
+.proposal-link-arrow{margin-top:8px;font-weight:700}
+@media(max-width:650px){.wrap{width:calc(100% - 24px)}.hero-panel,main.wrap>section{margin-top:18px;padding:18px 12px}.grid-2{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:14px}}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
   <a class="back" href="https://tamadev.jp/events/20261213/#timetable">← イベントページへ戻る</a>
+  <div class="hero-panel">
   <p class="eyebrow">TechTAMA 2026 Conference · 多摩.dev #6</p>
-  <h1>登壇資料</h1>
-  <p class="lead"><time datetime="2026-12-13">2026年12月13日（日）</time>・聖蹟桜ヶ丘<br>公開された資料を当日のタイムテーブル順にまとめました。</p>
-  <nav class="nav" aria-label="時間帯を選ぶ"><a href="#morning">午前</a><a href="#parallel">午後・2トラック</a><a href="#evening">夕方・LT</a></nav>
+  <h1>登壇資料・開催レポート</h1>
+  <p class="lead"><time datetime="2026-12-13">2026年12月13日（日）</time>・聖蹟桜ヶ丘<br>登壇資料を当日のタイムテーブル順に掲載。参加者・登壇者のレポートと、当日のX投稿もまとめました。</p>
+  <nav class="nav" aria-label="掲載内容へ移動"><a href="#morning">午前</a><a href="#parallel">午後・2トラック</a><a href="#evening">夕方・LT</a><a href="#reports">開催レポート・関連記事</a></nav>
+  </div>
 </div></header>
 <main class="wrap">
   <aside class="intro"><strong>スライドの見方</strong><p>「スライドを表示」でページ内に開きます。表示されない場合は「資料を別タブで開く」をお使いください。公開資料が確認できていない枠には、確認状況を表示しています。</p><p>出典：<a href="https://fortee.jp/techtama-26-conf/timetable" target="_blank" rel="noopener noreferrer">Forteeのタイムテーブル</a>・<a href="https://tamadev.connpass.com/event/408780/presentation/" target="_blank" rel="noopener noreferrer">connpassの資料一覧</a>・登壇者の公開ページ</p></aside>
@@ -296,6 +358,92 @@
     </article>
 </div>
 </section>
+  <section id="reports" class="section" aria-labelledby="reports-title">
+    <div class="section-header">
+      <h2 id="reports-title">開催レポート・関連記事</h2>
+      <p>TechTAMAの一日を、参加者・登壇者が公開したレポートや感想から振り返れます。</p>
+    </div>
+
+    <a class="card proposal-link" href="https://posfie.com/@asagayanaoki/p/HtcnyoQ" target="_blank" rel="noopener noreferrer">
+      <span>主催者によるまとめ｜Posfie</span>
+      <strong>TechTAMA 2026 ConferenceのX投稿まとめ</strong>
+      <span>当日の会場の様子や、参加者・登壇者の感想を振り返れます。</span>
+      <span class="proposal-link-arrow" aria-hidden="true">Posfieで見る →</span>
+    </a>
+
+    <!-- 主催の開催レポートが公開されたら、この位置に追加 -->
+    <h3>参加・登壇レポート</h3>
+    <div class="grid-2">
+      <a class="card proposal-link" href="https://note.com/mob_engineer/n/n4e3ca7787ed7" target="_blank" rel="noopener noreferrer">
+        <span>参加レポート｜note</span>
+        <strong>TechTAMA 2026 Conference イベントレポート</strong>
+        <span>モブエンジニアさんが、オープニングから各セッションでの学びを振り返ります。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://five-hun.hatenablog.com/entry/2026/12/14/013847" target="_blank" rel="noopener noreferrer">
+        <span>参加レポート｜はてなブログ</span>
+        <strong>TechTAMA 2026 Conference に参加した</strong>
+        <span>5hunさんによる、多摩.devに初参加した日の記録です。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://note.com/rich_hyssop406/n/nb7935732a428" target="_blank" rel="noopener noreferrer">
+        <span>参加・登壇レポート｜note</span>
+        <strong>TechTAMA2026 Conferenceに参加してきました</strong>
+        <span>小泉岳人さんが、ご自身の登壇や聴講したセッションを振り返ります。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://zenn.dev/yuta_k0911/articles/7ee38034750d57" target="_blank" rel="noopener noreferrer">
+        <span>登壇レポート｜Zenn</span>
+        <strong>地元・多摩のTechTAMA 2026 Conferenceで登壇してきました！</strong>
+        <span>川崎雄太さんが、地元で登壇した経緯と発表後の感想をまとめています。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://nikkie-ftnext.hatenablog.com/entry/thank-you-awesome-techtama26conf-spread-your-area" target="_blank" rel="noopener noreferrer">
+        <span>参加・登壇レポート｜はてなブログ</span>
+        <strong>面積を増やす #techtama26conf</strong>
+        <span>nikkieさんが、発信で見つけてもらう機会を広げるという学びを振り返ります。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://note.com/hk_it7/n/nc9de6cfab172" target="_blank" rel="noopener noreferrer">
+        <span>キーノート｜note</span>
+        <strong>地域コミュニティってなんだっけ？</strong>
+        <span>こうのさんが公開した、キーノートのエッセンシャル版です。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+    </div>
+
+    <h3>関連記事</h3>
+    <div class="grid-2">
+      <a class="card proposal-link" href="https://note.com/beppu01/n/ne68a8de399f5" target="_blank" rel="noopener noreferrer">
+        <span>開催当日のアドベントカレンダー｜note</span>
+        <strong>多摩.devの魅力はなんぼあっても良いですからね</strong>
+        <span>西から来た馬ヅラの男さんが、TechTAMA当日の朝に多摩.devの各回を振り返った記事です。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+      <a class="card proposal-link" href="https://yagamo-style.com/2026/tamadev-advent-2026/" target="_blank" rel="noopener noreferrer">
+        <span>登壇テーマの背景｜Yagamo Style</span>
+        <strong>多摩.dev で多摩川を味わうことになった（みんなで）</strong>
+        <span>Steve Aokiさんが、多摩川をきっかけにしたつながりと、TechTAMAでスタッフを務めるまでの経緯を紹介しています。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">別タブで開く →</span>
+      </a>
+    </div>
+
+    <h3>Xの投稿</h3>
+    <div class="grid-2">
+      <a class="card proposal-link" href="https://x.com/search?q=%23techtama26conf+since%3A2026-12-13+until%3A2026-12-14&amp;src=typed_query&amp;f=live" target="_blank" rel="noopener noreferrer">
+        <span>X｜12月13日</span>
+        <strong>#techtama26conf 当日の投稿</strong>
+        <span>開催日に投稿されたセッションの感想や会場の様子を検索します。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">Xで見る →</span>
+      </a>
+      <a class="card proposal-link" href="https://x.com/search?q=%23techtama26conf+since%3A2026-12-13&amp;src=typed_query&amp;f=live" target="_blank" rel="noopener noreferrer">
+        <span>X｜開催日以降</span>
+        <strong>#techtama26conf 開催後の感想</strong>
+        <span>当日以降の感想、ブログやスライドの公開案内を検索します。</span>
+        <span class="proposal-link-arrow" aria-hidden="true">Xで見る →</span>
+      </a>
+    </div>
+  </section>
 </main>
 <footer class="wrap"><a href="https://tamadev.jp/events/20261213/#timetable">イベントページへ戻る</a></footer>
 <script>
