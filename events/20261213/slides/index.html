@@ -27,7 +27,7 @@
 :root{color-scheme:light;--paper:#f4fbfa;--ink:#203a43;--muted:#4b626a;--line:#cadee0;--tama:#07534f;--tama-bg:#dff1ee;--okuri:#81401f;--okuri-bg:#f9e8db}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"Hiragino Sans",Meiryo,sans-serif;overflow-wrap:anywhere}.wrap{width:min(100% - 36px,69rem);margin-inline:auto}a{color:var(--tama);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #aa4919;outline-offset:3px}p{margin:.25em 0 .7em}.hero{background:linear-gradient(122deg,#123e46,#156961);color:#fff;padding:1.4rem 0 1.8rem;border-bottom:5px solid #e3a677}.back{color:#e7faf7}.eyebrow{font-size:.87rem;font-weight:750;letter-spacing:.045em;margin:1.35rem 0 .35rem;color:#e5f4ef}h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.14;margin:0 0 .35em}.lead{font-size:1.02rem;color:#f4fffc}.nav,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .8rem}.nav{margin-top:1.15rem}.nav a{padding:.35rem .76rem;border:1px solid #8ab7b3;border-radius:100px;color:#fff;text-decoration:none}.nav a:hover{background:#235d60}
 .intro{margin:1.35rem 0 2.1rem;background:#e6f4f0;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem}.intro p:last-child{margin:0;font-size:.9rem}section{margin:0 0 2.2rem}h2{font-size:clamp(1.25rem,4vw,1.65rem);margin:0 0 .65rem}h3{font-size:1.07rem;line-height:1.48;margin:.38rem 0 .28rem}.single,.pair,.track-head{display:grid;gap:.72rem}.pair,.track-head{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{margin-bottom:.72rem;align-items:start}.track-head{margin-bottom:.6rem}.track-head div{padding:.55rem .9rem;border-radius:10px;background:var(--tama-bg);color:var(--tama);font-weight:800}.track-head div+div{background:var(--okuri-bg);color:var(--okuri)}.track-head small{display:inline-block;margin-left:.4rem;font-weight:500}
-.session{min-width:0;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid #338579;border-radius:12px;background:white}.session[data-track="大栗川"]{border-inline-start-color:#bf713e}.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .48rem;font-size:.82rem}.clock{font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{margin:0 .14rem}.track,.state{font-weight:700;padding:.05rem .48rem;border-radius:4px}.track{color:var(--tama);background:var(--tama-bg)}.session[data-track="大栗川"] .track{background:var(--okuri-bg);color:var(--okuri)}.state.available{background:#eef6f1;color:#265a43}.state.pending,.speaker,.muted{color:var(--muted)}.speaker,.muted{font-size:.9rem;margin-bottom:.45rem}.actions{font-size:.9rem}.direct{font-weight:730}.deck-frame{width:min(100%,50rem);margin-top:.75rem}.deck-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#e6f0ef}.deck-frame iframe[src^="https://www.docswell.com/"]{aspect-ratio:1.6}footer{padding:0 0 2rem}
+.session{min-width:0;padding:.9rem 1rem;border:1px solid var(--line);border-inline-start:4px solid #338579;border-radius:12px;background:white}.session[data-track="大栗川"]{border-inline-start-color:#bf713e}.session-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .48rem;font-size:.82rem}.clock{font-weight:760;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{margin:0 .14rem}.track,.state{font-weight:700;padding:.05rem .48rem;border-radius:4px}.track{color:var(--tama);background:var(--tama-bg)}.session[data-track="大栗川"] .track{background:var(--okuri-bg);color:var(--okuri)}.state.pending,.speaker,.muted{color:var(--muted)}.speaker,.muted{font-size:.9rem;margin-bottom:.45rem}.actions{font-size:.9rem}.direct{font-weight:730}.deck-frame{width:min(100%,50rem);margin-top:.75rem}.deck-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#e6f0ef}.deck-frame iframe[src^="https://www.docswell.com/"]{aspect-ratio:1.6}footer{padding:0 0 2rem}
 @media(max-width:650px){
   .wrap{width:calc(100% - 24px)}
   .session{padding:.72rem}
@@ -82,7 +82,7 @@
 <section id="morning" aria-labelledby="morning-title"><h2 id="morning-title">午前｜オープニング・キーノート・トーク</h2>
 <div class="single">
     <article class="session" data-track="多摩川" id="slot-1015-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T10:15:00+09:00">10:15</time><span aria-hidden="true">–</span><time datetime="2026-12-13T10:30:00+09:00">10:30</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T10:15:00+09:00">10:15</time><span aria-hidden="true">–</span><time datetime="2026-12-13T10:30:00+09:00">10:30</time></span><span class="track">多摩川</span></div>
       <h3>オープニング</h3>
       <p class="speaker">高橋直規</p>
       
@@ -90,7 +90,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/c7120c39baf74e76b61c15e87ff7d3e0" title="オープニングのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1040-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T10:40:00+09:00">10:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:20:00+09:00">11:20</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T10:40:00+09:00">10:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:20:00+09:00">11:20</time></span><span class="track">多摩川</span></div>
       <h3>地域コミュニティってなんだっけ？</h3>
       <p class="speaker">こうの</p>
       
@@ -98,7 +98,7 @@
       <div class="deck-frame"><iframe src="https://www.docswell.com/slide/KX2RWM/embed" title="地域コミュニティってなんだっけ？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1125-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:25:00+09:00">11:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:45:00+09:00">11:45</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:25:00+09:00">11:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T11:45:00+09:00">11:45</time></span><span class="track">多摩川</span></div>
       <h3>勉強会・技術コミュニティの何が怖いのか？</h3>
       <p class="speaker">77web</p>
       
@@ -106,7 +106,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/7d3779cfa49e45188b8bc85844198de1" title="勉強会・技術コミュニティの何が怖いのか？のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1150-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:50:00+09:00">11:50</time><span aria-hidden="true">–</span><time datetime="2026-12-13T12:10:00+09:00">12:10</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T11:50:00+09:00">11:50</time><span aria-hidden="true">–</span><time datetime="2026-12-13T12:10:00+09:00">12:10</time></span><span class="track">多摩川</span></div>
       <h3>メンバーが力を出せる場はどうつくる？ ～多摩のオーケストラを指揮して考えたこと</h3>
       <p class="speaker">小泉岳人</p>
       
@@ -120,7 +120,7 @@
 <div class="track-head" aria-hidden="true"><div>多摩川トラック <small>関戸公民館</small></div><div>大栗川トラック <small>関・一つむぎ館</small></div></div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1320-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T13:20:00+09:00">13:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:00:00+09:00">14:00</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T13:20:00+09:00">13:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:00:00+09:00">14:00</time></span><span class="track">多摩川</span></div>
       <h3>多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜</h3>
       <p class="speaker">おおくらまさふみ</p>
       
@@ -128,7 +128,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/f58223bdbe184ad5bf2faa372ac73d64" title="多摩多摩ではうまくいかないソフトウェア設計〜街作りに学ぶ、意図を実現する設計〜のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1320-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T13:20:00+09:00">13:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:00:00+09:00">14:00</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T13:20:00+09:00">13:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:00:00+09:00">14:00</time></span><span class="track">大栗川</span><span class="state pending">資料未掲載</span></div>
       <h3>大好きなコミュニティと長く付き合うために。自分の優先順位を整えるワークショップ</h3>
       <p class="speaker">kanami- · ワークショップ</p>
       
@@ -138,7 +138,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1405-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:05:00+09:00">14:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:25:00+09:00">14:25</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:05:00+09:00">14:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:25:00+09:00">14:25</time></span><span class="track">多摩川</span></div>
       <h3>中動態という切り口で、エンジニアリングを捉え直してみる</h3>
       <p class="speaker">AkitoTsukahara</p>
       
@@ -146,7 +146,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/b1882369a9c74789a6a596525d5b5a93" title="中動態という切り口で、エンジニアリングを捉え直してみるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1405-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:05:00+09:00">14:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:25:00+09:00">14:25</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:05:00+09:00">14:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T14:25:00+09:00">14:25</time></span><span class="track">大栗川</span><span class="state pending">資料未掲載</span></div>
       <h3>「東京生まれ田園調布育ち、23区内のやつ大体友達」だった自分が、多摩に家を買ってエンジニアとして楽しく生きている話</h3>
       <p class="speaker">HonMarkHunt</p>
       
@@ -156,7 +156,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1440-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:40:00+09:00">14:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:00:00+09:00">15:00</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:40:00+09:00">14:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:00:00+09:00">15:00</time></span><span class="track">多摩川</span></div>
       <h3>下書きという状態と契約による設計</h3>
       <p class="speaker">gara</p>
       
@@ -164,7 +164,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/94d47141068146baa0b117b8debeb75a" title="下書きという状態と契約による設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1440-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:40:00+09:00">14:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:00:00+09:00">15:00</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T14:40:00+09:00">14:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:00:00+09:00">15:00</time></span><span class="track">大栗川</span></div>
       <h3>AIでペアプロを減らし、そしてまた増やした</h3>
       <p class="speaker">Yohei Kajiro</p>
       
@@ -175,7 +175,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1505-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">多摩川</span></div>
       <h3>地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考える</h3>
       <p class="speaker">hmatsu47(まつ)</p>
       
@@ -183,7 +183,7 @@
       <div class="deck-frame"><iframe src="https://www.docswell.com/slide/ZR8V82/embed" title="地域の「宝」と「現物（リアル）」に目を向けよう〜多摩地域の通信史料館・ミュージアムの紹介、そして AI 時代の生き方を考えるのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1505-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:05:00+09:00">15:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T15:25:00+09:00">15:25</time></span><span class="track">大栗川</span><span class="state pending">資料未掲載</span></div>
       <h3>AIエージェントに社内情報を渡しても権限は壊さない ― MCPで作る権限付きエンタープライズ検索</h3>
       <p class="speaker">木村聡</p>
       <div class="actions"><a class="secondary" href="https://fortee.jp/techtama-26-conf/proposal/7a0c5923-4e4b-4de2-8759-bcc0480e6166" target="_blank" rel="noopener noreferrer">セッション概要</a></div>
@@ -191,7 +191,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1540-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:40:00+09:00">15:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:00:00+09:00">16:00</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:40:00+09:00">15:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:00:00+09:00">16:00</time></span><span class="track">多摩川</span></div>
       <h3>アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話</h3>
       <p class="speaker">nikkie</p>
       
@@ -199,7 +199,7 @@
       <div class="deck-frame"><iframe src="https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1" title="アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1540-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:40:00+09:00">15:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:00:00+09:00">16:00</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T15:40:00+09:00">15:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:00:00+09:00">16:00</time></span><span class="track">大栗川</span></div>
       <h3>2000年代からコミュニティをやっていたファーストペンギンは、どこへ行ったのか？</h3>
       <p class="speaker">ゆきお</p>
       
@@ -209,7 +209,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1605-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:05:00+09:00">16:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:25:00+09:00">16:25</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:05:00+09:00">16:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:25:00+09:00">16:25</time></span><span class="track">多摩川</span></div>
       <h3>絵文字の国のたぬき ~ Raccoons in Emojiland ~</h3>
       <p class="speaker">ktaira</p>
       
@@ -217,7 +217,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/fb67fa0532ff402d890af1b09f7a3258" title="絵文字の国のたぬき ~ Raccoons in Emojiland ~のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1605-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:05:00+09:00">16:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:25:00+09:00">16:25</time></span><span class="track">大栗川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:05:00+09:00">16:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T16:25:00+09:00">16:25</time></span><span class="track">大栗川</span></div>
       <h3>越境型キャリアの実践</h3>
       <p class="speaker">イデー</p>
       
@@ -227,7 +227,7 @@
 </div>
 <div class="pair">
     <article class="session" data-track="多摩川" id="slot-1640-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:40:00+09:00">16:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T17:20:00+09:00">17:20</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:40:00+09:00">16:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T17:20:00+09:00">17:20</time></span><span class="track">多摩川</span></div>
       <h3>立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計</h3>
       <p class="speaker">川崎 雄太</p>
       
@@ -235,7 +235,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/fc2e69c079a44ddcbce854540493f426" title="立川で生まれ育ったエンジニアの計画しなかったキャリア、偶発を呼び込む行動設計のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="大栗川" id="slot-1640-2">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:40:00+09:00">16:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T17:20:00+09:00">17:20</time></span><span class="track">大栗川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T16:40:00+09:00">16:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T17:20:00+09:00">17:20</time></span><span class="track">大栗川</span><span class="state pending">資料未掲載</span></div>
       <h3>ファシリテーション実践ワークショップ 〜設計して実践してふりかえる〜 @TAMA</h3>
       <p class="speaker">しょっち · ワークショップ</p>
       
@@ -247,7 +247,7 @@
 <section id="evening" aria-labelledby="evening-title"><h2 id="evening-title">夕方｜多摩川に合流・セッションとLT</h2>
 <div class="single">
     <article class="session" data-track="多摩川" id="slot-1740-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T17:40:00+09:00">17:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:00:00+09:00">18:00</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T17:40:00+09:00">17:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:00:00+09:00">18:00</time></span><span class="track">多摩川</span></div>
       <h3>草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-</h3>
       <p class="speaker">Steve Aoki · セッション</p>
       
@@ -255,7 +255,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/b65e75f83466440b88f0fbd4a222b52f" title="草を食べる話で広がった人とのつながり -自己開示と HRT から場について考える-のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1805-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:05:00+09:00">18:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:10:00+09:00">18:10</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:05:00+09:00">18:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:10:00+09:00">18:10</time></span><span class="track">多摩川</span></div>
       <h3>地域コミュニティという優しいアウトプットの挑戦の場、と私</h3>
       <p class="speaker">西から来た馬づらの男 · LT</p>
       
@@ -263,7 +263,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/c3c734ae5e5e4091bbf2b27aafe8f628" title="地域コミュニティという優しいアウトプットの挑戦の場、と私のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1810-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:10:00+09:00">18:10</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:15:00+09:00">18:15</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:10:00+09:00">18:10</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:15:00+09:00">18:15</time></span><span class="track">多摩川</span></div>
       <h3>吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもの</h3>
       <p class="speaker">てらうちたかし · LT</p>
       
@@ -271,7 +271,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/59deae260aa94b72a4fde5f54b3eaf36" title="吸収するだけのテイカーだった私が、当日スタッフになって手に入れたもののスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1815-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:15:00+09:00">18:15</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:20:00+09:00">18:20</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:15:00+09:00">18:15</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:20:00+09:00">18:20</time></span><span class="track">多摩川</span></div>
       <h3>「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違う</h3>
       <p class="speaker">ほにゃにゃ · LT</p>
       
@@ -279,7 +279,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/ce4797ced01546e89e803f1d3b9b16f4" title="「多摩」に住むと思ったら「多磨」でした — 同じ「たま」でも、指しているものは違うのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1820-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:20:00+09:00">18:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:25:00+09:00">18:25</time></span><span class="track">多摩川</span><span class="state pending">公開資料未確認</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:20:00+09:00">18:20</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:25:00+09:00">18:25</time></span><span class="track">多摩川</span><span class="state pending">資料未掲載</span></div>
       <h3>多摩川にまつわる祟りの話（実体験付き）</h3>
       <p class="speaker">フクイ@供養 · LT</p>
       
@@ -287,7 +287,7 @@
       
     </article>
     <article class="session" data-track="多摩川" id="slot-1825-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:25:00+09:00">18:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:30:00+09:00">18:30</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:25:00+09:00">18:25</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:30:00+09:00">18:30</time></span><span class="track">多摩川</span></div>
       <h3>エンジニアリングとはPDCAを回すことと見つけたり</h3>
       <p class="speaker">TDD野郎 · LT</p>
       
@@ -295,7 +295,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/af747cb1972b47509243660efea449a6" title="TDD野郎さんのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1830-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:30:00+09:00">18:30</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:35:00+09:00">18:35</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:30:00+09:00">18:30</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:35:00+09:00">18:35</time></span><span class="track">多摩川</span></div>
       <h3>個人開発に挑戦したからこそ得られたこと</h3>
       <p class="speaker">とりい · LT</p>
       
@@ -303,7 +303,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/76059bdd948947bf97c2a4d9268c24d9" title="個人開発に挑戦したからこそ得られたことのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1835-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:35:00+09:00">18:35</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:40:00+09:00">18:40</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:35:00+09:00">18:35</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:40:00+09:00">18:40</time></span><span class="track">多摩川</span></div>
       <h3>英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由</h3>
       <p class="speaker">うーたん · LT</p>
       
@@ -311,7 +311,7 @@
       <div class="deck-frame"><iframe src="https://speakerdeck.com/player/f1e29a7a67cb4b26b2a999b794658b17" title="英語がほとんど話せない僕が、台湾のカンファレンスで会話できた理由のスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1840-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:40:00+09:00">18:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:45:00+09:00">18:45</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T18:40:00+09:00">18:40</time><span aria-hidden="true">–</span><time datetime="2026-12-13T18:45:00+09:00">18:45</time></span><span class="track">多摩川</span></div>
       <h3>西多摩のど田舎に移住した私が獅子舞で笛を吹くまで</h3>
       <p class="speaker">かはぴぴ · LT</p>
       
@@ -319,7 +319,7 @@
       <div class="deck-frame"><iframe src="https://docs.google.com/presentation/d/1NaJsagYh9KqHLJSk0hBngd4ppPMlwScuUcPwvrFQfD8/preview?slide=id.h777aba2ec63a37be_0_3" title="かはぴぴさんのスライド" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     </article>
     <article class="session" data-track="多摩川" id="slot-1905-1">
-      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T19:05:00+09:00">19:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T19:15:00+09:00">19:15</time></span><span class="track">多摩川</span><span class="state available">資料あり</span></div>
+      <div class="session-meta"><span class="clock"><time datetime="2026-12-13T19:05:00+09:00">19:05</time><span aria-hidden="true">–</span><time datetime="2026-12-13T19:15:00+09:00">19:15</time></span><span class="track">多摩川</span></div>
       <h3>クロージング</h3>
       <p class="speaker">高橋直規</p>
       <div class="actions"><a class="direct" href="https://speakerdeck.com/hiliteeternal/techtama26conf?slide=29" target="_blank" rel="noopener noreferrer">オープニングと共通の資料（別タブ）</a></div>
