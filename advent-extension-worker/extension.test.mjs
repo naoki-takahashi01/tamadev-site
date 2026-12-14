@@ -64,6 +64,24 @@ test('original embed, all seven dates, moderated submit, publish, edit and dupli
  assert(!(await (await get('/')).text()).includes(t.author));
 });
 
+test('browser Access cookie uses the same full verification and cannot override a signed assertion', async()=>{
+ const browser=(value)=>new Request(base+'/manage',{headers:{Cookie:'other=value; CF_Authorization='+value}});
+ assert.equal((await worker.fetch(browser(await token()),env)).status,200);
+ for(const overrides of [{exp:1},{aud:['different-app']},{email:'other@example.test'},{iss:'https://other.cloudflareaccess.com'},{nbf:Math.floor(Date.now()/1000)+999}]){
+  assert.equal((await worker.fetch(browser(await token(overrides)),env)).status,403);
+ }
+ assert.equal((await worker.fetch(browser('not-a-token'),env)).status,403);
+ const valid=await token();
+ const [head,body,sig]=valid.split('.');
+ const invalidSignature=[head,body,(sig[0]==='A'?'B':'A')+sig.slice(1)].join('.');
+ assert.equal((await worker.fetch(browser(invalidSignature),env)).status,403);
+ const duplicate=new Request(base+'/manage',{headers:{Cookie:'CF_Authorization='+valid+'; CF_Authorization='+valid}});
+ assert.equal((await worker.fetch(duplicate,env)).status,403);
+ const headerFirst=new Request(base+'/manage',{headers:{Cookie:'CF_Authorization='+valid,'Cf-Access-Jwt-Assertion':'invalid'}});
+ assert.equal((await worker.fetch(headerFirst,env)).status,403);
+ const cookiePost=new Request(base+'/manage/action',{method:'POST',headers:{Cookie:'CF_Authorization='+valid,Origin:'https://other.example.test'},body:new URLSearchParams({action:'approve'})});
+ assert.equal((await worker.fetch(cookiePost,env)).status,403);
+});
 test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
  for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){
    const r=await worker.fetch(new Request(base+'/manage',{headers:{'Cf-Access-Jwt-Assertion':await token(overrides)}}),env);

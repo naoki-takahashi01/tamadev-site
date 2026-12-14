@@ -14,13 +14,21 @@ async function keys(issuer,kid){
  cached={issuer,keys:body.keys,until:Date.now()+60_000};
  return body.keys;
 }
+function applicationToken(req){
+ const assertion=req.headers.get("Cf-Access-Jwt-Assertion");
+ if(assertion!==null)return assertion;
+ // Browser requests may carry the same signed application token as a cookie.
+ const values=(req.headers.get("Cookie")||"").split(";").map(x=>x.trim())
+  .filter(x=>x.startsWith("CF_Authorization="));
+ return values.length===1?values[0].slice("CF_Authorization=".length):null;
+}
 export async function isAdmin(req,env){
  try{
   const issuer=String(env.ACCESS_TEAM_DOMAIN||"").trim().replace(/\/$/,"");
   const aud=String(env.ACCESS_AUD||"").trim();
   const email=String(env.ORGANIZER_EMAIL||"").trim().toLowerCase();
   if(!/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/.test(issuer)||!aud||!email)return false;
-  const token=req.headers.get("Cf-Access-Jwt-Assertion");
+  const token=applicationToken(req);
   if(!token||token.length>16384)return false;
   const parts=token.split(".");
   if(parts.length!==3)return false;
