@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import worker from './src/index.mjs';
 
 const db=new DatabaseSync(':memory:');
-for(const file of ['0001_extension.sql','0002_profiles.sql','0003_entry_ownership.sql']){
+for(const file of ['0001_extension.sql','0002_profiles.sql','0003_entry_ownership.sql','0004_edit_device.sql']){
  db.exec(fs.readFileSync(new URL('./migrations/'+file,import.meta.url),'utf8'));
 }
 const env={REGISTRATION_OPEN:'true',DB:{prepare(sql){
@@ -129,4 +129,51 @@ test('only entry owner may update title and HTTPS article URL, even after the si
  assert(publicHtml.includes('href="https://example.org/story?x=1&amp;y=2"')&&publicHtml.includes(form.title));
  assert.equal(await location(post('/edit',{id,title:'',url:''},owner)),'/?status=edited#extension');
  assert.doesNotMatch(await (await get()).text(),/example.org\/story/);
+});
+
+test('existing owners may link one edit-only device, even after closing; codes expire and are single-use',async()=>{
+ now();
+ const day='2026-12-30', owner=await newCookie(), other=await newCookie(), third=await newCookie();
+ const id=slotId(day);
+ // Reuse the already-populated test day after removing its earlier synthetic fixture.
+ db.prepare('DELETE FROM extension_entries WHERE id=?').run(id);
+ assert.equal(await location(post('/register',{day,author:'端末連携の人'},owner)),'/?status=sent#register');
+ const ownId=slotId(day);
+ const old=await (await get('/',owner)).text();
+ assert(old.includes('/edit-code'));
+ assert(!((await (await get('/',other)).text()).includes('/edit-code')));
+ assert.equal(await location(post('/edit-code',{id:ownId},other)),'/?status=cantedit#extension');
+ assert.equal((await post('/edit-code',{id:ownId},owner,'https://other.example')).status,403);
+ async function issue(){
+  const response=await post('/edit-code',{id:ownId},owner);
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('Cache-Control'),/no-store/);
+  const code=(await response.text()).match(/value="([a-f0-9]{8}(?:-[a-f0-9]{8}){3})"/)[1];
+  return code;
+ }
+ const first=await issue();
+ const second=await issue();
+ assert.notEqual(first,second);
+ assert(!((await (await get()).text()).includes(second)));
+ assert.equal(await location(post('/connect-edit',{code:first},other)),'/?status=badcode&connect=1#edit-device');
+ assert.equal(await location(post('/connect-edit',{code:second})),'/?status=needcookie&connect=1#edit-device');
+ assert.equal(await location(post('/connect-edit',{code:second},owner)),'/?status=badcode&connect=1#edit-device');
+ const result=await Promise.all([location(post('/connect-edit',{code:second},other)),location(post('/connect-edit',{code:second},third))]);
+ assert.deepEqual(result.slice().sort(),['/?status=badcode&connect=1#edit-device','/?status=connected#extension']);
+ const linked=result[0].includes('connected')?other:third;
+ const linkedPage=await (await get('/',linked)).text();
+ assert(linkedPage.includes('自分の投稿を編集')&&!linkedPage.includes('/edit-code')&&!linkedPage.includes('自分の投稿を削除'));
+ assert.equal(await location(post('/delete',{id:ownId},linked)),'/?status=notmine#register');
+ assert.equal(await location(post('/edit',{id:ownId,title:'端末から追記',url:'https://example.org/article'},linked)),'/?status=edited#extension');
+ now('2027-01-01T00:00:00+09:00');
+ assert((await get('/?connect=1')).headers.get('Set-Cookie'));
+ const expired=await issue();
+ now('2027-01-01T00:15:00+09:00');
+ assert.equal(await location(post('/connect-edit',{code:expired},third)),'/?status=badcode&connect=1#edit-device');
+ const fresh=await issue(), replacement=result[0].includes('connected')?third:other;
+ assert.equal(await location(post('/connect-edit',{code:fresh},replacement)),'/?status=connected#extension');
+ assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},linked)),'/?status=cantedit#extension');
+ assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},replacement)),'/?status=edited#extension');
+ assert.equal(await location(post('/edit',{id:ownId,title:'変更',url:''},owner)),'/?status=edited#extension');
+ assert.equal(await location(post('/delete',{id:ownId},owner)),'/?status=removed#register');
 });
