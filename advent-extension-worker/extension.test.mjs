@@ -34,12 +34,13 @@ before(async()=>{
 });
 const get=(path,admin=false)=>worker.fetch(new Request(base+path,{headers:admin?owner:{}}),env);
 const post=(path,data,admin=false,origin=base)=>worker.fetch(new Request(base+path,{method:'POST',headers:{Origin:origin,...(admin?owner:{})},body:new URLSearchParams(data)}),env);
-test('original embed, all seven dates, moderated submit, publish, edit and duplicate handling',async()=>{
+test('original embed, all six dates, moderated submit, publish, edit and duplicate handling',async()=>{
  let r=await get('/'); let html=await r.text();
  assert.equal(r.status,200);
  assert.match(html,/adventar\.org\/calendars\/12773\/embed/);
- assert.equal([...html.matchAll(/datetime="/g)].length,7);
- assert.match(html,/1\/1（金）/);
+ assert.equal([...html.matchAll(/datetime="/g)].length,6);
+ assert.match(html,/12\/31（木）/);
+ assert.doesNotMatch(html,/2027-01-01|1\/1（金）/);
  assert(html.includes('href="/manage"'));
  assert.equal((await get('/manage')).status,403);
  const t={day,author:'架空の多摩さん',title:'<年末LT>',url:''};
@@ -92,6 +93,17 @@ test('verified Cloudflare runtime identity still requires the expected applicati
  assert.equal((await worker.fetch(new Request(base+'/manage',{headers:owner}),env,{access:{aud,getIdentity:async()=>null}})).status,200);
  assert.equal((await worker.fetch(request(),{...env,ACCESS_AUD:''},access(env.ORGANIZER_EMAIL))).status,403);
 });
+test('retired January 1 slot is not public or bookable, but existing data is preserved',async()=>{
+ const retired={day:'2027-01-01',author:'旧元旦枠の参加者',title:'旧日程'};
+ db.prepare("INSERT INTO extension_entries(id, day, author, title, approved) VALUES('retired',?,?,?,1)").run(retired.day,retired.author,retired.title);
+ assert.equal((await post('/register',retired)).headers.get('Location'),'/?status=invalid#register');
+ assert.equal((await post('/manage/edit',retired,true)).headers.get('Location'),'/manage?status=invalid');
+ assert(!(await (await get('/?day=2027-01-01')).text()).includes(retired.author));
+ const admin=await (await get('/manage',true)).text();
+ assert(admin.includes('対象期間外（保存済み）'));
+ assert(admin.includes(retired.author));
+ assert.equal(db.prepare("SELECT COUNT(*) AS n FROM extension_entries WHERE id='retired'").get().n,1);
+});
 test('admin cannot open with expired or wrong-audience token and closed registration stays closed', async()=>{
  for(const overrides of [{exp:1},{aud:['other']},{email:'other@example.test'}]){
    const r=await worker.fetch(new Request(base+'/manage',{headers:{'Cf-Access-Jwt-Assertion':await token(overrides)}}),env);
@@ -102,9 +114,11 @@ test('admin cannot open with expired or wrong-audience token and closed registra
  const req=()=>new Request(base+'/register',{method:'POST',headers:{Origin:base,'CF-Connecting-IP':'192.0.2.1'},body:new URLSearchParams({day,author:'確認',title:'確認'})});
  assert.equal((await worker.fetch(req(),{...env,REGISTRATION_OPEN:'false'})).status,403);
  assert.equal((await worker.fetch(req(),{...env,SUBMIT_LIMITER:{limit:async()=>({success:false})}})).status,429);
- mock.method(Date,'now',()=>Date.parse('2027-01-02T00:00:00+09:00'));
+ mock.method(Date,'now',()=>Date.parse('2026-12-31T23:59:59.999+09:00'));
+ assert.equal((await post('/register',{day:'2026-12-31',author:'最終日',title:'締切前'})).headers.get('Location'),'/?status=sent#register');
+ mock.method(Date,'now',()=>Date.parse('2027-01-01T00:00:00+09:00'));
  assert.equal((await worker.fetch(req(),env)).status,403);
  const archived=await (await get('/')).text();
  assert(!archived.includes('action="/register"'));
- assert.equal([...archived.matchAll(/datetime="/g)].length,7);
+ assert.equal([...archived.matchAll(/datetime="/g)].length,6);
 });
