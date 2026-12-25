@@ -341,7 +341,6 @@ a:hover{ text-decoration: underline; }
   gap: 20px;
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px dashed var(--line);
 }
 
 .event-highlights .section {
