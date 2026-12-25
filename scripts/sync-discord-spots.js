@@ -327,18 +327,39 @@ const VERIFIED_STATION_PLACES = [
 
 // URLも住所もない過去投稿は、本文だけから同名店を推測すると誤登録になる。
 // 投稿内容と公式情報を照合できたものだけ、Discordの投稿IDで補完する。
+// 2026-12-25: 承認済み投稿の誤抽出を補正。新規に住所から求めた座標は街区代表点。
+// URL付きの投稿は、編集後も確認済みのリンク先が一致する場合に限り補正する。
 const VERIFIED_MESSAGE_PLACES = new Map([
-  [
-    "1513848006779342989",
-    {
-      name: "銀龍",
-      area: "多摩市",
-      address: "東京都多摩市関戸5-9-11",
-      position: [35.641861, 139.451431],
-      genre: "中華",
-      sourceUrl: "https://ginryu.net/"
-    }
-  ]
+  // 確認元: https://tokyofuchu.goguynet.jp/2026/04/07/noelfuchu/
+  ["1571037777989210153", {"name":"Noël（ノエル）","area":"府中市","address":"東京都府中市美好町3-6-33","position":[35.670074,139.467728],"genre":"パン","type":"shop","sourceUrl":"https://www.instagram.com/noel_fuchu?vrfl=MWVyMWN5NXEzODJ1OQ==","sourceMatch":{"host":"www.instagram.com","path":"/noel_fuchu"}}],
+  // 確認元: https://takagicoffee.com/shops/vita-mall-seiseki/
+  ["1566750955796697210", {"name":"髙木珈琲 VITAMALL SEISEKI店","area":"多摩市","address":"東京都多摩市関戸4-72","position":[35.649632,139.447052],"genre":"コーヒー","type":"shop","sourceUrl":"https://takagicoffee.com/shops/vita-mall-seiseki/","sourceMatch":{"host":"takagicoffee.com","path":"/shops/vita-mall-seiseki/"}}],
+  // 確認元: https://interview.itot.jp/279
+  ["1565572922238705674", {"name":"トラットリア ピチコラージョ！","area":"多摩市","address":"東京都多摩市一ノ宮2-11-18","position":[35.650574,139.445877],"genre":"イタリアン","type":"shop","sourceUrl":"https://interview.itot.jp/279","sourceMatch":{"host":"interview.itot.jp","path":"/279"}}],
+  // 確認元: https://x.com/cf_wakabadai/status/2095094641406464419
+  ["1544691087094849598", {"name":"コーチャンフォー若葉台店","area":"稲城市","position":[35.623409,139.473785],"genre":"書店・図書館","type":"spot","sourceUrl":"https://x.com/cf_wakabadai/status/2095094641406464419","sourceMatch":{"host":"x.com","path":"/cf_wakabadai/status/2095094641406464419"}}],
+  // 確認元: https://sushiemon.jp/shop/takao/
+  ["1543840098024431636", {"name":"すしえもん イーアス高尾店","area":"八王子市","address":"東京都八王子市東浅川町550-1 イーアス高尾","position":[35.643543,139.289185],"genre":"和食","type":"shop","sourceUrl":"https://sushiemon.jp/shop/takao/","sourceMatch":{"host":"sushiemon.jp","path":"/shop/takao/"}}],
+  // 確認元: http://www.sancoffee.co.jp/
+  ["1542433893616193587", {"name":"サンコーヒー","area":"多摩市","position":[35.650349,139.447342],"genre":"コーヒー","type":"shop","sourceUrl":"http://www.sancoffee.co.jp/","sourceMatch":{"host":"www.sancoffee.co.jp","path":"/"}}],
+  // 確認元: https://www.google.com/maps/place/cafe+%26+atelier+re:ku/
+  ["1516007303990480977", {"name":"cafe & atelier re:ku","area":"日野市","position":[35.6671066,139.4074624],"genre":"カフェ","type":"shop","sourceUrl":"https://www.google.com/maps/place/cafe+%26+atelier+re:ku/","sourceMatch":{"host":"www.google.com","path":"/maps/place/cafe+%26+atelier+re:ku/@35.6670964,139.4075339,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBY2uDeTGmkRD8tmOh-kJ3J!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAPNQkAHvqgbM6Dy47BG6iEcR8nOU2AwHvYWjhYp4AnIfNwF0yquTT8vUyYnl0NkqUyVZ-w-_kt8zRCG4MXfgj1E8WWMk9GmBlwOr3cB1nvUCtOa85xcXB0rmM_eOXW4CgpGr2wuGqxkvxTTiYGAR%3Dw137-h195-k-no!7i1076!8i1522!4m8!3m7!1s0x6018e3bd65fa01cb:0x5d8256708d2882b!8m2!3d35.6671066!4d139.4074624!10e9!15sChLjgqvjg5Xjgqfjg7vllqvojLZaEiIQ44Kr44OV44KnIOWWq-iMtpIBBGNhZmWaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFXVUZKdWJIUlRNazV1VWxka2FWZHNTWGxhVlZKcFdsaENXRTB6WXhBQuABAPoBBAgAECI!16s%2Fg%2F11z7dj454p"}}],
+  // 確認元: https://ginryu.net/
+  ["1513848006779342989", {"name":"銀龍","area":"多摩市","address":"東京都多摩市関戸5-9-11","position":[35.641861,139.451431],"genre":"中華","type":"shop","sourceUrl":"https://ginryu.net/"}],
+  // 確認元: https://ginryu.net/
+  ["1497763770305613874", {"name":"銀龍","area":"多摩市","address":"東京都多摩市関戸5-9-11","position":[35.641861,139.451431],"genre":"中華","type":"shop","sourceUrl":"https://ginryu.net/","sourceMatch":{"host":"ginryu.net","path":"/"}}],
+  // 確認元: https://www.taketorinoyu.com/
+  ["1496344020253675701", {"name":"永山健康ランド 竹取の湯","area":"多摩市","position":[35.631168,139.447861],"genre":"その他","type":"spot","sourceUrl":"https://www.taketorinoyu.com/","sourceMatch":{"host":"www.taketorinoyu.com","path":"/"}}],
+  // 確認元: https://www.machida-risuen.com/
+  ["1479795474985779355", {"name":"町田リス園","area":"町田市","position":[35.577477,139.450027],"genre":"公園・レジャー","type":"spot","sourceUrl":"https://www.machida-risuen.com/","sourceMatch":{"host":"www.machida-risuen.com","path":"/"}}],
+  // 確認元: https://vitamallseiseki.jp/
+  ["1476499629309956126", {"name":"BOOKOFFヴィータモールせいせき店","area":"多摩市","position":[35.649632,139.447052],"genre":"書店・図書館","type":"spot","sourceUrl":"https://vitamallseiseki.jp/shop/bookoff%E3%83%B4%E3%82%A3%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%9B%E3%81%84%E3%81%9B%E3%81%8D/","sourceMatch":{"host":"vitamallseiseki.jp","path":"/shop/bookoff%E3%83%B4%E3%82%A3%E3%83%BC%E3%82%BF%E3%83%A2%E3%83%BC%E3%83%AB%E3%81%9B%E3%81%84%E3%81%9B%E3%81%8D/"}}],
+  // 確認元: https://kusabiya.jp/
+  ["1464277337590993107", {"name":"おむすびカフェ くさびや","area":"多摩市","address":"東京都多摩市関戸4-34-15","position":[35.6478826,139.447162],"genre":"カフェ","type":"event","sourceUrl":"https://kusabiya.jp/","sourceMatch":{"host":"kusabiya.jp","path":"/"}}],
+  // 確認元: https://cafeshirokuma.wordpress.com/
+  ["1564891340360130690", {"name":"カフェしろくま","area":"日野市","address":"東京都日野市高幡2-16 佐藤ビル2F","position":[35.662411,139.411407],"genre":"カフェ","type":"shop","sourceUrl":"https://www.instagram.com/cafe_shirokuma3/","sourceMatch":{"host":"www.instagram.com","path":"/cafe_shirokuma3/"}}],
+  // 確認元: https://tabelog.com/tokyo/A1327/A132702/13170610/dtlmap/
+  ["1564848388770504747", {"name":"MASCOT.（マスコット）","area":"多摩市","address":"東京都多摩市関戸2-23-18","position":[35.651287,139.450089],"genre":"イタリアン","type":"shop","sourceUrl":"https://tamashi-oka.jp/story/mascot","sourceMatch":{"host":"tamashi-oka.jp","path":"/story/mascot"}}]
 ]);
 
 function distanceKm(left, right) {
@@ -2018,18 +2039,29 @@ async function convertMessageToSpot(message, previousSpot) {
   }
 
   const verifiedMessagePlace = VERIFIED_MESSAGE_PLACES.get(String(message.id));
+  const matchedVerifiedSource = verifiedMessagePlace?.sourceMatch
+    ? extractUrls(message).find((rawUrl) => {
+        try {
+          const url = new URL(rawUrl);
+          return url.hostname === verifiedMessagePlace.sourceMatch.host &&
+            url.pathname.replace(/\/$/u, "") === verifiedMessagePlace.sourceMatch.path.replace(/\/$/u, "");
+        } catch (_) {
+          return false;
+        }
+      })
+    : null;
 
-  if (verifiedMessagePlace) {
+  if (verifiedMessagePlace && (!verifiedMessagePlace.sourceMatch || matchedVerifiedSource)) {
     console.log(`投稿IDで確認済みの場所を使用: ${verifiedMessagePlace.name} / ${verifiedMessagePlace.address}`);
     return {
       id: message.id,
       name: verifiedMessagePlace.name,
-      type: classifySpot(message),
+      type: verifiedMessagePlace.type || classifySpot(message),
       genre: verifiedMessagePlace.genre,
       area: verifiedMessagePlace.area,
       position: verifiedMessagePlace.position,
       description: extractDescription(message, verifiedMessagePlace.name),
-      sourceUrl: verifiedMessagePlace.sourceUrl,
+      sourceUrl: matchedVerifiedSource || verifiedMessagePlace.sourceUrl,
       revision
     };
   }
@@ -2358,6 +2390,19 @@ async function convertMessageToSpots(message, previousSpotsById) {
   return spots;
 }
 
+// 同じ店名・同じ公開URL・同じ座標の重複のみを除く。
+// 元のDiscord投稿は変更しないため、承認が取り消された場合も次回同期で再評価される。
+function deduplicatePublicSpots(spots) {
+  const seen = new Set();
+  return spots.filter((spot) => {
+    if (!spot.sourceUrl) return true;
+    const key = JSON.stringify([spot.name, spot.sourceUrl, spot.position]);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 async function main() {
   const token = requiredEnvironmentVariable("DISCORD_BOT_TOKEN");
 
@@ -2493,7 +2538,7 @@ async function main() {
     }
   );
 
-const publicSpots = spots
+const publicSpots = deduplicatePublicSpots(spots)
   .filter((spot) => !isPlaceholderPlaceName(spot.name))
   .map(({ description, ...spot }) => spot);
 
@@ -2516,6 +2561,7 @@ if (require.main === module) {
 }
 
 module.exports = {
+  deduplicatePublicSpots,
   classifyGenre,
   classifySpot,
   convertMessageToSpot,
