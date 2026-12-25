@@ -288,5 +288,72 @@
       "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13063587/",
       "seats": 10
     }
+  ],
+  "extraSpots": [
+    {
+      "id": "kusabiya",
+      "name": "おむすびカフェ くさびや",
+      "category": "おむすび・カフェ",
+      "description": "週替わりのおむすびを家族で楽しめるお店。ボードゲーム会などのイベントも楽しい！🍙",
+      "address": "東京都多摩市関戸4-34-15",
+      "lat": 35.6478639,
+      "lng": 139.4471367,
+      "access": "駅西口から徒歩約5分",
+      "hours": "月・火・木 7:00〜17:00／金 11:00〜22:00／土 11:00〜18:00。水・日・第2・4木など休み。イベントによる変更あり。",
+      "sourceUrl": "https://kusabiya.jp/",
+      "hoursUrl": "https://x.com/kusabiyaseiseki"
+    },
+    {
+      "id": "gyuton",
+      "name": "GYUTON",
+      "category": "ラーメン",
+      "description": "牛骨と豚骨のスープに細麺。バリカタの麺に紅ショウガを入れて食べるのがおすすめ！🍜",
+      "address": "東京都多摩市関戸2-40-10",
+      "lat": 35.6510169,
+      "lng": 139.4491127,
+      "access": "駅東口から徒歩約3分",
+      "hours": "目安：11:00〜15:00／19:00〜23:00（売り切れ次第終了）。営業日・定休日は公式SNSで要確認。",
+      "sourceUrl": "https://x.com/GYUTON910",
+      "hoursUrl": "https://seiseki-s.com/htm/shop/detail.asp?id=c154",
+      "seats": 7
+    },
+    {
+      "id": "pizicoragio",
+      "name": "トラットリア ピチコラージョ！",
+      "category": "イタリアン・パスタ",
+      "description": "ブルスケッタから美味しいイタリアン。ゴルゴンゾーラのペンネリガーテがおすすめ！",
+      "address": "東京都多摩市一ノ宮2-11-18 桜ヶ丘センタービル2F",
+      "lat": 35.65059126,
+      "lng": 139.44539726,
+      "access": "駅西口から徒歩約3分",
+      "hours": "月〜土 11:30〜15:00／17:30〜24:00（L.O. 23:00）。日曜定休。",
+      "sourceUrl": "https://www.hotpepper.jp/strJ000165171/"
+    },
+    {
+      "id": "a-box",
+      "name": "鉄板Bar A-BOX",
+      "category": "お好み焼き・鉄板焼き",
+      "description": "お好み焼きと焼きそばが合体したモダン焼きが大好き！居心地のよいお店です。",
+      "address": "東京都多摩市関戸1-11-3 桜ヶ丘プラザビルB1F",
+      "lat": 35.650347,
+      "lng": 139.447989,
+      "access": "駅東口から徒歩約1分",
+      "hours": "月〜土のランチ 11:30〜14:30（掲載情報）。日曜のランチ営業なし。夜の営業時間は店舗案内をご確認ください。",
+      "sourceUrl": "https://www.instagram.com/a_box_seiseki/",
+      "hoursUrl": "https://www.taveri.jp/store/ChIJCSnGlJ_kGGARWl45IdtX-AY"
+    },
+    {
+      "id": "uotora",
+      "name": "魚虎千両・魚虎食堂",
+      "category": "和食・定食",
+      "description": "好きなおかずを3品選べる定食がおすすめ。お魚はもちろん、それ以外のおかずも美味しい！ランチは魚虎食堂へ。",
+      "address": "東京都多摩市関戸2-24-26 加瀬ビル1F・B1F",
+      "lat": 35.65076,
+      "lng": 139.4489,
+      "access": "駅東口から徒歩約3分",
+      "hours": "月〜土 11:30〜14:00。日曜定休。ランチは魚虎食堂に優先案内。",
+      "sourceUrl": "https://tabelog.com/tokyo/A1327/A132702/13220633/",
+      "hoursUrl": "https://tabelog.com/tokyo/A1327/A132702/13152034/"
+    }
   ]
 }
