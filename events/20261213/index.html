@@ -666,6 +666,36 @@
       font-weight: 700;
     }
 
+    #lunch-map .lunch-list .lunch-extra-heading {
+      margin: 22px 0 6px;
+      padding-top: 16px;
+      border-top: 2px solid #237a57;
+      color: #237a57;
+      font-size: 1.15rem;
+    }
+
+    #lunch-map .lunch-extra-intro {
+      margin: 0 0 8px;
+      font-size: .85rem;
+      color: var(--tamadev-subtext);
+    }
+
+    #lunch-map .lunch-spot-extra .lunch-category {
+      color: #237a57 !important;
+    }
+
+    #lunch-map .lunch-extra-hours {
+      color: var(--tamadev-text);
+    }
+
+    #lunch-map .lunch-extra-jump {
+      display: inline-block;
+      margin: 0 0 12px;
+      color: #237a57;
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
     #lunch-map .lunch-actions {
       display: flex;
       flex-wrap: wrap;
@@ -1344,35 +1374,45 @@
            target="_blank" rel="noopener noreferrer">
           #techtama26lunch
         </a>
-        で紹介したお店も掲載しています。
-        聖蹟桜ヶ丘の街を楽しんでみてください！
+        で紹介したお店も掲載しています。<br>
+        番外編として、12月13日（日）のランチには紹介できなかったおすすめのお店も追加しました。
+        次に聖蹟桜ヶ丘にお越しの際にも、ぜひ街を楽しんでみてください！
       </p>
     </div>
 
     <div class="lunch-layout">
       <div
         id="lunch-map-canvas"
-        aria-label="TechTAMAの会場、ランチ紹介店舗、懇親会会場の地図"
+        aria-label="TechTAMAの会場、ランチ紹介店舗、番外編のお店、懇親会会場の地図"
         role="region">
       </div>
 
       <div class="lunch-list">
         <h3>
-          紹介したランチのお店
+          当日のランチ紹介店舗
           <span id="lunch-count"></span>
         </h3>
 
         <p class="lunch-legend">
           🔵 カンファレンス会場 ／
-          🟠 ランチ紹介店舗 ／
+          🟠 当日のランチ紹介店舗 ／
+          🟢 番外編 ／
           🟣 懇親会会場
         </p>
+        <a class="lunch-extra-jump" href="#lunch-extra">🟢 番外編のお店を見る</a>
 
         <div id="lunch-spots" aria-live="polite">
           店舗情報を読み込んでいます…
         </div>
 
-        <!-- 懇親会会場はランチ店舗一覧の一番下 -->
+        <h3 id="lunch-extra" class="lunch-extra-heading">
+          🟢 TechTAMA Lunch 番外編
+          <span id="lunch-extra-count"></span>
+        </h3>
+        <p class="lunch-extra-intro">次に聖蹟桜ヶ丘に来たら、ぜひ訪れてほしいお店。営業日・時間は店舗情報をご確認ください。</p>
+        <div id="lunch-extra-spots" aria-live="polite">店舗情報を読み込んでいます…</div>
+
+        <!-- 懇親会会場は店舗一覧の一番下 -->
         <div id="lunch-afterparty"></div>
       </div>
     </div>
@@ -1380,7 +1420,7 @@
     <p class="lunch-note">
       ※ 地図の位置は目安です。
       同じ建物に複数のピンがある場合は、重なりを避けるため表示位置を少しずらしています。<br>
-      ※ 営業時間や提供メニューは、当日の店舗情報をご確認ください。<br>
+      ※ 営業時間や提供メニューは、来店日の店舗情報をご確認ください。番外編の営業時間は2026年12月25日時点の掲載情報を参考にしています。<br>
       ※ 席数は公開情報に基づく参考値です。実際の空席状況とは異なります。
     </p>
 
@@ -1523,11 +1563,14 @@
 
   const list = document.getElementById("lunch-spots");
   const count = document.getElementById("lunch-count");
+  const extraList = document.getElementById("lunch-extra-spots");
+  const extraCount = document.getElementById("lunch-extra-count");
   const afterpartyContainer = document.getElementById("lunch-afterparty");
 
   if (typeof L === "undefined") {
     list.textContent =
       "地図ライブラリを読み込めませんでした。";
+    extraList.textContent = "店舗情報を読み込めませんでした。";
     return;
   }
 
@@ -1698,6 +1741,7 @@
 
   const venueIcon = makeIcon("★", "#283f7b");
   const foodIcon = makeIcon("🍴", "#e47b47");
+  const extraIcon = makeIcon("🍴", "#237a57");
   const afterpartyIcon = makeIcon("🍻", "#8752b8");
 
   function mapsUrl(address) {
@@ -1925,7 +1969,7 @@
     afterpartyContainer.replaceChildren(article);
   }
 
-  function addSpot(spot) {
+  function addSpot(spot, isExtra = false) {
     if (!Number.isFinite(spot.lat) ||
         !Number.isFinite(spot.lng)) {
       return;
@@ -1934,7 +1978,8 @@
     const position = [spot.lat, spot.lng];
 
     const marker = L.marker(position, {
-      icon: foodIcon
+      icon: isExtra ? extraIcon : foodIcon,
+      zIndexOffset: isExtra ? 25 : 0
     }).addTo(map);
 
     bounds.push(position);
@@ -1943,7 +1988,7 @@
       marker,
       spot.lat,
       spot.lng,
-      "food",
+      isExtra ? "extra" : "food",
       spot.address
     );
 
@@ -1959,30 +2004,42 @@
 
     const hasPostUrl = isValidPostUrl(spot.postUrl);
 
-    const postUrl = hasArticleUrl
-      ? spot.articleUrl
-      : (hasPostUrl ? spot.postUrl : xSearchUrl(searchName));
+    const postUrl = isExtra
+      ? spot.sourceUrl
+      : (hasArticleUrl ? spot.articleUrl : (hasPostUrl ? spot.postUrl : xSearchUrl(searchName)));
 
-    const postLabel = hasArticleUrl
-      ? "紹介記事を見る"
-      : (hasPostUrl
-          ? "紹介投稿を見る"
-          : "Xで紹介投稿を探す");
+    const postLabel = isExtra
+      ? "店舗情報"
+      : (hasArticleUrl ? "紹介記事を見る" : (hasPostUrl ? "紹介投稿を見る" : "Xで紹介投稿を探す"));
 
     const popup = document.createElement("div");
 
     popup.append(
       textElement("strong", spot.name),
-      textElement("p", spot.description),
+      textElement("p", spot.description)
+    );
+
+    if (isExtra) {
+      popup.append(
+        textElement("p", "🟢 TechTAMA Lunch 番外編"),
+        textElement("p", spot.access),
+        textElement("p", spot.hours)
+      );
+    }
+
+    popup.append(
       makeLink("道順", mapsUrl(spot.address)),
       document.createTextNode(" ／ "),
       makeLink(postLabel, postUrl)
     );
+    if (isExtra && spot.hoursUrl) {
+      popup.append(document.createTextNode(" ／ "), makeLink("営業案内", spot.hoursUrl));
+    }
 
     marker.bindPopup(popup, popupOptions());
 
     const article = document.createElement("article");
-    article.className = "lunch-spot";
+    article.className = isExtra ? "lunch-spot lunch-spot-extra" : "lunch-spot";
 
     article.append(
       textElement("h4", spot.name)
@@ -1996,6 +2053,12 @@
       textElement("p", spot.description),
       textElement("p", spot.address)
     );
+
+    if (isExtra) {
+      const hours = textElement("p", spot.hours);
+      hours.className = "lunch-extra-hours";
+      article.append(textElement("p", spot.access), hours);
+    }
 
     // 席数は公開情報で確認できた店舗に限って参考表示する。
     if (Number.isInteger(spot.seats) && spot.seats > 0) {
@@ -2011,6 +2074,9 @@
       makeLink("道順", mapsUrl(spot.address)),
       makeLink(postLabel, postUrl)
     );
+    if (isExtra && spot.hoursUrl) {
+      actions.append(makeLink("営業案内", spot.hoursUrl));
+    }
 
     article.append(actions);
 
@@ -2024,7 +2090,7 @@
       )
     );
 
-    list.append(article);
+    (isExtra ? extraList : list).append(article);
   }
 
   fetch("./lunch/spots.json", {
@@ -2039,9 +2105,11 @@
     })
     .then(data => {
       list.textContent = "";
+      extraList.textContent = "";
 
       const venues = data.venues || [];
       const spots = data.spots || [];
+      const extraSpots = data.extraSpots || [];
 
       venues.forEach(addVenue);
 
@@ -2049,10 +2117,16 @@
         addAfterparty(data.afterparty);
       }
 
-      spots.forEach(addSpot);
+      spots.forEach(spot => addSpot(spot));
+      extraSpots.forEach(spot => addSpot(spot, true));
 
       count.textContent =
         "(" + spots.length + "店)";
+      extraCount.textContent =
+        "(" + extraSpots.length + "店)";
+      if (extraSpots.length === 0) {
+        extraList.textContent = "掲載店舗は準備中です。";
+      }
 
       if (bounds.length) {
         map.fitBounds(bounds, {
@@ -2087,6 +2161,7 @@
       );
 
       list.firstElementChild.className = "lunch-error";
+      extraList.textContent = "店舗情報を読み込めませんでした。";
     });
 })();
 </script>
