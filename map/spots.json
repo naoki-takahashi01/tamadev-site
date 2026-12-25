@@ -14,20 +14,20 @@
   },
   {
     "id": "1571037777989210153",
-    "name": "logi",
+    "name": "Noël（ノエル）",
     "type": "shop",
-    "genre": "その他",
-    "area": "東京都",
+    "genre": "パン",
+    "area": "府中市",
     "position": [
-      35.6652956,
-      139.7153352
+      35.670074,
+      139.467728
     ],
     "sourceUrl": "https://www.instagram.com/noel_fuchu?vrfl=MWVyMWN5NXEzODJ1OQ==",
     "revision": "2026-11-14T05:43:14.743000+00:00:v30"
   },
   {
     "id": "1566750955796697210",
-    "name": "VITA MALL SEISEKI 店 – 髙木珈琲",
+    "name": "髙木珈琲 VITAMALL SEISEKI店",
     "type": "shop",
     "genre": "コーヒー",
     "area": "多摩市",
@@ -40,7 +40,7 @@
   },
   {
     "id": "1565572922238705674",
-    "name": "味、雰囲気、価格と3拍子がバランス良く揃った小...",
+    "name": "トラットリア ピチコラージョ！",
     "type": "shop",
     "genre": "イタリアン",
     "area": "多摩市",
@@ -50,6 +50,32 @@
     ],
     "sourceUrl": "https://interview.itot.jp/279",
     "revision": "2026-10-30T03:47:51.600000+00:00:v30"
+  },
+  {
+    "id": "1564891340360130690",
+    "name": "カフェしろくま",
+    "type": "shop",
+    "genre": "カフェ",
+    "area": "日野市",
+    "position": [
+      35.662411,
+      139.411407
+    ],
+    "sourceUrl": "https://www.instagram.com/cafe_shirokuma3/",
+    "revision": "verified-2026-12-25:v30"
+  },
+  {
+    "id": "1564848388770504747",
+    "name": "MASCOT.（マスコット）",
+    "type": "shop",
+    "genre": "イタリアン",
+    "area": "多摩市",
+    "position": [
+      35.651287,
+      139.450089
+    ],
+    "sourceUrl": "https://tamashi-oka.jp/story/mascot",
+    "revision": "verified-2026-12-25:v30"
   },
   {
     "id": "1564639527119757424",
@@ -157,9 +183,9 @@
   },
   {
     "id": "1544691087094849598",
-    "name": "Xユーザーのコーチャンフォー📚️若葉台店＠東京",
+    "name": "コーチャンフォー若葉台店",
     "type": "spot",
-    "genre": "その他",
+    "genre": "書店・図書館",
     "area": "稲城市",
     "position": [
       35.623409,
@@ -183,9 +209,9 @@
   },
   {
     "id": "1543840098024431636",
-    "name": "Home",
-    "type": "spot",
-    "genre": "その他",
+    "name": "すしえもん イーアス高尾店",
+    "type": "shop",
+    "genre": "和食",
     "area": "八王子市",
     "position": [
       35.643543,
@@ -196,7 +222,7 @@
   },
   {
     "id": "1542433893616193587",
-    "name": "京王聖蹟桜ヶ丘駅近くのカフェ｜サンコーヒー｜京王聖蹟桜ヶ丘駅ショッピングセンターA館3階",
+    "name": "サンコーヒー",
     "type": "shop",
     "genre": "コーヒー",
     "area": "多摩市",
@@ -248,13 +274,13 @@
   },
   {
     "id": "1516007303990480977",
-    "name": "日野市の高幡橋近くにおしゃれなカフェができていました。",
+    "name": "cafe & atelier re:ku",
     "type": "shop",
     "genre": "カフェ",
     "area": "日野市",
     "position": [
-      35.6670964,
-      139.4075339
+      35.6671066,
+      139.4074624
     ],
     "sourceUrl": "https://www.google.com/maps/place/cafe+%26+atelier+re:ku/@35.6670964,139.4075339,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBY2uDeTGmkRD8tmOh-kJ3J!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAPNQkAHvqgbM6Dy47BG6iEcR8nOU2AwHvYWjhYp4AnIfNwF0yquTT8vUyYnl0NkqUyVZ-w-_kt8zRCG4MXfgj1E8WWMk9GmBlwOr3cB1nvUCtOa85xcXB0rmM_eOXW4CgpGr2wuGqxkvxTTiYGAR%3Dw137-h195-k-no!7i1076!8i1522!4m8!3m7!1s0x6018e3bd65fa01cb:0x5d8256708d2882b!8m2!3d35.6671066!4d139.4074624!10e9!15sChLjgqvjg5Xjgqfjg7vllqvojLZaEiIQ44Kr44OV44KnIOWWq-iMtpIBBGNhZmWaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFXVUZKdWJIUlRNazV1VWxka2FWZHNTWGxhVlZKcFdsaENXRTB6WXhBQuABAPoBBAgAECI!16s%2Fg%2F11z7dj454p?authuser=0&entry=tts&g_ep=EgoyMDI2MDYxMC4wIPu8ASoASAFQAw%3D%3D&skid=7100de5f-7073-496b-89f0-18104d49cd51",
     "revision": "2026-06-15T09:11:47.325000+00:00:v30"
@@ -275,7 +301,7 @@
   {
     "id": "1513848006779342989",
     "name": "銀龍",
-    "type": "spot",
+    "type": "shop",
     "genre": "中華",
     "area": "多摩市",
     "position": [
@@ -381,21 +407,8 @@
     "revision": "2026-05-16T13:29:56.498000+00:00:v30"
   },
   {
-    "id": "1497763770305613874",
-    "name": "銀龍 多摩市",
-    "type": "shop",
-    "genre": "その他",
-    "area": "多摩市",
-    "position": [
-      35.641861,
-      139.451431
-    ],
-    "sourceUrl": "https://ginryu.net/",
-    "revision": "2026-04-26T00:58:29.946000+00:00:v30"
-  },
-  {
     "id": "1496344020253675701",
-    "name": "東京のスーパー銭湯【健康ランド】竹取の湯｜岩盤浴無料",
+    "name": "永山健康ランド 竹取の湯",
     "type": "spot",
     "genre": "その他",
     "area": "多摩市",
@@ -489,7 +502,7 @@
   },
   {
     "id": "1479795474985779355",
-    "name": "町田リス園 公式HP｜Machida Squirrel Garden",
+    "name": "町田リス園",
     "type": "spot",
     "genre": "公園・レジャー",
     "area": "町田市",
@@ -515,7 +528,7 @@
   },
   {
     "id": "1476499629309956126",
-    "name": "BOOKOFFヴィータモールせいせき | vitamall-seiseki",
+    "name": "BOOKOFFヴィータモールせいせき店",
     "type": "spot",
     "genre": "書店・図書館",
     "area": "多摩市",
@@ -597,10 +610,10 @@
   },
   {
     "id": "1464277337590993107",
-    "name": "🍙おむすびカフェ くさびや",
+    "name": "おむすびカフェ くさびや",
     "type": "event",
     "genre": "カフェ",
-    "area": "東京",
+    "area": "多摩市",
     "position": [
       35.6478826,
       139.447162
