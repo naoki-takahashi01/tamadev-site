@@ -202,9 +202,10 @@
         {
           timeZone: "Asia/Tokyo",
           hour: "2-digit",
-          hour12: false
+          hourCycle: "h23"
         }
-      ).format(new Date());
+      ).formatToParts(new Date())
+        .find((part) => part.type === "hour").value;
 
     const hour =
       Number(hourText);
@@ -248,7 +249,7 @@
 
   function scheduleResidentGreeting() {
     const storageKey =
-      "tamanavi-resident-greeting";
+      "tamanavi-resident-greeting-v2";
 
     const today =
       todayKey();
