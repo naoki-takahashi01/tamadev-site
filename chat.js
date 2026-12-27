@@ -49,6 +49,35 @@
     ).format(new Date());
   }
 
+  const mascotImages = document.querySelectorAll(
+    "#tamanaviLauncher img, #tamanaviPanel .tamanavi-avatar"
+  );
+  const regularImage = "/assets/tamanavi.png";
+  const newYearImage = "/assets/tamanavi-kagamimochi.webp";
+
+  function updateMascot() {
+    const today = todayKey();
+    const monthDay = today.slice(5);
+    const isNewYear = monthDay >= "12-28" || monthDay <= "01-07";
+    const src = isNewYear ? newYearImage : regularImage;
+
+    mascotImages.forEach((image) => {
+      if (image.getAttribute("src") === src) return;
+
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = regularImage;
+      };
+      image.src = src;
+    });
+
+    // ページを開いたままでも、日本時間の日付が変わったら再判定する。
+    const tomorrow = Date.parse(`${today}T24:00:00+09:00`);
+    if (Number.isFinite(tomorrow)) {
+      window.setTimeout(updateMascot, tomorrow - Date.now());
+    }
+  }
+
   function loadUsage() {
     try {
       const usage = JSON.parse(
@@ -598,5 +627,6 @@
     setDisabled(true);
   }
 
+  updateMascot();
   scheduleResidentGreeting();
 }());
