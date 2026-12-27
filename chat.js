@@ -58,7 +58,7 @@
   function updateMascot() {
     const today = todayKey();
     const monthDay = today.slice(5);
-    const isNewYear = monthDay >= "12-28" || monthDay <= "01-07";
+    const isNewYear = monthDay >= "12-27" || monthDay <= "01-07";
     const src = isNewYear ? newYearImage : regularImage;
 
     mascotImages.forEach((image) => {
