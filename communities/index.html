@@ -18,51 +18,127 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-FQ0E6TCXNH"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FQ0E6TCXNH");</script>
-  <style>
-    .archive-intro{max-width:70ch}
-    .archive-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-    .archive-tools label{font-size:.85rem;font-weight:650;display:block;margin-bottom:4px}
-    .archive-tools input,.archive-tools select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;color:var(--text);background:white}
-    .archive-tools input:focus-visible,.archive-tools select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+    <style>
+    :root{
+      --bg:#f6f7f2;--card:#fff;--text:#26352e;--sub:#42554a;--muted:#596c60;
+      --line:#dce3d9;--brand:#234e3d;--brand-2:#234e3d;--shadow-sm:0 3px 12px rgba(35,78,61,.06);
+    }
+    body{background:var(--bg);line-height:1.65}
+    .directory-container{max-width:1230px;margin:auto;padding:24px 20px 64px}
+    .directory-shell{min-width:0}
+    .directory-hero{background:#234e3d;color:#fff;border-radius:22px;padding:30px 36px 27px;position:relative;overflow:hidden;isolation:isolate}
+    .directory-hero::after{content:"";position:absolute;z-index:-1;right:-150px;top:-210px;width:450px;height:450px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 46px rgba(255,255,255,.035),0 0 0 92px rgba(255,255,255,.025);pointer-events:none}
+    .directory-hero .note{color:#cbe2d5;font-size:.84rem;margin-bottom:17px}
+    .directory-hero a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .directory-kicker{color:#cbe2d5;font-size:.76rem;font-weight:700;letter-spacing:.14em;margin:0 0 10px}
+    .directory-hero h1{font-size:clamp(1.65rem,3.3vw,2.65rem);line-height:1.3;letter-spacing:.025em;margin:0 0 12px;max-width:24ch}
+    .directory-hero .lead{font-size:.96rem;color:#ecf5ef;max-width:65ch;line-height:1.8}
+    .directory-stats{display:grid;grid-template-columns:1fr 1.45fr 1.45fr;gap:10px;margin-top:23px;max-width:720px}
+    .directory-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:11px 14px;min-width:0}
+    .directory-stat strong{display:block;line-height:1.15;font-size:1.55rem;font-variant-numeric:tabular-nums;color:#fff}
+    .directory-stat span{font-size:.78rem;color:#e2eee7;display:block;margin-top:3px;line-height:1.4}
+    .directory-controls{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px 24px;margin:20px 0 12px;box-shadow:var(--shadow-sm)}
+    .directory-controls h2{font-size:1.15rem;margin:0 0 15px;display:block}
+    .directory-controls h2::before,.directory-note h2::before{display:none}
+    .archive-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+    .archive-tools label{display:block;font-size:.81rem;font-weight:700;color:var(--sub);margin:0 0 5px}
+    .archive-tools input,.archive-tools select{width:100%;min-width:0;font:inherit;font-size:.94rem;padding:10px 12px;border:1px solid #b9c8bc;border-radius:10px;color:var(--text);background:#fff;min-height:44px}
+    .archive-tools input::placeholder{color:#6c7d72}
     .archive-tools .full{grid-column:1/-1}
-    .archive-results{color:var(--muted);font-size:.9rem;margin:12px 0}
-    .archive-group + .archive-group{margin-top:28px}
-    .archive-group h3{font-size:1.1rem;margin:18px 0 6px}
-    .archive-group-desc{font-size:.88rem;color:var(--muted);margin:0 0 12px}
-    .archive-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    .archive-item{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
-    .archive-item h4{font-size:1.06rem;margin:0 0 7px;line-height:1.45;overflow-wrap:anywhere}
-    .archive-item p{font-size:.91rem;margin:7px 0;line-height:1.65}
-    .archive-item .meta{color:var(--muted);font-size:.84rem}
-    .archive-item .source{font-size:.86rem;margin-top:10px}
-    .archive-item a{overflow-wrap:anywhere}
-    .archive-tags{display:flex;gap:6px;flex-wrap:wrap}
-    .archive-tag{font-size:.74rem;line-height:1.5;border-radius:6px;border:1px solid var(--line);padding:2px 7px;color:var(--sub)}
-    .archive-tag--history{background:#f5f7fa}
-    .archive-tag--closed{background:#f4f1fa}
-    .archive-empty{padding:24px 0;color:var(--muted)}
-    @media(max-width:680px){.archive-tools{grid-template-columns:1fr}.archive-tools .full{grid-column:auto}.archive-list{grid-template-columns:1fr}}
+    .archive-tools input:focus-visible,.archive-tools select:focus-visible,.archive-page a:focus-visible,.archive-details summary:focus-visible{outline:3px solid #40865e;outline-offset:3px}
+    .archive-results{font-size:.86rem;color:var(--sub);margin:13px 2px 9px;font-variant-numeric:tabular-nums}
+    .archive-sort-help{color:var(--muted);font-size:.82rem;margin:0 2px 20px}
+    .archive-group + .archive-group{margin-top:38px;padding-top:27px;border-top:1px solid var(--line)}
+    .archive-group h3{font-size:clamp(1.14rem,2vw,1.45rem);margin:0 0 5px;line-height:1.45;display:flex;align-items:center;gap:9px;color:#234e3d;flex-wrap:wrap}
+    .archive-group-count{font-size:.8rem;font-weight:700;white-space:nowrap;background:#e6eee3;color:#234e3d;border-radius:99px;padding:3px 10px}
+    .archive-group-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin:0 0 16px}
+    .archive-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+    .archive-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 17px 14px;min-width:0;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(35,78,61,.035)}
+    .archive-item.is-history,.archive-item.is-ended{background:#fdfdfb;border-color:#dde1d8;box-shadow:none}
+    .archive-item h4{font-size:1.08rem;font-weight:750;line-height:1.45;margin:0;overflow-wrap:anywhere;letter-spacing:.005em;color:var(--text)}
+    .archive-item p{margin:0;line-height:1.6;overflow-wrap:anywhere}
+    .archive-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .archive-tag{font-size:.73rem;font-weight:650;line-height:1.45;border-radius:999px;padding:4px 9px;color:#43544b;background:#ebeee9;display:inline-flex;align-items:center;max-width:100%;overflow-wrap:anywhere}
+    .archive-tag--A{background:#e0eee5;color:#28583f}
+    .archive-tag--B{background:#eee6f5;color:#604479}
+    .archive-tag--C{background:#e2ecf7;color:#285576}
+    .archive-tag--D{background:#f8e8d6;color:#815022}
+    .archive-tag--E{background:#f2eadb;color:#6f511f}
+    .archive-tag--F{background:#e3eeec;color:#315f5a}
+    .archive-tag--G{background:#eef0ea;color:#526257}
+    .archive-tag--H{background:#e8e9f6;color:#454f80}
+    .archive-region{font-size:.82rem;color:var(--muted);display:flex;align-items:baseline;gap:6px}
+    .archive-region::before{content:"";width:7px;height:7px;flex:0 0 7px;border:1.5px solid #6b8973;border-radius:50%;transform:translateY(-1px)}
+    .archive-next{background:#dcebd7;border-radius:9px;padding:8px 10px;color:#244c36;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem;font-weight:700}
+    .archive-next strong{font-size:.91rem;font-variant-numeric:tabular-nums}
+    .archive-activity{display:flex;gap:5px 10px;flex-wrap:wrap;font-size:.77rem;color:var(--muted);line-height:1.55}
+    .archive-activity span{overflow-wrap:anywhere}
+    .archive-summary{font-size:.9rem;color:var(--sub);line-height:1.65}
+    .archive-card-footer{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid #ecf0ea}
+    .archive-card-footer a{font-size:.83rem;font-weight:650;color:var(--brand);text-decoration:none;overflow-wrap:anywhere;min-height:28px;display:inline-flex;align-items:center}
+    .archive-card-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+    .archive-details{font-size:.8rem;color:var(--muted);line-height:1.6}
+    .archive-details summary{font-size:.78rem;cursor:pointer;color:#526c5b;min-height:34px;display:flex;align-items:center;gap:6px;width:fit-content}
+    .archive-details summary::before{content:"＋";font-size:.9rem;color:#457151}
+    .archive-details[open] summary::before{content:"−"}
+    .archive-detail-body{padding:6px 0 3px;display:grid;gap:5px}
+    .archive-detail-body p{font-size:.78rem}
+    .archive-detail-body a{text-decoration:underline;text-underline-offset:2px}
+    .archive-empty{padding:28px 10px;color:var(--muted);text-align:center;background:#fff;border-radius:14px;border:1px solid var(--line)}
+    .directory-note{margin-top:38px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--sub);font-size:.9rem}
+    .directory-note h2{margin:0 0 10px;color:#234e3d;font-size:1.12rem;display:block}
+    .directory-note p{margin:8px 0;line-height:1.7}
+    .directory-footer{border-top:1px solid var(--line);padding-top:16px;margin-top:25px;font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+    @media(max-width:980px){.archive-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:660px){
+      .directory-container{padding:12px 12px 44px}
+      .directory-hero{padding:22px 19px;border-radius:17px}
+      .directory-hero h1{font-size:1.68rem;line-height:1.38}
+      .directory-hero .lead{font-size:.88rem;line-height:1.7}
+      .directory-kicker{font-size:.7rem}
+      .directory-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:18px}
+      .directory-stat:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:10px}
+      .directory-stat{padding:9px 10px}.directory-stat strong{font-size:1.35rem}.directory-stat span{font-size:.74rem}
+      .directory-controls{padding:16px;margin-top:14px}
+      .archive-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .archive-tools .scope-field{grid-column:1/-1}
+      .archive-tools input,.archive-tools select{font-size:16px;padding:9px 10px;min-height:44px}
+      .archive-list{grid-template-columns:minmax(0,1fr);gap:10px}
+      .archive-item{padding:15px;gap:7px}
+      .archive-item h4{font-size:1.07rem}
+      .archive-group + .archive-group{margin-top:28px;padding-top:20px}
+      .directory-note{padding:17px;margin-top:28px}
+      .archive-card-footer a,.archive-details summary{min-height:40px}
+    }
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
 </head>
-<body>
-  <main class="container">
-    <article class="card">
-      <header class="hero">
+<body class="archive-page">
+  <main class="directory-container">
+    <article class="directory-shell">
+      <header class="directory-hero">
         <p class="note"><a href="/">多摩.dev トップ</a> / 地域コミュニティの記録</p>
+        <p class="directory-kicker">TAMA COMMUNITY DIRECTORY</p>
         <h1>多摩地域の技術コミュニティの記録</h1>
         <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。多摩を活動拠点・対象とするコミュニティと、多摩で開催されたイベント・企画を分けて紹介します。</p>
+              <div class="directory-stats" aria-label="収録件数">
+          <div class="directory-stat"><strong id="archiveTotal">—</strong><span>収録した記録</span></div>
+          <div class="directory-stat"><strong id="archiveCommunityTotal">—</strong><span>地域コミュニティ・活動</span></div>
+          <div class="directory-stat"><strong id="archiveEventTotal">—</strong><span>開催イベント・企画</span></div>
+        </div>
       </header>
-      <section class="section" aria-labelledby="archive-directory">
+      <section aria-labelledby="archive-directory">
+        <div class="directory-controls">
         <h2 id="archive-directory">コミュニティ・活動を探す</h2>
         <div class="archive-tools">
-          <div class="full"><label for="archiveScope">記録の区分</label>
+          <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
+          <div class="scope-field"><label for="archiveScope">記録の区分</label>
             <select id="archiveScope">
               <option value="all">すべての記録</option>
               <option value="community">多摩地域のコミュニティ・活動</option>
               <option value="event">多摩で開催されたイベント・企画</option>
             </select>
           </div>
-          <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
           <div><label for="archiveCategory">分野・活動の分類</label>
             <select id="archiveCategory">
               <option value="all">すべての記録</option>
@@ -86,17 +162,19 @@
             </select>
           </div>
         </div>
+        </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
-        <p class="archive-group-desc" id="activitySortNote">活動情報の確認日：2026/12/30。区分内は次回開催予定、直近の公開活動記録（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順。開催記録数は確認できた件数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。</p>
+        <p class="archive-sort-help">開催予定・最近の活動状況をもとに表示しています。 <a href="#archive-note">並び順について ↘</a></p>
         <div id="archiveList" aria-live="off"></div>
       </section>
-      <section class="section" aria-labelledby="archive-note">
+      <section class="directory-note" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
+        <p class="directory-method" id="activitySortNote">活動情報の確認日：2026/12/30。区分内は次回開催予定、直近の公開活動記録（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順。開催記録数は確認できた件数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。</p>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
         <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
       </section>
-      <footer class="footer">
+      <footer class="directory-footer">
         <span>© 多摩.dev ／ 調査データ：2026年12月30日時点</span>
         <a href="/">トップへ戻る</a>
       </footer>
@@ -137,16 +215,6 @@
     const x=activityRank(a,now),y=activityRank(b,now);
     return x.tier-y.tier || y.score-x.score || y.last.localeCompare(x.last) || x.next.localeCompare(y.next) || a.id-b.id;
   }
-  function activityLine(item) {
-    const a=item.activity||{}, parts=[];
-    if(a.next && a.next>=jstToday())parts.push("次回予定："+a.next.replaceAll("-","/"));
-    if(a.latest)parts.push("最新の公開記録："+a.latest.replaceAll("-","/"));
-    if(Number.isInteger(a.days)&&a.days>0)parts.push("直近1年の開催記録："+a.days+"件以上");
-    if(!a.latest&&!a.next)parts.push("活動時期未確認");
-    if(a.ended)parts.push("活動終了の記録あり");
-    return parts.join(" ／ ");
-  }
-
   function areaOf(region) {
     if(region.startsWith("西多摩")) return "west";
     if(/広域|沿線|東京西部|東京都区部|域外|橋本|川崎/.test(region)) return "wide";
@@ -179,49 +247,55 @@
       const items=shown.filter(item=>item.scope===group.key).sort((a,b)=>compareActivity(a,b));
       if(!items.length) continue;
       const section=make("section","archive-group");
-      const heading=make("h3",null,group.label+"（"+items.length+"件）");
+      const heading=make("h3",null,group.label);
+      heading.append(make("span","archive-group-count",items.length+"件"));
       heading.id="archive-"+group.key;
       section.setAttribute("aria-labelledby",heading.id);
       section.append(heading,make("p","archive-group-desc",group.description));
       const grid=make("div","archive-list");
       for(const item of items) {
-        const card=make("article","archive-item");
-        const title=make("h4");
-        title.append(make("span",null,item.name));
+        const a=item.activity||{};
+        const rank=activityRank(item);
+        const card=make("article","archive-item"+(rank.tier===4?" is-ended":rank.tier>=2?" is-history":""));
         const tags=make("div","archive-tags");
-        tags.append(make("span","archive-tag",CATS[item.type]||item.type));
-        if(item.status.includes("最終回")) tags.append(make("span","archive-tag archive-tag--closed","最終回の記録あり"));
-        else tags.append(make("span","archive-tag archive-tag--history",item.status));
-        tags.append(make("span","archive-tag","資料の確度："+item.confidence));
-        const meta=make("p","meta",item.region+" ／ 記録："+item.period);
-        const description=make("p",null,item.summary);
-        const sources=make("p","source");
-        try {
-          const u=new URL(item.source,location.href);
-          if(["https:","http:"].includes(u.protocol)) {
-            const a=make("a",null,"記録・参考資料を見る ↗");
-            a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
-            sources.append(a);
-          }
-        } catch(e) {}
-        const activityMeta=make("p","meta",activityLine(item));
-        if(item.activity?.source) {
-          try {
-            const au=new URL(item.activity.source,location.href);
-            if(["https:","http:"].includes(au.protocol)){
-              const link=make("a",null,"活動記録 ↗");link.href=au.href;link.target="_blank";link.rel="noopener noreferrer";link.title=item.activity.basis||"活動情報の出典";
-              if(activityMeta.textContent)activityMeta.append(document.createTextNode(" ／ "));
-              activityMeta.append(link);
-            }
-            if(item.activity.nextSource && item.activity.next>=jstToday() && item.activity.nextSource!==item.activity.source){
-              const nu=new URL(item.activity.nextSource,location.href);
-              if(["https:","http:"].includes(nu.protocol)){
-                const nl=make("a",null,"開催予定 ↗");nl.href=nu.href;nl.target="_blank";nl.rel="noopener noreferrer";activityMeta.append(document.createTextNode(" ／ "),nl);
-              }
-            }
-          }catch(e){}
+        tags.append(make("span","archive-tag archive-tag--"+(CATS[item.type]?item.type:"G"),CATS[item.type]||item.type));
+        if(a.ended)tags.append(make("span","archive-tag","活動終了の記録"));
+        const title=make("h4",null,item.name);
+        const region=make("p","archive-region",item.region);
+        const description=make("p","archive-summary",item.summary);
+        card.append(tags,title,region);
+        const upcoming=dateStr(a.next);
+        if(upcoming.length===10&&upcoming>=jstToday()){
+          const next=make("div","archive-next");next.append(make("span",null,"次回予定"),make("strong",null,upcoming.replaceAll("-","/")));
+          card.append(next);
         }
-        card.append(title,tags,meta,activityMeta,description,sources);
+        const facts=make("div","archive-activity");
+        if(a.latest)facts.append(make("span",null,"最新記録 "+a.latest.replaceAll("-","/")));
+        if(Number.isInteger(a.days)&&a.days>0)facts.append(make("span",null,"直近1年 "+a.days+"件以上"));
+        if(!a.latest&&!(upcoming&&upcoming>=jstToday()))facts.append(make("span",null,"活動時期未確認"));
+        if(facts.children.length)card.append(facts);
+        card.append(description);
+        const safeLink=(url,label)=>{
+          if(!url)return null;
+          try{
+            const u=new URL(url,location.href);
+            if(!["https:","http:"].includes(u.protocol))return null;
+            const link=make("a",null,label);link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";return link;
+          }catch(e){return null;}
+        };
+        const links=make("div","archive-card-footer");
+        const source=safeLink(item.source,"記録・参考資料 ↗");if(source)links.append(source);
+        const scheduled=upcoming.length===10&&upcoming>=jstToday()?safeLink(a.nextSource||a.source,"開催予定 ↗"):null;
+        if(scheduled&&(!source||scheduled.href!==source.href))links.append(scheduled);
+        if(links.children.length)card.append(links);
+        const details=make("details","archive-details");
+        details.append(make("summary",null,"調査情報・出典"));
+        const body=make("div","archive-detail-body");
+        body.append(make("p",null,"記録："+item.period+" ／ "+item.status),make("p",null,"資料の確度："+item.confidence));
+        if(a.basis)body.append(make("p",null,a.basis));
+        const activitySource=safeLink(a.source,"活動記録の出典 ↗");if(activitySource)body.append(activitySource);
+        if(a.nextSource&&(!activitySource||a.nextSource!==a.source)){const nextSource=safeLink(a.nextSource,"開催予定の出典 ↗");if(nextSource)body.append(nextSource);}
+        details.append(body);card.append(details);
         grid.append(card);
       }
       section.append(grid);
@@ -239,6 +313,9 @@
     .then(d=>{
       if(!Array.isArray(d.records) || d.records.some(item=>!SCOPES.some(group=>group.key===item.scope)))throw new Error("invalid data");
       all=d.records;
+      $("archiveTotal").textContent=all.length;
+      $("archiveCommunityTotal").textContent=all.filter(item=>item.scope==="community").length;
+      $("archiveEventTotal").textContent=all.filter(item=>item.scope==="event").length;
       if(dateStr(d.activityChecked).length===10) activityAsOf=d.activityChecked;
       render();
     })
