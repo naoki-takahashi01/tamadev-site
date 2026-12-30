@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-30",
   "scope": "東京都多摩地域30市町村を中心とする公開情報の調査",
-  "notes": "多摩地域30市町村での活動・開催、または多摩地域を明示的に活動対象とした団体・登録グループを収録。開催実績の有無は掲載条件としない。単発企画・支部・派生団体も含むため、件数は活動中の独立団体数を意味しない。多摩地域外の開催に限られる活動や実体を特定できない募集情報は除外。 地域コミュニティ・活動（多摩を拠点または活動対象とするもの。地域支部、大学・学生団体、登録・構想を含む）と、多摩で開催されたイベント・企画（広域の団体による多摩開催回、独立した地域団体が確認できない単発企画等）に区分する。件数は独立団体数ではなく記録数。",
+  "notes": "多摩地域30市町村での活動・開催、または多摩地域を明示的に活動対象とした団体・登録グループを収録。開催実績の有無は掲載条件としない。単発企画・支部・派生団体も含むため、件数は活動中の独立団体数を意味しない。多摩地域外の開催に限られる活動や実体を特定できない募集情報は除外。 地域コミュニティ・活動（多摩を拠点または活動対象とするもの。地域支部、大学・学生団体、登録・構想を含む）と、多摩で開催されたイベント・企画（広域の団体による多摩開催回、独立した地域団体が確認できない単発企画等）に区分する。件数は独立団体数ではなく記録数。 地域コミュニティの参照先は団体・グループの公式ページまたは個別団体の登録情報を優先し、専用ページが確認できないときは当該活動の告知・歴史資料を明記して残す。対象地域や設立目的を基準に区分し、域外開催だけで地域団体から除外しない。",
   "records": [
     {
       "id": 1,
@@ -11,7 +11,7 @@
       "period": "2026",
       "status": "2026年開催確認",
       "summary": "2026年2月に開始した多摩地域の技術・交流コミュニティ",
-      "source": "https://tamadev.connpass.com/",
+      "source": "https://tamadev.jp/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -23,7 +23,8 @@
         "nextSource": "https://tamadev.jp/events/",
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://tamadev.connpass.com/"
     },
     {
       "id": 2,
@@ -441,7 +442,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 21,
@@ -450,7 +452,7 @@
       "region": "武蔵野市",
       "period": "2018",
       "status": "第2回の告知確認",
-      "summary": "吉祥寺でのプログラミング／制作作業会",
+      "summary": "2018年の吉祥寺Web系もくもく会。吉祥寺でプログラミング・制作の作業と交流。2019年に別主催者の同名グループも存在。",
       "source": "https://connpass.com/event/109671/",
       "confidence": "中",
       "scope": "community",
@@ -463,7 +465,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "2018年の企画名義の専用グループページは未確認。同名の2019年の別主催者のグループとは区別。"
     },
     {
       "id": 22,
@@ -529,7 +532,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "町田支部の独立したサイトは未確認。過去の合同企画の記録。検索で支部関係者の存在を確認。",
+      "referenceSource": "https://taro.hatenablog.jp/entry/20110707/1310051902"
     },
     {
       "id": 25,
@@ -640,7 +645,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 31,
@@ -650,7 +656,7 @@
       "period": "2015〜2020",
       "status": "過去開催記録あり",
       "summary": "AWSユーザーグループ。調布の電気通信大学ほかで勉強会",
-      "source": "https://jawsug-keioline.doorkeeper.jp/events/past",
+      "source": "https://jawsug-keioline.doorkeeper.jp/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -662,29 +668,32 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "調布を主会場と明示している地域支部。沿線・地域外での交流も掲載対象から除外しない。"
     },
     {
       "id": 32,
       "type": "A",
-      "name": "JAWS-UG 中央線支部",
-      "region": "八王子市・中央線沿線",
+      "name": "JAWS-UG 中央線支部（高尾山開催）",
+      "region": "八王子市",
       "period": "2014〜2016",
       "status": "過去開催記録あり",
-      "summary": "AWSユーザーグループ。2014年高尾山で第3回、京王線支部と合同開催",
-      "source": "https://techplay.jp/event/58878",
+      "summary": "中央線支部による高尾山のAWS勉強会。2014年第3回と2016年の京王線支部との合同開催告知を確認。",
+      "source": "https://jawsug-keioline.doorkeeper.jp/events/50788",
       "confidence": "高",
-      "scope": "community",
+      "scope": "event",
       "activity": {
-        "latest": "2016",
+        "latest": "2016-09-17",
         "days": null,
         "next": null,
-        "source": "https://techplay.jp/event/58878",
-        "basis": "既存資料に記載された年・時期",
+        "source": "https://jawsug-keioline.doorkeeper.jp/events/50788",
+        "basis": "2014年第3回・2016年合同勉強会の高尾山開催告知",
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "中央線支部は杉並区高円寺等の域外でも活動し、多摩を主対象とする根拠は未確認。高尾山の開催記録として掲載。",
+      "referenceSource": "https://techplay.jp/event/58878"
     },
     {
       "id": 33,
@@ -773,7 +782,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 37,
@@ -808,7 +818,7 @@
       "summary": "2019年10月6日、立川市錦町での開催告知をconnpassカレンダーで確認。個別イベントURLを特定（実施は未確認）",
       "source": "https://walton.connpass.com/event/150155/",
       "confidence": "低",
-      "scope": "community",
+      "scope": "event",
       "activity": {
         "latest": "2019",
         "days": null,
@@ -818,7 +828,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "以前特定した個別告知のURLは今回本文を再取得できず。独立した地域団体ページ・開催実績は未確認。",
+      "scopeReason": "立川の個別開催告知の記録として暫定掲載。団体の活動拠点・地域目的と開催実績は未確認。"
     },
     {
       "id": 39,
@@ -895,7 +907,7 @@
       "period": "2025",
       "status": "開催告知確認",
       "summary": "国分寺市で3Dプリンターなどものづくりの夜間交流",
-      "source": "https://www.kokuchpro.com/event/780ecca1d112f8bc1df88b2a47d5ad6d/",
+      "source": "https://oif-tama.jp/kokubunji/event/entry-33922.html",
       "confidence": "中",
       "scope": "community",
       "activity": {
@@ -907,7 +919,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用グループページ未確認。主催施設によるコミュニティ紹介を掲載。"
     },
     {
       "id": 43,
@@ -929,7 +942,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 44,
@@ -951,7 +965,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 45,
@@ -1159,7 +1174,7 @@
       "period": "2026以前",
       "status": "活動記録あり",
       "summary": "小平の子ども向けプログラミング道場",
-      "source": "https://coderdojo-jp-kodaira.connpass.com/",
+      "source": "https://coderdojo-kodaira.github.io/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -1171,7 +1186,8 @@
         "nextSource": "https://coderdojo.jp/events",
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://coderdojo-jp-kodaira.connpass.com/"
     },
     {
       "id": 55,
@@ -1203,7 +1219,7 @@
       "period": "2019",
       "status": "開催告知確認",
       "summary": "子ども向けプログラミング道場",
-      "source": "https://coderdojo-tamamira.connpass.com/event/151047/",
+      "source": "https://coderdojo.jp/dojos/228",
       "confidence": "中",
       "scope": "community",
       "activity": {
@@ -1247,7 +1263,7 @@
       "period": "2026以前",
       "status": "地域の学習会記録あり",
       "summary": "市民向けAI学習会。技術者限定ではない",
-      "source": "https://100nen-navi.metro.tokyo.lg.jp/event/detail/5609",
+      "source": "https://radiant-gumption-9c5eae.netlify.app/",
       "confidence": "中",
       "scope": "community",
       "activity": {
@@ -1259,7 +1275,8 @@
         "nextSource": "https://100nen-navi.metro.tokyo.lg.jp/event/detail/5609",
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "主催者が東京都の掲載ページで案内する団体サイト。再取得できない場合は活動記録の出典を参照。"
     },
     {
       "id": 59,
@@ -1417,13 +1434,13 @@
     },
     {
       "id": 67,
-      "type": "F",
-      "name": "Tech Bar UEC LT会（team411）",
+      "type": "H",
+      "name": "電気通信大学 team411（Tech Bar UEC）",
       "region": "調布市",
-      "period": "2025",
-      "status": "イベント開催告知確認",
-      "summary": "電気通信大学学園祭での公開技術LT企画",
-      "source": "https://connpass.com/event/371699/",
+      "period": "2022〜2026",
+      "status": "学生団体・2025年LT会の告知、2026年の活動確認",
+      "summary": "電気通信大学に拠点を置く学生開発チーム。学園祭のTech Bar UEC LT会や身近な課題を解決するプロダクト開発を実施。",
+      "source": "https://team411.net/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -1489,11 +1506,11 @@
       "name": "Indie Game Developer’s LT 国分寺",
       "region": "国分寺市",
       "period": "2026",
-      "status": "イベント告知確認",
-      "summary": "インディゲーム開発をテーマとするLT会",
+      "status": "2026年開催告知・中止",
+      "summary": "インディーゲーム開発の知見共有を目的とした国分寺開催予定のLT企画。告知された回は中止。",
       "source": "https://connpass.com/event/380445/",
       "confidence": "中",
-      "scope": "community",
+      "scope": "event",
       "activity": {
         "latest": null,
         "days": null,
@@ -1503,7 +1520,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "国分寺での個別LT企画。地域に根差す独立した団体・活動の目的は未確認。"
     },
     {
       "id": 71,
@@ -1536,7 +1554,7 @@
       "period": "2022",
       "status": "開催記録あり",
       "summary": "起業・新事業開発イベント",
-      "source": "https://swtama.doorkeeper.jp/events/140759",
+      "source": "https://swtama.doorkeeper.jp/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -1548,7 +1566,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://swtama.doorkeeper.jp/events/140759",
+      "sourceNote": "グループページにPeatixへの移行案内あり。"
     },
     {
       "id": 76,
@@ -1680,7 +1700,9 @@
         "nextSource": "https://coworking-koco.com/events",
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://www.kokuchpro.com/event/84ab53465e344a3ed62b3714315227cf/3964260/",
+      "sourceNote": "専用の団体ページは未確認。個別告知を保持し、運営施設の公式案内も活動記録に掲載。"
     },
     {
       "id": 82,
@@ -1757,7 +1779,7 @@
       "region": "小金井市",
       "period": "2022〜2023",
       "status": "活動記録確認",
-      "summary": "2022年CivicTech Radio出演。小金井市議事録で当事者が立ち上げを説明。地域技術活動",
+      "summary": "2023年のCivicTech Radioでの登壇告知、小金井市議事録での当事者による立ち上げ説明を確認。",
       "source": "https://civictechlt.connpass.com/event/272385/",
       "confidence": "高",
       "scope": "community",
@@ -1770,7 +1792,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用団体ページは未確認。外部への登壇告知と小金井市議事録により団体の立ち上げを確認。",
+      "referenceSource": "https://www.city.koganei.lg.jp/shisei/seisakukeikaku/tyokikankeisiryo/daigoji-zenki/tyoukisingikai/chokeishiryo.files/23.01.27kaigiroku.pdf#page=4"
     },
     {
       "id": 89,
@@ -1837,7 +1861,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 92,
@@ -1873,7 +1898,7 @@
       "source": "https://tech-circle-expo.connpass.com/event/412265/",
       "confidence": "高",
       "scope": "event",
-      "scopeReason": "地域を限定しない複数大学の交流イベント",
+      "scopeReason": "大学横断の交流企画。多摩の各大学だけでなく川越・目黒でも開催。",
       "activity": {
         "latest": "2026-12-19",
         "days": 2,
@@ -1937,7 +1962,7 @@
       "period": "2024〜2026",
       "status": "2025・2026のSiv3D勉強会、Tech Circle Expo開催確認",
       "summary": "ネットワーク、電子工作、プログラミング等の学生技術サークル。学外向け講座実績",
-      "source": "https://www.uec.ac.jp/news/event/2026/20260414_7623.html",
+      "source": "https://x.com/uecmma/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -1949,7 +1974,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://www.uec.ac.jp/news/event/2026/20260414_7623.html",
+      "sourceNote": "大学が案内する団体公式X。閲覧が制限される場合は活動記録を参照。"
     },
     {
       "id": 97,
@@ -1981,7 +2008,7 @@
       "period": "2023〜2026",
       "status": "展示・制作・合同LT記録確認",
       "summary": "プログラミング・AI・電子工作・3Dプリンターなどのものづくり。MCC・GDGoC TUATとの合同LTも開催",
-      "source": "https://makezine.jp/event/makers-mft2023/m0040/",
+      "source": "https://tuat-denno.github.io/TUAT-denno-website/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -2025,7 +2052,7 @@
       "period": "2021〜2026",
       "status": "部内講習・学園祭展示・技術書典・Maker Faire等を確認",
       "summary": "電子工作・IoT・サーバー管理などの大学公認技術サークル。部外者もDiscordで交流可能との案内",
-      "source": "https://www.koken.club.uec.ac.jp/event/shinkan/2026/",
+      "source": "https://www.koken.club.uec.ac.jp/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -2091,7 +2118,7 @@
       "period": "2026",
       "status": "2026年開催確認",
       "summary": "秋川流域で地域課題を起点に技術活用と知見交換を行う場。2026年8月の初回はAI活用がテーマ。",
-      "source": "https://note.com/satova/n/n11a986a3a598",
+      "source": "https://satova.co.jp/lab.html",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -2103,7 +2130,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://note.com/satova/n/n11a986a3a598"
     },
     {
       "id": 104,
@@ -2169,7 +2197,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 107,
@@ -2178,20 +2207,22 @@
       "region": "八王子市",
       "period": "2016",
       "status": "過去開催告知あり",
-      "summary": "WakU2で2016年8月にIoT・組込み・ハードウェア等のLTと交流を募集。",
+      "summary": "広域IoTLTの西東京版。WakU2で2016年8月、IoT・ハードウェアのLTと技術交流を開催。",
       "source": "https://techplay.jp/event/597264",
       "confidence": "高",
-      "scope": "community",
+      "scope": "event",
       "activity": {
         "latest": "2016",
         "days": null,
         "next": null,
         "source": "https://techplay.jp/event/597264",
-        "basis": "既存資料に記載された年・時期",
+        "basis": "西東京版の開催告知と参加記録で八王子開催を確認",
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "広域IoTLTの西東京版開催。独立した多摩支部・団体の継続的な活動は未確認。",
+      "referenceSource": "https://yseosoft.wordpress.com/tag/windows-10-iot/"
     },
     {
       "id": 108,
@@ -2236,7 +2267,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 110,
@@ -2281,7 +2313,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 112,
@@ -2349,7 +2382,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 115,
@@ -2371,7 +2405,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 116,
@@ -2393,7 +2428,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 117,
@@ -2403,7 +2439,7 @@
       "period": "2010〜2019",
       "status": "過去開催記録あり",
       "summary": "明星大学日野キャンパスで開催されたOSSの展示・セミナー・技術者交流。2011年春など別会場の回もある。",
-      "source": "https://www.ospn.jp/osc2010-spring/",
+      "source": "https://event.ospn.jp/osc2019-fall/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "全国規模OSSカンファレンスの明星大学会場",
@@ -2472,7 +2508,7 @@
       "period": "2024〜2025",
       "status": "過去開催告知あり",
       "summary": "ブロックチェーン技術のハッカソンに伴うOKUTAMA+での開発合宿。",
-      "source": "https://techplay.jp/event/930134",
+      "source": "https://nemtus.connpass.com/event/339867/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "広域ブロックチェーンハッカソンの奥多摩合宿",
@@ -2564,7 +2600,7 @@
       "period": "2012〜2013",
       "status": "過去開催記録あり",
       "summary": "ベネッセ東京本部でのScratch利用者交流、LT、子ども向けワークショップ等。OtOMOの運営記録。",
-      "source": "https://lab.yengawa.com/2012/05/22/scratch-day-2012-in-tokyo/",
+      "source": "https://hachioji.keizai.biz/headline/1382/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "国際Scratchイベントの多摩市開催",
@@ -2787,7 +2823,7 @@
       "period": "2019〜2020",
       "status": "過去開催記録あり",
       "summary": "たまがわ・みらいパークの道場。昭島とは別の全国登録IDで、同じconnpassグループを利用。",
-      "source": "https://coderdojo-tamamira.connpass.com/event/146677/",
+      "source": "https://coderdojo.jp/dojos/221",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -2799,7 +2835,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://coderdojo-tamamira.connpass.com/event/146677/"
     },
     {
       "id": 135,
@@ -2843,7 +2880,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "公式サイトで西東京市・東久留米市を含むひばりヶ丘駅周辺を活動対象と明記。会場自体は新座市側。"
     },
     {
       "id": 137,
@@ -2997,7 +3035,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 144,
@@ -3051,7 +3090,7 @@
       "period": "2026",
       "status": "活動記録あり",
       "summary": "ITに関心のある学生団体。八王子キャンパスでハッカソンを企画し、競技プログラミング等に取り組む。",
-      "source": "https://blog.kogcoder.com/blog/2023/04/06/introduction/",
+      "source": "https://blog.kogcoder.com/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -3095,7 +3134,7 @@
       "period": "2024〜2026",
       "status": "活動記録あり",
       "summary": "一橋コンピュータ研究会。Web開発、アプリ制作、機械学習などの技術学習活動。",
-      "source": "https://note.com/bashi_com2021/n/ne696b620c846",
+      "source": "https://note.com/bashi_com2021",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -3173,7 +3212,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体・グループページは未確認。確認できた当該活動の記録を掲載。"
     },
     {
       "id": 152,
@@ -3183,7 +3223,7 @@
       "period": "2025〜2027",
       "status": "2025・2026年開催、2027年3月2〜4日開催予定",
       "summary": "Swift・Appleプラットフォーム開発の国際カンファレンス。2025年に立川ステージガーデンへ会場を移し、722名が参加。",
-      "source": "https://tryswifttokyo.hatenablog.com/entry/2025-report",
+      "source": "https://tryswifttokyo.hatenablog.com/entry/2026-report",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "国際技術カンファレンスの立川開催",
@@ -3196,7 +3236,8 @@
         "nextSource": "https://tryswift.jp/",
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://tryswifttokyo.hatenablog.com/entry/2025-report"
     },
     {
       "id": 153,
@@ -3252,7 +3293,7 @@
       "period": "2010〜2013",
       "status": "過去開催記録あり",
       "summary": "WebSig24/7によるWeb制作・デザイン・技術の学びのイベント。八王子の旧小学校を活用したデジタルハリウッド大学制作スタジオで開催。",
-      "source": "https://webtan.impress.co.jp/e/2011/03/04/9748",
+      "source": "https://www.ini.co.jp/blog/2013/09/websig2013105.html",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "WebSig24/7の八王子開催",
@@ -3298,7 +3339,7 @@
       "period": "2017",
       "status": "2017年11月18〜19日開催確認",
       "summary": "内閣府主催の地方創生アプリ開発ハッカソン。電気通信大学リサージュでエンジニア・デザイナー・プランナーが参加。",
-      "source": "https://opendata.resas-portal.go.jp/contest2nd/hackathon/pdf/tokyo_report.pdf",
+      "source": "https://connpass.com/event/67436/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "全国10拠点のハッカソンの調布会場",
@@ -3366,7 +3407,7 @@
       "period": "2023〜2026",
       "status": "2026年8月30日第022回開催確認",
       "summary": "電通大MMA主催の競技プログラミングコンテスト。大学生・社会人・中高生などが交流する公開シリーズで、MMA本体とは別の活動記録。",
-      "source": "https://www.uec.ac.jp/news/announcement/2026/20261026_8038.html",
+      "source": "https://mma-contest.connpass.com/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -3378,7 +3419,8 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "referenceSource": "https://www.uec.ac.jp/news/announcement/2026/20261026_8038.html"
     },
     {
       "id": 161,
@@ -3388,7 +3430,7 @@
       "period": "2019〜2026",
       "status": "2026年活動記録あり",
       "summary": "八王子を対象とするWordPressの地域勉強会。セキュリティやサイト制作などを学ぶ。過去のWordBench八王子との団体としての連続性は未確認。",
-      "source": "https://ja.wordpress.org/team/2026/09/22/7418/",
+      "source": "https://www.facebook.com/groups/127376587955788/",
       "confidence": "高",
       "scope": "community",
       "activity": {
@@ -3400,7 +3442,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "scopeReason": "Tokyo WordPress Meetupの八王子チャプター。広域の申込グループを共有するが、八王子を対象に継続運営。",
+      "sourceNote": "主催者が案内する八王子のFacebookグループ。ログイン等が必要な場合は活動記録を参照。"
     },
     {
       "id": 162,
@@ -3422,7 +3466,9 @@
         "nextSource": null,
         "checked": "2026-12-30",
         "ended": false
-      }
+      },
+      "sourceNote": "専用の団体サイトは未確認。地域団体Code for Mitaka / Musashinoによる当該活動の公式告知。",
+      "scopeReason": "多摩を対象とする地域団体自身の活動。東京の申込グループを利用。"
     },
     {
       "id": 163,
