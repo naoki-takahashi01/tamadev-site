@@ -53,7 +53,7 @@
     .archive-group-count{font-size:.8rem;font-weight:700;white-space:nowrap;background:#e6eee3;color:#234e3d;border-radius:99px;padding:3px 10px}
     .archive-group-desc{color:var(--muted);font-size:.88rem;line-height:1.6;margin:0 0 16px}
     .archive-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-    .archive-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 17px 14px;min-width:0;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(35,78,61,.035)}
+    .archive-item{position:relative;isolation:isolate;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 17px 14px;min-width:0;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 8px rgba(35,78,61,.035)}
     .archive-item.is-history,.archive-item.is-ended{background:#fdfdfb;border-color:#dde1d8;box-shadow:none}
     .archive-item h4{font-size:1.08rem;font-weight:750;line-height:1.45;margin:0;overflow-wrap:anywhere;letter-spacing:.005em;color:var(--text)}
     .archive-item p{margin:0;line-height:1.6;overflow-wrap:anywhere}
@@ -69,14 +69,20 @@
     .archive-tag--H{background:#e8e9f6;color:#454f80}
     .archive-region{font-size:.82rem;color:var(--muted);display:flex;align-items:baseline;gap:6px}
     .archive-region::before{content:"";width:7px;height:7px;flex:0 0 7px;border:1.5px solid #6b8973;border-radius:50%;transform:translateY(-1px)}
-    .archive-next{background:#dcebd7;border-radius:9px;padding:8px 10px;color:#244c36;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.84rem;font-weight:700}
-    .archive-next strong{font-size:.91rem;font-variant-numeric:tabular-nums}
     .archive-activity{display:flex;gap:5px 10px;flex-wrap:wrap;font-size:.77rem;color:var(--muted);line-height:1.55}
     .archive-activity span{overflow-wrap:anywhere}
     .archive-summary{font-size:.9rem;color:var(--sub);line-height:1.65}
-    .archive-card-footer{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:auto;padding-top:10px;border-top:1px solid #ecf0ea}
-    .archive-card-footer a{font-size:.83rem;font-weight:650;color:var(--brand);text-decoration:none;overflow-wrap:anywhere;min-height:28px;display:inline-flex;align-items:center}
-    .archive-card-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+    .archive-item.is-linkable{cursor:pointer;transition:border-color .13s,box-shadow .13s}
+    @media(hover:hover){.archive-item.is-linkable:hover{border-color:#8faca0;box-shadow:0 6px 18px rgba(35,78,61,.11)}}
+    .archive-title-link{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+    .archive-title-link span:first-child{min-width:0;overflow-wrap:anywhere}
+    .archive-title-arrow{font-size:.85rem;color:#5a7e68;flex:none;font-weight:600}
+    .archive-title-link:hover{text-decoration:underline;text-underline-offset:3px}
+    .archive-title-link::after{content:"";position:absolute;inset:0;border-radius:14px;z-index:1}
+    .archive-title-link:focus-visible{outline:none!important}
+    .archive-title-link:focus-visible::after{outline:3px solid #40865e;outline-offset:3px}
+    .archive-details{border-top:1px solid #ecf0ea;padding-top:5px;margin-top:auto;cursor:auto}
+    .archive-details summary,.archive-detail-body{position:relative;z-index:2}
     .archive-details{font-size:.8rem;color:var(--muted);line-height:1.6}
     .archive-details summary{font-size:.78rem;cursor:pointer;color:#526c5b;min-height:34px;display:flex;align-items:center;gap:6px;width:fit-content}
     .archive-details summary::before{content:"＋";font-size:.9rem;color:#457151}
@@ -108,9 +114,9 @@
       .archive-item h4{font-size:1.07rem}
       .archive-group + .archive-group{margin-top:28px;padding-top:20px}
       .directory-note{padding:17px;margin-top:28px}
-      .archive-card-footer a,.archive-details summary{min-height:40px}
+      .archive-details summary{min-height:40px}
     }
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.archive-item{transition:none!important}}
   </style>
 </head>
 <body class="archive-page">
@@ -164,12 +170,12 @@
         </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
-        <p class="archive-sort-help">開催予定・最近の活動状況をもとに表示しています。 <a href="#archive-note">並び順について ↘</a></p>
+        <p class="archive-sort-help">2026/12/30の調査時点の活動情報をもとに表示しています。 <a href="#archive-note">並び順について ↘</a></p>
         <div id="archiveList" aria-live="off"></div>
       </section>
       <section class="directory-note" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
-        <p class="directory-method" id="activitySortNote">活動情報の確認日：2026/12/30。区分内は次回開催予定、直近の公開活動記録（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順。開催記録数は確認できた件数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。</p>
+        <p class="directory-method" id="activitySortNote">活動情報は2026/12/30時点の調査記録です。区分内は調査時点での活動の新しさ（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順に表示します。運営元の多摩.devは地域コミュニティ・活動の末尾に掲載します。年間記録は2025/12/31〜2026/12/30の公開開催記録の確認数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。最新の開催予定は各コミュニティのサイトをご確認ください。</p>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
         <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
@@ -197,23 +203,24 @@
   let activityAsOf="2026-12-30";
   function dateStr(v) { return typeof v==="string" && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v) ? v : ""; }
   function dayKey(v) {const s=dateStr(v);return s.length===10?s:s.length===7?s+"-01":s.length===4?s+"-01-01":"";}
-  function jstToday(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
-  function activityRank(item, now=jstToday()) {
-    const a=item.activity||{}, latest=dateStr(a.latest), next=dateStr(a.next);
+  function activityRank(item) {
+    const a=item.activity||{}, latest=dateStr(a.latest);
     const last=dayKey(latest), days=Number.isInteger(a.days)&&a.days>0?a.days:null;
     const frequency=days===null?0:Math.min(days-1,24);
     const age=last ? (Date.parse(activityAsOf)-Date.parse(last))/86400000:Infinity;
     const recent=latest.length===4 && latest===activityAsOf.slice(0,4)?1:age<=90?3:age<=180?2:age<=365?1:0;
     // An unknown count receives no frequency bonus, rather than a fabricated zero.
-    if(a.ended)return {tier:4,score:0,last,next:"",days};
-    if(next.length===10 && next>=now)return {tier:0,score:recent*25+frequency,last,next,days};
-    if(recent>0)return {tier:1,score:recent*25+frequency,last,next:"",days};
-    if(last)return {tier:2,score:0,last,next:"",days};
-    return {tier:3,score:0,last:"",next:"",days};
+    if(a.ended)return {tier:3,score:0,last,days};
+    if(recent>0)return {tier:0,score:recent*25+frequency,last,days};
+    if(last)return {tier:1,score:0,last,days};
+    return {tier:2,score:0,last:"",days};
   }
-  function compareActivity(a,b,now=jstToday()){
-    const x=activityRank(a,now),y=activityRank(b,now);
-    return x.tier-y.tier || y.score-x.score || y.last.localeCompare(x.last) || x.next.localeCompare(y.next) || a.id-b.id;
+  function compareActivity(a,b){
+    // The host site's own community is always placed last in its section.
+    const hostA=a.name==="多摩.dev",hostB=b.name==="多摩.dev";
+    if(hostA!==hostB)return hostA?1:-1;
+    const x=activityRank(a),y=activityRank(b);
+    return x.tier-y.tier || y.score-x.score || y.last.localeCompare(x.last) || a.id-b.id;
   }
   function areaOf(region) {
     if(region.startsWith("西多摩")) return "west";
@@ -256,25 +263,6 @@
       for(const item of items) {
         const a=item.activity||{};
         const rank=activityRank(item);
-        const card=make("article","archive-item"+(rank.tier===4?" is-ended":rank.tier>=2?" is-history":""));
-        const tags=make("div","archive-tags");
-        tags.append(make("span","archive-tag archive-tag--"+(CATS[item.type]?item.type:"G"),CATS[item.type]||item.type));
-        if(a.ended)tags.append(make("span","archive-tag","活動終了の記録"));
-        const title=make("h4",null,item.name);
-        const region=make("p","archive-region",item.region);
-        const description=make("p","archive-summary",item.summary);
-        card.append(tags,title,region);
-        const upcoming=dateStr(a.next);
-        if(upcoming.length===10&&upcoming>=jstToday()){
-          const next=make("div","archive-next");next.append(make("span",null,"次回予定"),make("strong",null,upcoming.replaceAll("-","/")));
-          card.append(next);
-        }
-        const facts=make("div","archive-activity");
-        if(a.latest)facts.append(make("span",null,"最新記録 "+a.latest.replaceAll("-","/")));
-        if(Number.isInteger(a.days)&&a.days>0)facts.append(make("span",null,"直近1年 "+a.days+"件以上"));
-        if(!a.latest&&!(upcoming&&upcoming>=jstToday()))facts.append(make("span",null,"活動時期未確認"));
-        if(facts.children.length)card.append(facts);
-        card.append(description);
         const safeLink=(url,label)=>{
           if(!url)return null;
           try{
@@ -283,18 +271,34 @@
             const link=make("a",null,label);link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";return link;
           }catch(e){return null;}
         };
-        const links=make("div","archive-card-footer");
-        const source=safeLink(item.source,"記録・参考資料 ↗");if(source)links.append(source);
-        const scheduled=upcoming.length===10&&upcoming>=jstToday()?safeLink(a.nextSource||a.source,"開催予定 ↗"):null;
-        if(scheduled&&(!source||scheduled.href!==source.href))links.append(scheduled);
-        if(links.children.length)card.append(links);
+        const source=safeLink(item.source,"");
+        const card=make("article","archive-item"+(rank.tier===3?" is-ended":rank.tier>=1?" is-history":"")+(source?" is-linkable":""));
+        const tags=make("div","archive-tags");
+        tags.append(make("span","archive-tag archive-tag--"+(CATS[item.type]?item.type:"G"),CATS[item.type]||item.type));
+        if(a.ended)tags.append(make("span","archive-tag","活動終了の記録"));
+        const title=make("h4");
+        if(source){
+          source.className="archive-title-link";
+          const arrow=make("span","archive-title-arrow","↗");arrow.setAttribute("aria-hidden","true");
+          source.append(make("span",null,item.name),arrow);
+          source.setAttribute("aria-label",item.name+"（参照ページを新しいタブで開く）");
+          title.append(source);
+        }else title.textContent=item.name;
+        const region=make("p","archive-region",item.region);
+        const description=make("p","archive-summary",item.summary);
+        card.append(tags,title,region);
+        const facts=make("div","archive-activity");
+        if(a.latest)facts.append(make("span",null,"最新記録 "+a.latest.replaceAll("-","/")));
+        if(Number.isInteger(a.days)&&a.days>0)facts.append(make("span",null,"年間記録 "+a.days+"件以上"));
+        if(!a.latest)facts.append(make("span",null,"活動時期未確認"));
+        if(facts.children.length)card.append(facts);
+        card.append(description);
         const details=make("details","archive-details");
         details.append(make("summary",null,"調査情報・出典"));
         const body=make("div","archive-detail-body");
-        body.append(make("p",null,"記録："+item.period+" ／ "+item.status),make("p",null,"資料の確度："+item.confidence));
+        body.append(make("p",null,"調査時点の記録："+item.period+" ／ "+item.status),make("p",null,"資料の確度："+item.confidence));
         if(a.basis)body.append(make("p",null,a.basis));
         const activitySource=safeLink(a.source,"活動記録の出典 ↗");if(activitySource)body.append(activitySource);
-        if(a.nextSource&&(!activitySource||a.nextSource!==a.source)){const nextSource=safeLink(a.nextSource,"開催予定の出典 ↗");if(nextSource)body.append(nextSource);}
         details.append(body);card.append(details);
         grid.append(card);
       }
