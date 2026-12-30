@@ -396,7 +396,7 @@
       "period": "2025",
       "status": "2025年開催記録あり",
       "summary": "AI・Next.js・Difyなどの開発勉強会を国分寺市でも開催",
-      "source": "https://connpass.com/user/ryousei_takahashi_5/open/?page=3",
+      "source": "https://ai-developer-monetization-lab.connpass.com/",
       "confidence": "中",
       "scope": "event",
       "scopeReason": "広域AI開発コミュニティの国分寺開催"
@@ -482,7 +482,7 @@
       "period": "2024〜2025",
       "status": "複数回開催確認",
       "summary": "旧DESIGN CAMPUS名称でも活動。八王子8BeatほかでWebデザイン・開発の作業会",
-      "source": "https://design-campus.connpass.com/",
+      "source": "https://design-campus.connpass.com/event/292150/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "クリエイター向け広域学習コミュニティの多摩開催回"
@@ -519,7 +519,7 @@
       "period": "2015",
       "status": "文献に活動言及",
       "summary": "多摩大学等の記録に名前が現れる、ICT活用の地域研究会",
-      "source": "https://www.tama.ac.jp/research/img/seedsbook_01.pdf",
+      "source": "https://www.tama.ac.jp/research/img/seedsbook_01.pdf#page=6",
       "confidence": "中",
       "scope": "community"
     },
@@ -579,7 +579,7 @@
       "period": "2014頃",
       "status": "構想・登録の痕跡",
       "summary": "東京西部のシビックテック構想。具体的な開催実績は未確認",
-      "source": "https://citydata.jp/Tokyo/Tama-shi/organization",
+      "source": "https://idea.linkdata.org/idea/idea1s196i",
       "confidence": "低",
       "scope": "community"
     },
@@ -663,7 +663,7 @@
       "period": "2019",
       "status": "開催告知確認",
       "summary": "子ども向けプログラミング道場",
-      "source": "https://news.coderdojo.jp/2020/01/10/dojoletter-vol-20/",
+      "source": "https://coderdojo-tamamira.connpass.com/event/151047/",
       "confidence": "中",
       "scope": "community"
     },
@@ -687,7 +687,7 @@
       "period": "2026以前",
       "status": "地域の学習会記録あり",
       "summary": "市民向けAI学習会。技術者限定ではない",
-      "source": "https://www.tama-shimin-katsudo.com/htm/org/orglist.asp?c=11",
+      "source": "https://100nen-navi.metro.tokyo.lg.jp/event/detail/5609",
       "confidence": "中",
       "scope": "community"
     },
@@ -992,7 +992,7 @@
       "period": "2025",
       "status": "複数開催確認",
       "summary": "2025/1 小金井、2025/6・8 吉祥寺でLT・エンジニア交流会。関西など域外イベントも主催",
-      "source": "https://lad-inc.connpass.com/",
+      "source": "https://lad-inc.connpass.com/event/365177/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "関西を含む広域LTグループ"
@@ -1127,7 +1127,7 @@
       "period": "2015〜2018／現況未確認",
       "status": "市民活動冊子に月例活動、2018年案内に確認",
       "summary": "エコにこセンターで月1回の電子工作・PICマイコンプログラミングなどを学習する地域サロン",
-      "source": "https://manualzilla.com/doc/6654928/%E5%B8%82%E6%B0%91%E6%B4%BB%E5%8B%95%E5%9B%A3%E4%BD%93%E7%B4%B9%E4%BB%8B%E7%B7%A8",
+      "source": "https://omocha-kebo.rdy.jp/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1211,7 +1211,7 @@
       "period": "2018〜2019",
       "status": "過去開催記録あり",
       "summary": "クラシコム主催の技術交流会。国立で第1〜4回を開催告知。",
-      "source": "https://kurashicom.connpass.com/",
+      "source": "https://kurashicom.connpass.com/event/109201/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "国立の企業による技術イベントで、地域交流を目的とした団体とは区別"
@@ -1224,7 +1224,7 @@
       "period": "2017〜2018",
       "status": "過去開催記録あり",
       "summary": "吉祥寺での朝のプログラミング・制作作業会。2018年に第29回までの告知を確認。",
-      "source": "https://connpass.com/user/14ta98/open/",
+      "source": "https://connpass.com/event/111112/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1453,7 +1453,7 @@
       "period": "2014〜2015",
       "status": "過去開催記録あり",
       "summary": "8Beatで子ども向けScratch体験会を開始。全国統計名簿には2015年掲載。",
-      "source": "https://hachioji.keizai.biz/headline/1762/",
+      "source": "https://coderdojo.jp/dojos/14",
       "confidence": "高",
       "scope": "community"
     },
@@ -1669,7 +1669,7 @@
       "period": "2026",
       "status": "大学公式紹介あり",
       "summary": "八王子キャンパスの競技プログラミングサークル。新入生向け講義も行う。",
-      "source": "https://www.teu.ac.jp/campuslife/club/cultureclub_hachioji.html",
+      "source": "https://xmlpro.github.io/",
       "confidence": "高",
       "scope": "community"
     },
