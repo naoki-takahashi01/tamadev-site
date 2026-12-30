@@ -26,9 +26,12 @@
     .archive-tools input:focus-visible,.archive-tools select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
     .archive-tools .full{grid-column:1/-1}
     .archive-results{color:var(--muted);font-size:.9rem;margin:12px 0}
+    .archive-group + .archive-group{margin-top:28px}
+    .archive-group h3{font-size:1.1rem;margin:18px 0 6px}
+    .archive-group-desc{font-size:.88rem;color:var(--muted);margin:0 0 12px}
     .archive-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .archive-item{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
-    .archive-item h3{font-size:1.06rem;margin:0 0 7px;line-height:1.45;overflow-wrap:anywhere}
+    .archive-item h4{font-size:1.06rem;margin:0 0 7px;line-height:1.45;overflow-wrap:anywhere}
     .archive-item p{font-size:.91rem;margin:7px 0;line-height:1.65}
     .archive-item .meta{color:var(--muted);font-size:.84rem}
     .archive-item .source{font-size:.86rem;margin-top:10px}
@@ -47,11 +50,18 @@
       <header class="hero">
         <p class="note"><a href="/">多摩.dev トップ</a> / 地域コミュニティの記録</p>
         <h1>多摩地域の技術コミュニティの記録</h1>
-        <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。地域や分野から探せます。</p>
+        <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。多摩を活動拠点・対象とするコミュニティと、多摩で開催されたイベント・企画を分けて紹介します。</p>
       </header>
       <section class="section" aria-labelledby="archive-directory">
         <h2 id="archive-directory">コミュニティ・活動を探す</h2>
         <div class="archive-tools">
+          <div class="full"><label for="archiveScope">記録の区分</label>
+            <select id="archiveScope">
+              <option value="all">すべての記録</option>
+              <option value="community">多摩地域のコミュニティ・活動</option>
+              <option value="event">多摩で開催されたイベント・企画</option>
+            </select>
+          </div>
           <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
           <div><label for="archiveCategory">分野・活動の分類</label>
             <select id="archiveCategory">
@@ -77,11 +87,12 @@
           </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
-        <div id="archiveList" class="archive-list" aria-live="off"></div>
+        <div id="archiveList" aria-live="off"></div>
       </section>
       <section class="section" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
+        <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
       </section>
       <footer class="footer">
@@ -94,6 +105,10 @@
 (() => {
   "use strict";
   const CATS = {A:"技術コミュニティ",B:"デザイン・制作",C:"シビックテック",D:"教育・子ども",E:"IT事業者",F:"地域横断・単発",G:"登録・構想等",H:"大学・学生"};
+  const SCOPES = [
+    {key:"community", label:"多摩地域のコミュニティ・活動", description:"多摩を活動拠点・対象とする地域コミュニティ、地域支部、大学・学生団体など。"},
+    {key:"event", label:"多摩で開催されたイベント・企画", description:"広域・域外の団体による多摩開催回や、地域団体として確認できない単発企画など。"}
+  ];
   const NORTH = ["立川","武蔵野","三鷹","府中","昭島","調布","小金井","小平","東村山","国分寺","国立","狛江","東大和","清瀬","東久留米","武蔵村山","西東京"];
   const SOUTH = ["八王子","町田","日野","多摩市","多摩センター","稲城"];
   const WEST = ["青梅","福生","羽村","あきる野","瑞穂","日の出","奥多摩","檜原"];
@@ -113,50 +128,66 @@
     return el;
   }
   function render() {
+    const scope=$("archiveScope").value;
     const term=$("archiveSearch").value.trim().toLocaleLowerCase("ja-JP");
     const category=$("archiveCategory").value;
     const area=$("archiveArea").value;
     let shown=all.filter(item => {
+      if(scope!=="all" && item.scope!==scope) return false;
       if(category!=="all" && item.type!==category) return false;
       if(area && areaOf(item.region)!==area) return false;
       return !term || [item.name,item.region,item.period,item.status,item.summary].join(" ").toLocaleLowerCase("ja-JP").includes(term);
     });
-    $("archiveResults").textContent="表示："+shown.length+"件 / 全"+all.length+"件の調査候補（2026年12月時点）";
+    const counts=SCOPES.map(group=>shown.filter(item=>item.scope===group.key).length);
+    $("archiveResults").textContent="表示："+shown.length+"件（地域コミュニティ・活動 "+counts[0]+"件／開催イベント・企画 "+counts[1]+"件） / 全"+all.length+"件の記録";
     const fragment=document.createDocumentFragment();
-    for(const item of shown) {
-      const card=make("article","archive-item");
-      const title=make("h3");
-      title.append(make("span",null,item.name));
-      const tags=make("div","archive-tags");
-      tags.append(make("span","archive-tag",CATS[item.type]||item.type));
-      if(item.status.includes("最終回")) tags.append(make("span","archive-tag archive-tag--closed","最終回の記録あり"));
-      else tags.append(make("span","archive-tag archive-tag--history",item.status));
-      tags.append(make("span","archive-tag","資料の確度："+item.confidence));
-      const meta=make("p","meta",item.region+" ／ 記録："+item.period);
-      const description=make("p",null,item.summary);
-      const sources=make("p","source");
-      try {
-        const u=new URL(item.source,location.href);
-        if(["https:","http:"].includes(u.protocol)) {
-          const a=make("a",null,"記録・参考資料を見る ↗");
-          a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
-          sources.append(a);
-        }
-      } catch(e) {}
-      card.append(title,tags,meta,description,sources);
-      fragment.append(card);
+    for(const group of SCOPES) {
+      if(scope!=="all" && scope!==group.key) continue;
+      const items=shown.filter(item=>item.scope===group.key);
+      if(!items.length) continue;
+      const section=make("section","archive-group");
+      const heading=make("h3",null,group.label+"（"+items.length+"件）");
+      heading.id="archive-"+group.key;
+      section.setAttribute("aria-labelledby",heading.id);
+      section.append(heading,make("p","archive-group-desc",group.description));
+      const grid=make("div","archive-list");
+      for(const item of items) {
+        const card=make("article","archive-item");
+        const title=make("h4");
+        title.append(make("span",null,item.name));
+        const tags=make("div","archive-tags");
+        tags.append(make("span","archive-tag",CATS[item.type]||item.type));
+        if(item.status.includes("最終回")) tags.append(make("span","archive-tag archive-tag--closed","最終回の記録あり"));
+        else tags.append(make("span","archive-tag archive-tag--history",item.status));
+        tags.append(make("span","archive-tag","資料の確度："+item.confidence));
+        const meta=make("p","meta",item.region+" ／ 記録："+item.period);
+        const description=make("p",null,item.summary);
+        const sources=make("p","source");
+        try {
+          const u=new URL(item.source,location.href);
+          if(["https:","http:"].includes(u.protocol)) {
+            const a=make("a",null,"記録・参考資料を見る ↗");
+            a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
+            sources.append(a);
+          }
+        } catch(e) {}
+        card.append(title,tags,meta,description,sources);
+        grid.append(card);
+      }
+      section.append(grid);
+      fragment.append(section);
     }
     const list=$("archiveList");
     list.replaceChildren(fragment);
     if(!shown.length) list.append(make("p","archive-empty","一致する記録はありません。条件を変えてお試しください。"));
   }
-  for(const id of ["archiveSearch","archiveCategory","archiveArea"]){
+  for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveScope"]){
     $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
   }
-  fetch("./data.json")
+  fetch("./data.json?v=20261230-scope")
     .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(d=>{
-      if(!Array.isArray(d.records))throw new Error("invalid data");
+      if(!Array.isArray(d.records) || d.records.some(item=>!SCOPES.some(group=>group.key===item.scope)))throw new Error("invalid data");
       all=d.records;
       render();
     })
