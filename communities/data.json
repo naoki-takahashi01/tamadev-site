@@ -384,7 +384,7 @@
       "period": "2020",
       "status": "過去開催記録あり",
       "summary": "8Beatでプログラミングもくもく会。グループに複数のイベント記録",
-      "source": "https://8beat-mokumoku-2020.connpass.com/event/166901/",
+      "source": "https://8beat-mokumoku-2020.connpass.com/",
       "confidence": "高",
       "scope": "community"
     },
@@ -458,7 +458,7 @@
       "period": "2021",
       "status": "過去開催記録あり",
       "summary": "CoderDojo立川が主催した大人にも開かれた勉強会。グループ4回",
-      "source": "https://tachikawa-otonamuke.connpass.com/event/212139/",
+      "source": "https://tachikawa-otonamuke.connpass.com/",
       "confidence": "高",
       "scope": "community"
     },
@@ -495,7 +495,7 @@
       "period": "2025",
       "status": "開催告知確認",
       "summary": "国分寺市で3Dプリンターなどものづくりの夜間交流",
-      "source": "https://oif-tama.jp/kokubunji/event/entry-33933.html",
+      "source": "https://www.kokuchpro.com/event/780ecca1d112f8bc1df88b2a47d5ad6d/",
       "confidence": "中",
       "scope": "community"
     },
@@ -771,7 +771,7 @@
       "period": "2012以前",
       "status": "過去の研究会記録あり",
       "summary": "ITコーディネータの地域研修ネットワーク",
-      "source": "https://www.itc.or.jp/foritc/itccommunity/search/dlfiles/S11007-2.pdf",
+      "source": "https://www.itc-tama.org/",
       "confidence": "中",
       "scope": "community"
     },
@@ -980,7 +980,7 @@
       "period": "2017〜2022",
       "status": "活動・制作実績確認",
       "summary": "2017年立ち上げ。2018年公園マップ・避難情報のデータ整備、2022年CivicTechイベント登壇",
-      "source": "https://tom2rd.sakura.ne.jp/hanakotech/2018/01/18/post-706/",
+      "source": "https://tom2rd.sakura.ne.jp/hanakotech/page-537/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1139,7 +1139,7 @@
       "period": "2027年（第1回開催予定）",
       "status": "2027年1月24日に第1回開催予定",
       "summary": "ゲーム・イラスト・音楽・文章など、ジャンルを問わず創作に取り組む人たちのもくもく会。国分寺駅近くで開催予定。",
-      "source": "https://tama-creators.connpass.com/event/415674/",
+      "source": "https://tama-creators.connpass.com/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1336,7 +1336,7 @@
       "period": "2018・2019・2023",
       "status": "過去開催記録あり",
       "summary": "東京高専の高尾開催企画。2023年に第152回「15年目の再始動」が告知された。",
-      "source": "https://kosenconf.jp/?152takao=",
+      "source": "https://kosenconf150osaka-152takao.connpass.com/event/286347/",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "全国高専カンファレンスの高尾開催"
@@ -1401,7 +1401,7 @@
       "period": "2010〜2026",
       "status": "過去・2026年開催記録あり",
       "summary": "東京工科大学八王子キャンパスで継続運営されている国際ゲーム制作イベントの会場。",
-      "source": "https://globalgamejam.org/jam-sites/2026/tokyo-university-technology",
+      "source": "https://taisaku.teu.ac.jp/press/2026.html?id=28",
       "confidence": "高",
       "scope": "event",
       "scopeReason": "国際ゲーム制作イベントの東京工科大学会場"
@@ -1645,7 +1645,7 @@
       "period": "2018",
       "status": "過去開催告知あり",
       "summary": "複数の地域CoderDojoが交流する合同プログラミング企画。",
-      "source": "https://decadojo.coderdojo.jp/",
+      "source": "https://coderdojo-tachikawa.connpass.com/event/81311/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1657,7 +1657,7 @@
       "period": "2004〜2026",
       "status": "大学公式紹介あり",
       "summary": "八王子キャンパスの技術サークル。プログラミング、機械学習、電子工作、ネットワーク等を扱う。",
-      "source": "https://www.teu.ac.jp/student/circle/detail.html?id=71",
+      "source": "https://lcn.ad.jp/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1681,7 +1681,7 @@
       "period": "2026",
       "status": "活動記録あり",
       "summary": "ITに関心のある学生団体。八王子キャンパスでハッカソンを企画し、競技プログラミング等に取り組む。",
-      "source": "https://pre-hackathon.kogcoder.com/",
+      "source": "https://blog.kogcoder.com/blog/2023/04/06/introduction/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1693,7 +1693,7 @@
       "period": "2022〜2026",
       "status": "活動記録あり",
       "summary": "2022年発足。Web、アプリ、ゲームや電子工作の個人・チーム開発、他大学・企業との技術交流。",
-      "source": "https://www.peach-tech.jp/",
+      "source": "https://peachtech.connpass.com/",
       "confidence": "高",
       "scope": "community"
     },
@@ -1717,7 +1717,7 @@
       "period": "2024",
       "status": "活動告知確認",
       "summary": "都立大学の競技プログラミングサークル。南大沢キャンパスでの説明会・勉強会案内。",
-      "source": "https://tric-tmu.github.io/triC/information-session.html",
+      "source": "https://tric-tmu.github.io/triC/",
       "confidence": "高",
       "scope": "community"
     },
