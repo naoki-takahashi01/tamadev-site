@@ -47,7 +47,21 @@
     .archive-tools .full{grid-column:1/-1}
     .archive-tools input:focus-visible,.archive-tools select:focus-visible,.archive-page a:focus-visible,.archive-details summary:focus-visible{outline:3px solid #40865e;outline-offset:3px}
     .archive-results{font-size:.86rem;color:var(--sub);margin:13px 2px 9px;font-variant-numeric:tabular-nums}
-    .archive-sort-help{color:var(--muted);font-size:.82rem;margin:0 2px 20px}
+    .archive-sort-help{color:var(--sub);font-size:.87rem;margin:0 2px 20px;line-height:1.7}
+    .archive-sort-help p{margin:4px 0}
+    .archive-search-help{font-size:.82rem;color:var(--muted);margin:5px 0 0;line-height:1.5}
+    .directory-controls>.archive-search-help{margin:-7px 0 15px}
+    .archive-filter-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;justify-content:space-between}
+    .archive-reset,.archive-back{display:inline-flex;justify-content:center;align-items:center;min-height:44px;border:1px solid #a9bdb0;border-radius:9px;padding:8px 13px;background:#fff;color:var(--brand);font:inherit;font-size:.88rem;font-weight:650;text-decoration:none;cursor:pointer}
+    .archive-reset:focus-visible,.archive-back:focus-visible{outline:3px solid #40865e;outline-offset:3px}
+    .archive-contact{font-size:.83rem;color:var(--sub);margin:0;overflow-wrap:anywhere}
+    .archive-contact a{text-decoration:underline;text-underline-offset:2px}
+    .archive-back{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 3px 12px rgba(35,78,61,.25)}
+    .archive-back[hidden]{display:none}
+    #archive-directory{scroll-margin-top:16px}
+    .archive-tag--recent{color:#28583f;background:#e4eee4}
+    .archive-tag--past,.archive-tag--unknown,.archive-tag--ended{color:#4d5d54;background:#edf0eb;border:1px solid #dce3d9}
+    .archive-empty .archive-reset{margin-top:12px}
     .archive-group + .archive-group{margin-top:38px;padding-top:27px;border-top:1px solid var(--line)}
     .archive-group h3{font-size:clamp(1.14rem,2vw,1.45rem);margin:0 0 5px;line-height:1.45;display:flex;align-items:center;gap:9px;color:#234e3d;flex-wrap:wrap}
     .archive-group-count{font-size:.8rem;font-weight:700;white-space:nowrap;background:#e6eee3;color:#234e3d;border-radius:99px;padding:3px 10px}
@@ -116,6 +130,7 @@
       .directory-note{padding:17px;margin-top:28px}
       .archive-details summary{min-height:40px}
     }
+    @media(max-width:430px){.archive-tools{grid-template-columns:minmax(0,1fr)}.archive-filter-actions{align-items:flex-start;flex-direction:column}.directory-container{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.archive-item{transition:none!important}}
   </style>
 </head>
@@ -134,10 +149,11 @@
         </div>
       </header>
       <section aria-labelledby="archive-directory">
-        <div class="directory-controls">
-        <h2 id="archive-directory">コミュニティ・活動を探す</h2>
+        <div class="directory-controls" id="archiveControls">
+        <h2 id="archive-directory" tabindex="-1">コミュニティ・活動を探す</h2>
+        <p class="archive-search-help">2026年12月30日までの公開記録を調べたアーカイブです。現在の活動状況や参加可否は各団体のページでご確認ください。</p>
         <div class="archive-tools">
-          <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
+          <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子 Ruby" autocomplete="off" aria-describedby="archiveSearchHelp"><p class="archive-search-help" id="archiveSearchHelp">名称・地域・説明・調査記録を検索します。空白で区切るとすべてのキーワードを含む記録を表示します。</p></div>
           <div class="scope-field"><label for="archiveScope">記録の区分</label>
             <select id="archiveScope">
               <option value="all">すべての記録</option>
@@ -147,7 +163,7 @@
           </div>
           <div><label for="archiveCategory">分野・活動の分類</label>
             <select id="archiveCategory">
-              <option value="all">すべての記録</option>
+              <option value="all">すべての分野</option>
               <option value="A">エンジニア・技術コミュニティ</option>
               <option value="B">デザイン・制作</option>
               <option value="C">シビックテック</option>
@@ -167,14 +183,29 @@
               <option value="wide">広域・沿線・その他</option>
             </select>
           </div>
+          <div class="full"><label for="archiveActivity">活動記録の時期</label>
+            <select id="archiveActivity">
+              <option value="all">すべての活動記録</option>
+              <option value="recent">直近1年に公開記録あり</option>
+              <option value="past">過去の記録</option>
+              <option value="unknown">最新活動時期不明</option>
+              <option value="ended">活動終了の記録</option>
+            </select>
+          </div>
+        </div>
+        <div class="archive-filter-actions">
+          <button type="button" id="archiveReset" class="archive-reset">検索・絞り込みをリセット</button>
+          <p class="archive-contact">掲載・修正の情報提供：<a href="mailto:contact@tamadev.jp">contact@tamadev.jp</a></p>
         </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
-        <p class="archive-sort-help">2026/12/30の調査時点の活動情報をもとに表示しています。 <a href="#archive-note">並び順について ↘</a></p>
+        <div class="archive-sort-help"><p>調査時点（2026/12/30）の活動の新しさと年間記録数をもとに表示しています。多摩.devは地域コミュニティ欄の最後に掲載します。</p><p>年間記録：2025/12/31〜2026/12/30の公開開催記録を確認した件数（告知含む）。「以上」は確認できた最低件数、空欄は未確認です。</p></div>
         <div id="archiveList" aria-live="off"></div>
       </section>
+      <a class="archive-back" id="archiveBack" href="#archive-directory">↑ 絞り込みへ戻る</a>
       <section class="directory-note" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
+        <p>活動記録の時期は、調査時点の公開記録の確認状況です。直近1年に記録があることは、現在の活動継続や参加可否を保証するものではありません。</p>
         <p class="directory-method" id="activitySortNote">活動情報は2026/12/30時点の調査記録です。区分内は調査時点での活動の新しさ（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順に表示します。運営元の多摩.devは地域コミュニティ・活動の末尾に掲載します。年間記録は2025/12/31〜2026/12/30の公開開催記録の確認数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。最新の開催予定は各コミュニティのサイトをご確認ください。</p>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
         <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域・域外の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。地域を活動目的・対象とする団体は、域外での開催実績があっても地域コミュニティ欄に掲載します。カードのリンクは、地域コミュニティでは団体・グループのページを優先し、見つからない場合は確認できた活動記録を参照先とします。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
@@ -189,6 +220,7 @@
 <script>
 (() => {
   "use strict";
+  const RECORD_STATUS={recent:"直近1年に公開記録あり",past:"過去の記録",unknown:"最新活動時期不明",ended:"活動終了の記録"};
   const CATS = {A:"技術コミュニティ",B:"デザイン・制作",C:"シビックテック",D:"教育・子ども",E:"IT事業者",F:"地域横断・単発",G:"登録・構想等",H:"大学・学生"};
   const SCOPES = [
     {key:"community", label:"多摩地域のコミュニティ・活動", description:"多摩を活動拠点・対象とする地域コミュニティ、地域支部、大学・学生団体など。"},
@@ -215,6 +247,15 @@
     if(last)return {tier:1,score:0,last,days};
     return {tier:2,score:0,last:"",days};
   }
+  function recordStatus(item){
+    const a=item.activity||{};
+    if(a.ended)return "ended";
+    const latest=dateStr(a.latest),last=dayKey(latest);
+    if(Number.isInteger(a.days)&&a.days>0)return "recent";
+    if(!last)return "unknown";
+    const age=(Date.parse(activityAsOf)-Date.parse(last))/86400000;
+    return age>=0&&age<365?"recent":"past";
+  }
   function compareActivity(a,b){
     // The host site's own community is always placed last in its section.
     const hostA=a.name==="多摩.dev",hostB=b.name==="多摩.dev";
@@ -237,14 +278,17 @@
   }
   function render() {
     const scope=$("archiveScope").value;
-    const term=$("archiveSearch").value.trim().toLocaleLowerCase("ja-JP");
+    const terms=$("archiveSearch").value.trim().toLocaleLowerCase("ja-JP").split(/\s+/).filter(Boolean);
     const category=$("archiveCategory").value;
     const area=$("archiveArea").value;
+    const activity=$("archiveActivity").value;
     let shown=all.filter(item => {
       if(scope!=="all" && item.scope!==scope) return false;
       if(category!=="all" && item.type!==category) return false;
       if(area && areaOf(item.region)!==area) return false;
-      return !term || [item.name,item.region,item.period,item.status,item.summary].join(" ").toLocaleLowerCase("ja-JP").includes(term);
+      if(activity!=="all" && recordStatus(item)!==activity) return false;
+      const haystack=[item.name,item.region,item.period,item.status,item.summary,item.activity?.latest].join(" ").toLocaleLowerCase("ja-JP");
+      return terms.every(term=>haystack.includes(term));
     });
     const counts=SCOPES.map(group=>shown.filter(item=>item.scope===group.key).length);
     $("archiveResults").textContent="表示："+shown.length+"件（地域コミュニティ・活動 "+counts[0]+"件／開催イベント・企画 "+counts[1]+"件） / 全"+all.length+"件の記録";
@@ -275,7 +319,8 @@
         const card=make("article","archive-item"+(rank.tier===3?" is-ended":rank.tier>=1?" is-history":"")+(source?" is-linkable":""));
         const tags=make("div","archive-tags");
         tags.append(make("span","archive-tag archive-tag--"+(CATS[item.type]?item.type:"G"),CATS[item.type]||item.type));
-        if(a.ended)tags.append(make("span","archive-tag","活動終了の記録"));
+        const state=recordStatus(item);
+        tags.append(make("span","archive-tag archive-tag--"+state,RECORD_STATUS[state]));
         const title=make("h4");
         if(source){
           source.className="archive-title-link";
@@ -290,7 +335,7 @@
         const facts=make("div","archive-activity");
         if(a.latest)facts.append(make("span",null,"最新記録 "+a.latest.replaceAll("-","/")));
         if(Number.isInteger(a.days)&&a.days>0)facts.append(make("span",null,"年間記録 "+a.days+"件以上"));
-        if(!a.latest)facts.append(make("span",null,"活動時期未確認"));
+        if(!a.latest&&item.period&&item.period!=="不明"&&!item.period.includes("予定"))facts.append(make("span",null,"資料上の時期 "+item.period));
         if(facts.children.length)card.append(facts);
         card.append(description);
         const details=make("details","archive-details");
@@ -312,9 +357,21 @@
     }
     const list=$("archiveList");
     list.replaceChildren(fragment);
-    if(!shown.length) list.append(make("p","archive-empty","一致する記録はありません。条件を変えてお試しください。"));
+    if(!shown.length){
+      const empty=make("div","archive-empty");empty.append(make("p",null,"一致する記録はありません。条件を変えてお試しください。"));
+      const reset=make("button","archive-reset","条件をリセット");reset.type="button";reset.addEventListener("click",()=>resetFilters(true));empty.append(reset);list.append(empty);
+    }
   }
-  for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveScope"]){
+  function resetFilters(focusSearch=false){
+    $("archiveSearch").value="";$("archiveCategory").value="all";$("archiveScope").value="all";$("archiveArea").value="";$("archiveActivity").value="all";render();
+    if(focusSearch)$("archiveSearch").focus();
+  }
+  $("archiveReset").addEventListener("click",()=>resetFilters(true));
+  if("IntersectionObserver" in window){
+    const back=$("archiveBack");back.hidden=true;
+    new IntersectionObserver(([entry])=>{back.hidden=entry.isIntersecting||entry.boundingClientRect.top>=0;},{threshold:0}).observe($("archiveControls"));
+  }
+  for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveScope","archiveActivity"]){
     $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
   }
   fetch("./data.json?v=20261230-scope-audit")
