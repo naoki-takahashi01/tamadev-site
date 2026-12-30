@@ -47,8 +47,20 @@
     .archive-tools .full{grid-column:1/-1}
     .archive-tools input:focus-visible,.archive-tools select:focus-visible,.archive-page a:focus-visible,.archive-details summary:focus-visible{outline:3px solid #40865e;outline-offset:3px}
     .archive-results{font-size:.92rem;font-weight:650;color:var(--sub);margin:13px 2px 5px;font-variant-numeric:tabular-nums}
-    .archive-active-filters{font-size:.88rem;color:var(--sub);margin:0 2px 10px;overflow-wrap:anywhere}
-    .archive-back-context{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.76rem;font-weight:500;color:#e3efe7}
+    .archive-active-filters{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 2px 10px;font-size:.86rem;color:var(--sub);overflow-wrap:anywhere}
+    .archive-filter-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;min-height:36px;padding:5px 10px;border:1px solid #a9bdb0;border-radius:999px;background:#e6eee3;color:var(--brand);font:inherit;font-size:.83rem;font-weight:650;cursor:pointer;text-align:left;line-height:1.45;box-sizing:border-box}
+    .archive-filter-chip span:first-child{min-width:0;overflow-wrap:anywhere}
+    .archive-filter-chip span:last-child{flex:none;font-size:1.05rem;line-height:1}
+    .archive-filter-chip:focus-visible,.archive-region-guide summary:focus-visible{outline:3px solid #40865e;outline-offset:3px}
+    .archive-region-guide{margin:10px 0 0;font-size:.83rem;color:var(--sub);line-height:1.6}
+    .archive-region-guide summary{cursor:pointer;color:var(--brand);font-weight:650;text-decoration:underline;text-underline-offset:2px;min-height:36px;display:list-item;padding:6px 0}
+    .archive-region-guide dl{margin:4px 0 8px}
+    .archive-region-guide dt{font-weight:700;margin-top:7px}
+    .archive-region-guide dd{margin:0;overflow-wrap:anywhere}
+    .archive-region-guide p{margin:5px 0}
+    .archive-region-guide a{text-decoration:underline;text-underline-offset:2px}
+    .archive-sticky-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);padding:5px 1px;margin:0 0 12px;min-width:0}
+    .archive-sticky-count{font-size:.88rem;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
     .archive-sort-help{color:var(--sub);font-size:.87rem;margin:0 2px 20px;line-height:1.7}
     .archive-sort-help p{margin:4px 0}
     .archive-search-help{font-size:.82rem;color:var(--muted);margin:5px 0 0;line-height:1.5}
@@ -58,9 +70,7 @@
     .archive-reset:focus-visible,.archive-back:focus-visible{outline:3px solid #40865e;outline-offset:3px}
     .archive-contact{font-size:.83rem;color:var(--sub);margin:0;overflow-wrap:anywhere}
     .archive-contact a{text-decoration:underline;text-underline-offset:2px}
-    .archive-back{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:100;background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 3px 12px rgba(35,78,61,.25)}
-    .archive-back{flex-direction:column;align-items:flex-start;gap:2px;max-width:min(320px,calc(100vw - 28px));text-align:left;box-sizing:border-box}
-    .archive-back[hidden]{display:none}
+    .archive-back{background:var(--brand);color:#fff;border-color:var(--brand);flex:none;min-height:40px;padding:6px 12px;box-sizing:border-box}
     #archive-directory{scroll-margin-top:16px}
     .archive-tag--recent{color:#28583f;background:#e4eee4}
     .archive-tag--past,.archive-tag--unknown,.archive-tag--ended{color:#4d5d54;background:#edf0eb;border:1px solid #dce3d9}
@@ -134,7 +144,7 @@
       .directory-note{padding:17px;margin-top:28px}
       .archive-details summary{min-height:40px}
     }
-    @media(max-width:430px){.archive-tools{grid-template-columns:minmax(0,1fr)}.archive-filter-actions{align-items:flex-start;flex-direction:column}.directory-container{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
+    @media(max-width:430px){.archive-tools{grid-template-columns:minmax(0,1fr)}.archive-filter-actions{align-items:flex-start;flex-direction:column}.archive-filter-chip{min-height:44px}.archive-back{font-size:.82rem;min-height:44px;padding:6px 9px}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.archive-item{transition:none!important}}
   </style>
 </head>
@@ -171,7 +181,7 @@
               <option value="A">エンジニア・技術コミュニティ</option>
               <option value="B">デザイン・制作</option>
               <option value="C">シビックテック</option>
-              <option value="D">プログラミング教育・子ども向け</option>
+              <option value="D">プログラミング・IT学習</option>
               <option value="E">地域ICT事業者ネットワーク</option>
               <option value="F">地域横断・単発企画</option>
               <option value="H">大学・学生の技術コミュニティ</option>
@@ -187,6 +197,16 @@
               <option value="wide">広域・沿線・その他</option>
             </select>
             <p id="archiveAreaHelp" class="archive-search-help">市町村名はキーワード検索で絞り込めます。</p>
+            <details class="archive-region-guide">
+              <summary>地域区分の市町村を見る</summary>
+              <dl>
+                <dt>北多摩（17市）</dt><dd>立川市、武蔵野市、三鷹市、府中市、昭島市、調布市、小金井市、小平市、東村山市、国分寺市、国立市、狛江市、東大和市、清瀬市、東久留米市、武蔵村山市、西東京市</dd>
+                <dt>南多摩（5市）</dt><dd>八王子市、町田市、日野市、多摩市、稲城市</dd>
+                <dt>西多摩（4市3町1村）</dt><dd>青梅市、福生市、羽村市、あきる野市、瑞穂町、日の出町、奥多摩町、檜原村</dd>
+              </dl>
+              <p>複数の区分にまたがる活動や広域・沿線の活動などは「広域・沿線・その他」に含めます。</p>
+              <p>参照：<a href="https://tokyo-tamashima-iju.metro.tokyo.lg.jp/about/" target="_blank" rel="noopener noreferrer">東京都の地域区分</a>（北多摩の3エリアをまとめています）</p>
+            </details>
           </div>
           <div class="full"><label for="archiveActivity">活動記録の時期</label>
             <select id="archiveActivity">
@@ -204,11 +224,14 @@
         </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
-        <p class="archive-active-filters" id="archiveActiveFilters">条件：指定なし</p>
+        <div class="archive-active-filters" id="archiveActiveFilters" tabindex="-1">条件：指定なし</div>
         <div class="archive-sort-help"><p>調査時点（2026/12/30）の活動の新しさ（90日・180日・1年・それ以前・時期不明・終了）の区分順に、直近1年の記録は区分内で年間記録の多い順（25件以上は同等）、次いで最新記録日順に表示します。多摩.devは地域コミュニティ欄の最後に掲載します。</p><p>年間記録：2025/12/31〜2026/12/30の公開開催記録を確認した件数（告知含む）。「以上」は確認できた最低件数、表示がない場合は未確認です。</p></div>
+        <div class="archive-sticky-bar">
+          <span class="archive-sticky-count" id="archiveBackContext" aria-hidden="true">表示：—件</span>
+          <button type="button" class="archive-back" id="archiveBack">↑ 絞り込みへ戻る</button>
+        </div>
         <div id="archiveList" aria-live="off"></div>
       </section>
-      <a class="archive-back" id="archiveBack" href="#archive-directory"><span>↑ 絞り込みへ戻る</span><span class="archive-back-context" id="archiveBackContext" aria-hidden="true"></span></a>
       <section class="directory-note" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
         <p>活動記録の時期は、調査時点の公開記録の確認状況です。直近1年に記録があることは、現在の活動継続や参加可否を保証するものではありません。</p>
@@ -246,11 +269,14 @@
     {id:"archiveArea",key:"area",defaultValue:""},
     {id:"archiveActivity",key:"activity",defaultValue:"all"}
   ];
+  const CATEGORY_URL={A:"engineering",B:"design",C:"civic-tech",D:"it-learning",E:"ict-business",F:"cross-region",G:"registered",H:"student"};
   let lastSearchInput=0;
   function readFiltersFromURL(){
     const params=new URL(location.href).searchParams;
     for(const f of FILTERS){
-      const el=$(f.id), value=params.get(f.key)??f.defaultValue;
+      const el=$(f.id);
+      let value=params.get(f.key)??f.defaultValue;
+      if(f.key==="category")value=Object.keys(CATEGORY_URL).find(key=>CATEGORY_URL[key]===value)??value;
       el.value=el.tagName==="SELECT"&&!Array.from(el.options).some(o=>o.value===value)?f.defaultValue:value;
     }
     lastSearchInput=0;
@@ -260,21 +286,39 @@
     for(const f of FILTERS){
       const value=$(f.id).value.trim();
       if(value===f.defaultValue)url.searchParams.delete(f.key);
-      else url.searchParams.set(f.key,value);
+      else url.searchParams.set(f.key,f.key==="category"?CATEGORY_URL[value]??value:value);
     }
+    // The old return-to-filters anchor is not needed; preserve all other anchors.
+    if(url.hash==="#archive-directory")url.hash="";
     if(url.href!==location.href){
-      // Keep existing unrelated query parameters and anchors intact.
+      // Keep existing unrelated query parameters and other anchors intact.
       try{history[replace?"replaceState":"pushState"](null,"",url.href);}catch(e){}
     }
   }
-  function filterDescription(){
-    const active=[];
-    for(const f of FILTERS){
+  function renderFilterChips(){
+    const container=$("archiveActiveFilters");
+    const active=FILTERS.filter(f=>$(f.id).value.trim()!==f.defaultValue);
+    container.replaceChildren(make("span",null,active.length?"条件：":"条件：指定なし"));
+    active.forEach((f,index)=>{
       const el=$(f.id),value=el.value.trim();
-      if(value===f.defaultValue)continue;
-      active.push(f.key==="q"?"検索： "+value:el.options[el.selectedIndex].textContent);
-    }
-    return active.length?active.join(" ／ "):"指定なし";
+      const label=f.key==="q"?"検索： "+value:el.options[el.selectedIndex].textContent;
+      const chip=make("button","archive-filter-chip");
+      chip.type="button";
+      chip.id="archive-chip-"+f.key;
+      chip.setAttribute("aria-label",label+"の条件を解除");
+      const cross=make("span",null,"×");cross.setAttribute("aria-hidden","true");
+      chip.append(make("span",null,label),cross);
+      chip.addEventListener("click",()=>{
+        el.value=f.defaultValue;
+        lastSearchInput=0;
+        writeFiltersToURL();
+        render();
+        const neighbor=active[index+1]??active[index-1];
+        const focusTarget=neighbor?$("archive-chip-"+neighbor.key):container;
+        if(focusTarget)focusTarget.focus({preventScroll:true});
+      });
+      container.append(chip);
+    });
   }
 
   let activityAsOf="2026-12-30";
@@ -338,10 +382,8 @@
     });
     const counts=SCOPES.map(group=>shown.filter(item=>item.scope===group.key).length);
     $("archiveResults").textContent="表示："+shown.length+"件（地域コミュニティ・活動 "+counts[0]+"件／開催イベント・企画 "+counts[1]+"件） / 全"+all.length+"件の記録";
-    const description=filterDescription();
-    $("archiveActiveFilters").textContent="条件："+description;
-    $("archiveBackContext").textContent="表示："+shown.length+"件 ／ "+description;
-    $("archiveBackContext").title=description;
+    renderFilterChips();
+    $("archiveBackContext").textContent="表示："+shown.length+"件 / 全"+all.length+"件";
     const fragment=document.createDocumentFragment();
     for(const group of SCOPES) {
       if(scope!=="all" && scope!==group.key) continue;
@@ -420,10 +462,16 @@
     if(focusSearch)$("archiveSearch").focus();
   }
   $("archiveReset").addEventListener("click",()=>resetFilters(true));
-  if("IntersectionObserver" in window){
-    const back=$("archiveBack");back.hidden=true;
-    new IntersectionObserver(([entry])=>{back.hidden=entry.isIntersecting||entry.boundingClientRect.top>=0;},{threshold:0}).observe($("archiveControls"));
-  }
+  $("archiveBack").addEventListener("click",()=>{
+    const url=new URL(location.href);
+    if(url.hash==="#archive-directory"){
+      url.hash="";
+      try{history.replaceState(null,"",url.href);}catch(e){}
+    }
+    const heading=$("archive-directory");
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:"start"});
+  });
   readFiltersFromURL();
   window.addEventListener("popstate",()=>{readFiltersFromURL();render();});
   for(const f of FILTERS){
