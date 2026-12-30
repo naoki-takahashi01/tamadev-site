@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多摩地域の技術コミュニティの記録 | 多摩.dev</title>
+  <meta name="description" content="多摩地域で活動してきた技術コミュニティ・勉強会・もくもく会の記録。過去から現在までの活動を出典付きで紹介します。">
+  <link rel="canonical" href="https://tamadev.jp/communities/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="多摩.dev">
+  <meta property="og:title" content="多摩地域の技術コミュニティの記録 | 多摩.dev">
+  <meta property="og:description" content="多摩という土地で、学び合う場所をつくってきた人たちの記録。">
+  <meta property="og:url" content="https://tamadev.jp/communities/">
+  <meta property="og:image" content="https://tamadev.jp/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@tamadev_">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-FQ0E6TCXNH"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FQ0E6TCXNH");</script>
+  <style>
+    .archive-intro{max-width:70ch}
+    .archive-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+    .archive-stat{flex:1 1 135px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8faff}
+    .archive-stat strong{display:block;font-size:1.65rem;line-height:1.2}
+    .archive-stat span{font-size:.85rem;color:var(--muted)}
+    .archive-note{font-size:.9rem;color:var(--sub);background:#f8fafc;padding:12px 14px;border-left:3px solid #cbd5e1;border-radius:4px}
+    .archive-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    .archive-tools label{font-size:.85rem;font-weight:650;display:block;margin-bottom:4px}
+    .archive-tools input,.archive-tools select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;color:var(--text);background:white}
+    .archive-tools input:focus-visible,.archive-tools select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+    .archive-tools .full{grid-column:1/-1}
+    .archive-results{color:var(--muted);font-size:.9rem;margin:12px 0}
+    .archive-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .archive-item{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+    .archive-item h3{font-size:1.06rem;margin:0 0 7px;line-height:1.45;overflow-wrap:anywhere}
+    .archive-item p{font-size:.91rem;margin:7px 0;line-height:1.65}
+    .archive-item .meta{color:var(--muted);font-size:.84rem}
+    .archive-item .source{font-size:.86rem;margin-top:10px}
+    .archive-item a{overflow-wrap:anywhere}
+    .archive-tags{display:flex;gap:6px;flex-wrap:wrap}
+    .archive-tag{font-size:.74rem;line-height:1.5;border-radius:6px;border:1px solid var(--line);padding:2px 7px;color:var(--sub)}
+    .archive-tag--history{background:#f5f7fa}
+    .archive-tag--closed{background:#f4f1fa}
+    .archive-empty{padding:24px 0;color:var(--muted)}
+    .archive-example{margin:10px 0 0;padding:0 0 0 18px}
+    .archive-example li{margin:6px 0}
+    @media(max-width:680px){.archive-tools{grid-template-columns:1fr}.archive-tools .full{grid-column:auto}.archive-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="card">
+      <header class="hero">
+        <p class="note"><a href="/">多摩.dev トップ</a> / 地域コミュニティの記録</p>
+        <h1>多摩地域の技術コミュニティの記録</h1>
+        <p class="lead archive-intro">多摩地域では、以前から多くの人が技術を学び合い、経験を持ち寄る場所をつくってきました。現在の活動だけでなく、過去の記録も、地域の大切な営みとして残します。</p>
+      </header>
+      <section class="section" aria-labelledby="archive-about">
+        <h2 id="archive-about">このアーカイブについて</h2>
+        <p>多摩.devが2026年12月に行った公開情報の調査をもとに、東京都の多摩地域30市町村で活動した技術コミュニティ、勉強会、読書会、もくもく会や、その周辺の活動を整理しています。</p>
+        <p>多摩.devも、そうした地域での営みの一つです。ここに掲載する団体は、多摩.devの主催・傘下・提携団体という意味ではありません。独立したそれぞれの活動として紹介しています。</p>
+        <div class="archive-stats" aria-label="調査件数">
+          <div class="archive-stat"><strong id="countAll">101</strong><span>調査した団体・活動候補</span></div>
+          <div class="archive-stat"><strong id="countTech">42</strong><span>技術コミュニティ系の候補</span></div>
+          <div class="archive-stat"><strong>30</strong><span>調査対象の市町村</span></div>
+        </div>
+        <p class="archive-note">重要：件数は<strong>独立した団体数でも、現在活動している団体数でもありません</strong>。大学サークル、イベント、関連活動、開催実績が未確認のものを含む調査候補数です。同じ運営母体の活動が複数行に現れる場合もあります。活動状況は出典にある時点の記録であり、現在の開催予定や参加可否を保証しません。</p>
+      </section>
+      <section class="section" aria-labelledby="archive-history">
+        <h2 id="archive-history">多摩で学び合う場の歩み</h2>
+        <p>2000年代には「たちかわIT交流会」や「八王子ITネットワーク」など事業者同士の交流が記録されています。その後、三鷹のRubyコミュニティやプログラマーズカフェ、八王子・町田・国立・調布など各地の勉強会が生まれました。</p>
+        <p>長く続いている活動もあれば、最終回を迎えた活動、記録が途切れている活動もあります。「Tama.rb」は2021年の最終回を明記し、「たまもく」については主催者による回顧記事も残っています。2026年には多摩.devやtachikawa.anyなど、新しい場も生まれました。</p>
+        <p>直接の継承関係がない団体も多いでしょう。それでも、<strong>地域で誰かが集まる場をつくり、学びを交換してきた歴史</strong>があることを知る手がかりになれば嬉しいです。</p>
+        <ul class="archive-example">
+          <li><a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb の開催記録</a></li>
+          <li><a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">「たまもく回顧」— 当時の運営者による記録</a></li>
+          <li><a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb の開催記録</a></li>
+        </ul>
+      </section>
+      <section class="section" aria-labelledby="archive-directory">
+        <h2 id="archive-directory">コミュニティ・活動一覧</h2>
+        <p class="note">名前や地域、技術分野で検索できます。技術コミュニティ42件を初期表示し、ほかの分類も切り替えられます。</p>
+        <div class="archive-tools">
+          <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
+          <div><label for="archiveCategory">分野・活動の分類</label>
+            <select id="archiveCategory">
+              <option value="A">エンジニア・技術コミュニティ</option>
+              <option value="all">すべての調査候補</option>
+              <option value="B">デザイン・制作</option>
+              <option value="C">シビックテック</option>
+              <option value="D">プログラミング教育・子ども向け</option>
+              <option value="E">地域ICT事業者ネットワーク</option>
+              <option value="F">地域横断・単発企画</option>
+              <option value="H">大学・学生の技術コミュニティ</option>
+              <option value="G">開催実績などが未確認</option>
+            </select>
+          </div>
+          <div><label for="archiveArea">地域で絞り込み</label>
+            <select id="archiveArea">
+              <option value="">すべての地域</option>
+              <option value="north">北多摩</option>
+              <option value="south">南多摩</option>
+              <option value="west">西多摩</option>
+              <option value="wide">広域・沿線・その他</option>
+            </select>
+          </div>
+          <div><label for="archiveSort">並び順</label>
+            <select id="archiveSort">
+              <option value="default">調査台帳順</option>
+              <option value="name">名前順</option>
+            </select>
+          </div>
+          <div><label for="archiveConfidence">調査の確度</label>
+            <select id="archiveConfidence">
+              <option value="">すべて</option>
+              <option value="高">高</option>
+              <option value="中">中</option>
+              <option value="低">低</option>
+            </select>
+          </div>
+        </div>
+        <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
+        <div id="archiveList" class="archive-list" aria-live="off"></div>
+      </section>
+      <section class="section" aria-labelledby="archive-note">
+        <h2 id="archive-note">調査の範囲・注意点</h2>
+        <p>2026年12月時点で検索できる公式サイト、イベント告知、ブログ、大学・自治体の資料をもとにしています。設立年が不明なものは「最初に確認できた活動時期」を記載し、正式な終了告知が見つからないものを勝手に「終了」「休止」とは表記していません。</p>
+        <p>特に西多摩や2000年代以前の活動については、資料が十分見つかっていない地域・時代があります。<strong>一覧に載っていないことは、活動がなかったことを意味しません。</strong></p>
+        <p>この記録は2026年末の調査スナップショットであり、自動的に最新化される名簿ではありません。最新の情報は各団体のリンク先をご確認ください。</p>
+      </section>
+      <section class="section" aria-labelledby="archive-contact">
+        <h2 id="archive-contact">情報の追加・訂正について</h2>
+        <p>「以前こんな勉強会があった」「このコミュニティの情報が違う」「活動記録が残っている」など、情報提供を歓迎します。主催者や参加者の方からのお話も大歓迎です。</p>
+        <div class="links">
+          <a class="link-card" href="mailto:contact@tamadev.jp?subject=%E5%A4%9A%E6%91%A9%E5%9C%B0%E5%9F%9F%E3%81%AE%E6%8A%80%E8%A1%93%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E8%A8%98%E9%8C%B2%EF%BC%9A%E8%BF%BD%E5%8A%A0%E3%83%BB%E8%A8%82%E6%AD%A3">
+            <div class="link-title">メールで追加・訂正を連絡する</div>
+            <p class="link-desc">contact@tamadev.jp</p>
+          </a>
+          <a class="link-card" href="https://x.com/tamadev_" target="_blank" rel="noopener noreferrer">
+            <div class="link-title">多摩.dev公式X</div>
+            <p class="link-desc">情報提供やご相談はこちらからも</p>
+          </a>
+        </div>
+      </section>
+      <footer class="footer">
+        <span>© 多摩.dev ／ 調査データ：2026年12月26日時点</span>
+        <a href="/">トップへ戻る</a>
+      </footer>
+    </article>
+  </main>
+<script>
+(() => {
+  "use strict";
+  const CATS = {A:"技術コミュニティ",B:"デザイン・制作",C:"シビックテック",D:"教育・子ども",E:"IT事業者",F:"地域横断・単発",G:"開催実績未確認",H:"大学・学生"};
+  const NORTH = ["立川","武蔵野","三鷹","府中","昭島","調布","小金井","小平","東村山","国分寺","国立","狛江","東大和","清瀬","東久留米","武蔵村山","西東京"];
+  const SOUTH = ["八王子","町田","日野","多摩市","多摩センター","稲城"];
+  const WEST = ["青梅","福生","羽村","あきる野","瑞穂","日の出","奥多摩","檜原"];
+  const $ = id => document.getElementById(id);
+  let all = [];
+  function areaOf(region) {
+    if(/広域|沿線|東京西部|東京都区部|域外|橋本|川崎|周辺/.test(region)) return "wide";
+    const groups = [["north",NORTH],["south",SOUTH],["west",WEST]];
+    const found = groups.filter(([,names])=>names.some(n=>region.includes(n)));
+    return found.length===1 ? found[0][0] : "wide";
+  }
+  function make(tag, cls, text) {
+    const el=document.createElement(tag);
+    if(cls) el.className=cls;
+    if(text!=null) el.textContent=text;
+    return el;
+  }
+  function render() {
+    const term=$("archiveSearch").value.trim().toLocaleLowerCase("ja-JP");
+    const category=$("archiveCategory").value;
+    const area=$("archiveArea").value;
+    const confidence=$("archiveConfidence").value;
+    let shown=all.filter(item => {
+      if(category!=="all" && item.type!==category) return false;
+      if(area && areaOf(item.region)!==area) return false;
+      if(confidence && item.confidence!==confidence) return false;
+      return !term || [item.name,item.region,item.period,item.status,item.summary].join(" ").toLocaleLowerCase("ja-JP").includes(term);
+    });
+    if($("archiveSort").value==="name") shown=shown.slice().sort((a,b)=>a.name.localeCompare(b.name,"ja"));
+    $("archiveResults").textContent="表示："+shown.length+"件 / 全"+all.length+"件の調査候補（2026年12月時点）";
+    const fragment=document.createDocumentFragment();
+    for(const item of shown) {
+      const card=make("article","archive-item");
+      const title=make("h3");
+      title.append(make("span",null,item.name));
+      const tags=make("div","archive-tags");
+      tags.append(make("span","archive-tag",CATS[item.type]||item.type));
+      if(item.status.includes("最終回")) tags.append(make("span","archive-tag archive-tag--closed","最終回の記録あり"));
+      else if(item.type==="G") tags.append(make("span","archive-tag archive-tag--history","開催実績は未確認"));
+      else tags.append(make("span","archive-tag archive-tag--history",item.status));
+      tags.append(make("span","archive-tag","資料の確度："+item.confidence));
+      const meta=make("p","meta",item.region+" ／ 記録："+item.period);
+      const description=make("p",null,item.summary);
+      const sources=make("p","source");
+      try {
+        const u=new URL(item.source,location.href);
+        if(["https:","http:"].includes(u.protocol)) {
+          const a=make("a",null,"記録・参考資料を見る ↗");
+          a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";
+          sources.append(a);
+        }
+      } catch(e) {}
+      card.append(title,tags,meta,description,sources);
+      fragment.append(card);
+    }
+    const list=$("archiveList");
+    list.replaceChildren(fragment);
+    if(!shown.length) list.append(make("p","archive-empty","一致する記録はありません。条件を変えてお試しください。"));
+  }
+  for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveSort","archiveConfidence"]){
+    $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
+  }
+  fetch("./data.json")
+    .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(d=>{
+      if(!Array.isArray(d.records))throw new Error("invalid data");
+      all=d.records;
+      $("countAll").textContent=all.length;
+      $("countTech").textContent=all.filter(x=>x.type==="A").length;
+      render();
+    })
+    .catch(()=>{
+      $("archiveResults").textContent="一覧の読み込みに失敗しました。ページを再読み込みしてお試しください。";
+      const a=make("a",null,"調査データ（JSON）を開く");
+      a.href="./data.json";$("archiveList").append(a);
+    });
+})();
+</script>
+</body>
+</html>
