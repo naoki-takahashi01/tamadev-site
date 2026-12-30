@@ -177,7 +177,7 @@
         <h2 id="archive-note">この一覧について</h2>
         <p class="directory-method" id="activitySortNote">活動情報は2026/12/30時点の調査記録です。区分内は調査時点での活動の新しさ（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順に表示します。運営元の多摩.devは地域コミュニティ・活動の末尾に掲載します。年間記録は2025/12/31〜2026/12/30の公開開催記録の確認数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。最新の開催予定は各コミュニティのサイトをご確認ください。</p>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
-        <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
+        <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域・域外の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。地域を活動目的・対象とする団体は、域外での開催実績があっても地域コミュニティ欄に掲載します。カードのリンクは、地域コミュニティでは団体・グループのページを優先し、見つからない場合は確認できた活動記録を参照先とします。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
       </section>
       <footer class="directory-footer">
@@ -297,8 +297,13 @@
         details.append(make("summary",null,"調査情報・出典"));
         const body=make("div","archive-detail-body");
         body.append(make("p",null,"調査時点の記録："+item.period+" ／ "+item.status),make("p",null,"資料の確度："+item.confidence));
+        if(item.sourceNote)body.append(make("p",null,"リンク先："+item.sourceNote));
+        if(item.scopeReason)body.append(make("p",null,"掲載区分の根拠："+item.scopeReason));
         if(a.basis)body.append(make("p",null,a.basis));
         const activitySource=safeLink(a.source,"活動記録の出典 ↗");if(activitySource)body.append(activitySource);
+        if(item.referenceSource&&item.referenceSource!==item.source&&item.referenceSource!==a.source){
+          const reference=safeLink(item.referenceSource,"補足資料 ↗");if(reference){const row=make("p");row.append(reference);body.append(row);}
+        }
         details.append(body);card.append(details);
         grid.append(card);
       }
@@ -312,7 +317,7 @@
   for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveScope"]){
     $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
   }
-  fetch("./data.json?v=20261230-activity")
+  fetch("./data.json?v=20261230-scope-audit")
     .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(d=>{
       if(!Array.isArray(d.records) || d.records.some(item=>!SCOPES.some(group=>group.key===item.scope)))throw new Error("invalid data");
