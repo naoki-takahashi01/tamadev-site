@@ -421,7 +421,7 @@
       "period": "2025",
       "status": "第2回の告知記録",
       "summary": "Salesforceをテーマにした国分寺の地域交流",
-      "source": "https://connpass.com/calendar/?ym=202505",
+      "source": "https://connpass.com/event/351172/",
       "confidence": "中",
       "scope": "community"
     },
@@ -444,9 +444,9 @@
       "name": "立川もくもく勉強会",
       "region": "立川市",
       "period": "2019",
-      "status": "過去開催記録あり",
-      "summary": "2019年10月のconnpassカレンダーに立川開催の告知あり",
-      "source": "https://connpass.com/calendar/?ym=201910",
+      "status": "2019年開催告知確認・実施未確認",
+      "summary": "2019年10月6日、立川市錦町での開催告知をconnpassカレンダーで確認。個別イベントURLを特定（実施は未確認）",
+      "source": "https://walton.connpass.com/event/150155/",
       "confidence": "低",
       "scope": "community"
     },
@@ -651,7 +651,7 @@
       "period": "2019〜2026",
       "status": "開催記録あり",
       "summary": "子ども向けプログラミング道場。大人向けシリーズも開催",
-      "source": "https://connpass.com/calendar/tokyo/?ym=201906",
+      "source": "https://coderdojo-tachikawa.org/",
       "confidence": "中",
       "scope": "community"
     },
@@ -904,10 +904,10 @@
       "name": "Tachikawa.rb",
       "region": "立川市",
       "period": "2025〜2026",
-      "status": "名称とクエ鍋イベントを確認",
-      "summary": "Ruby勉強会としての開催形態は未確認",
-      "source": "https://connpass.com/",
-      "confidence": "低",
+      "status": "グループ登録・交流会告知確認",
+      "summary": "クエ鍋会を機に設立されたグループ。2025・2026年に立川で交流会を告知。Ruby技術勉強会の実施は未確認",
+      "source": "https://tachikawarb.connpass.com/",
+      "confidence": "中",
       "scope": "community"
     },
     {
