@@ -43,8 +43,6 @@
     .archive-tag--history{background:#f5f7fa}
     .archive-tag--closed{background:#f4f1fa}
     .archive-empty{padding:24px 0;color:var(--muted)}
-    .archive-example{margin:10px 0 0;padding:0 0 0 18px}
-    .archive-example li{margin:6px 0}
     @media(max-width:680px){.archive-tools{grid-template-columns:1fr}.archive-tools .full{grid-column:auto}.archive-list{grid-template-columns:1fr}}
   </style>
 </head>
@@ -54,33 +52,17 @@
       <header class="hero">
         <p class="note"><a href="/">多摩.dev トップ</a> / 地域コミュニティの記録</p>
         <h1>多摩地域の技術コミュニティの記録</h1>
-        <p class="lead archive-intro">多摩地域では、以前から多くの人が技術を学び合い、経験を持ち寄る場所をつくってきました。現在の活動だけでなく、過去の記録も、地域の大切な営みとして残します。</p>
+        <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。地域や分野から探せます。</p>
       </header>
-      <section class="section" aria-labelledby="archive-about">
-        <h2 id="archive-about">このアーカイブについて</h2>
-        <p>多摩.devが2026年12月に行った公開情報の調査をもとに、東京都の多摩地域30市町村で活動した技術コミュニティ、勉強会、読書会、もくもく会や、その周辺の活動を整理しています。</p>
-        <p>多摩.devも、そうした地域での営みの一つです。ここに掲載する団体は、多摩.devの主催・傘下・提携団体という意味ではありません。独立したそれぞれの活動として紹介しています。</p>
-        <div class="archive-stats" aria-label="調査件数">
-          <div class="archive-stat"><strong id="countAll">101</strong><span>調査した団体・活動候補</span></div>
-          <div class="archive-stat"><strong id="countTech">42</strong><span>技術コミュニティ系の候補</span></div>
-          <div class="archive-stat"><strong>30</strong><span>調査対象の市町村</span></div>
-        </div>
-        <p class="archive-note">重要：件数は<strong>独立した団体数でも、現在活動している団体数でもありません</strong>。大学サークル、イベント、関連活動、開催実績が未確認のものを含む調査候補数です。同じ運営母体の活動が複数行に現れる場合もあります。活動状況は出典にある時点の記録であり、現在の開催予定や参加可否を保証しません。</p>
-      </section>
-      <section class="section" aria-labelledby="archive-history">
-        <h2 id="archive-history">多摩で学び合う場の歩み</h2>
-        <p>2000年代には「たちかわIT交流会」や「八王子ITネットワーク」など事業者同士の交流が記録されています。その後、三鷹のRubyコミュニティやプログラマーズカフェ、八王子・町田・国立・調布など各地の勉強会が生まれました。</p>
-        <p>長く続いている活動もあれば、最終回を迎えた活動、記録が途切れている活動もあります。「Tama.rb」は2021年の最終回を明記し、「たまもく」については主催者による回顧記事も残っています。2026年には多摩.devやtachikawa.anyなど、新しい場も生まれました。</p>
-        <p>直接の継承関係がない団体も多いでしょう。それでも、<strong>地域で誰かが集まる場をつくり、学びを交換してきた歴史</strong>があることを知る手がかりになれば嬉しいです。</p>
-        <ul class="archive-example">
-          <li><a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb の開催記録</a></li>
-          <li><a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">「たまもく回顧」— 当時の運営者による記録</a></li>
-          <li><a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb の開催記録</a></li>
-        </ul>
-      </section>
+      <div class="archive-stats" aria-label="調査件数">
+        <div class="archive-stat"><strong id="countAll">101</strong><span>調査した活動・団体の候補</span></div>
+        <div class="archive-stat"><strong id="countTech">42</strong><span>うち技術コミュニティ系</span></div>
+        <div class="archive-stat"><strong>30</strong><span>調査対象の市町村</span></div>
+      </div>
+      <p class="archive-note">※101件には単発イベント・大学サークル・未確認の情報も含みます。「現在活動中のコミュニティが101団体ある」という意味ではありません。</p>
       <section class="section" aria-labelledby="archive-directory">
-        <h2 id="archive-directory">コミュニティ・活動一覧</h2>
-        <p class="note">名前や地域、技術分野で検索できます。技術コミュニティ42件を初期表示し、ほかの分類も切り替えられます。</p>
+        <h2 id="archive-directory">コミュニティ・活動を探す</h2>
+        <p class="note">初期表示は技術コミュニティ系42件です。分類を切り替えると、ほかの活動も見られます。</p>
         <div class="archive-tools">
           <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
           <div><label for="archiveCategory">分野・活動の分類</label>
@@ -124,14 +106,14 @@
         <div id="archiveList" class="archive-list" aria-live="off"></div>
       </section>
       <section class="section" aria-labelledby="archive-note">
-        <h2 id="archive-note">調査の範囲・注意点</h2>
-        <p>2026年12月時点で検索できる公式サイト、イベント告知、ブログ、大学・自治体の資料をもとにしています。設立年が不明なものは「最初に確認できた活動時期」を記載し、正式な終了告知が見つからないものを勝手に「終了」「休止」とは表記していません。</p>
-        <p>特に西多摩や2000年代以前の活動については、資料が十分見つかっていない地域・時代があります。<strong>一覧に載っていないことは、活動がなかったことを意味しません。</strong></p>
-        <p>この記録は2026年末の調査スナップショットであり、自動的に最新化される名簿ではありません。最新の情報は各団体のリンク先をご確認ください。</p>
+        <h2 id="archive-note">この一覧について</h2>
+        <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動を調べました。記載した年代は確認できた活動の時期で、設立年や終了年とは限りません。</p>
+        <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
+        <p>掲載団体は多摩.devの主催・提携団体とは限りません。情報には漏れや古い記録もあるため、最新情報はリンク先をご確認ください。</p>
       </section>
       <section class="section" aria-labelledby="archive-contact">
         <h2 id="archive-contact">情報の追加・訂正について</h2>
-        <p>「以前こんな勉強会があった」「このコミュニティの情報が違う」「活動記録が残っている」など、情報提供を歓迎します。主催者や参加者の方からのお話も大歓迎です。</p>
+        <p>掲載漏れや内容の誤りがあれば、ぜひお知らせください。</p>
         <div class="links">
           <a class="link-card" href="mailto:contact@tamadev.jp?subject=%E5%A4%9A%E6%91%A9%E5%9C%B0%E5%9F%9F%E3%81%AE%E6%8A%80%E8%A1%93%E3%82%B3%E3%83%9F%E3%83%A5%E3%83%8B%E3%83%86%E3%82%A3%E8%A8%98%E9%8C%B2%EF%BC%9A%E8%BF%BD%E5%8A%A0%E3%83%BB%E8%A8%82%E6%AD%A3">
             <div class="link-title">メールで追加・訂正を連絡する</div>
