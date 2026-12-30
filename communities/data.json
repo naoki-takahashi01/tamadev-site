@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-26",
   "scope": "東京都多摩地域30市町村を中心とする公開情報の調査",
-  "notes": "101件は独立した団体数や活動中の団体数ではない。関連イベント・支部・派生・未開催・重複の可能性を含む候補件数。",
+  "notes": "多摩地域30市町村での活動・開催、または多摩地域を明示的に活動対象とした団体・登録グループを収録。開催実績の有無は掲載条件としない。単発企画・支部・派生団体も含むため、件数は活動中の独立団体数を意味しない。多摩地域外の開催に限られる活動や実体を特定できない募集情報は除外。",
   "records": [
     {
       "id": 1,
@@ -310,17 +310,6 @@
       "summary": "Go言語の勉強会など。地域固定性・継続性は要検証",
       "source": "https://hitroride.connpass.com/event/252736/",
       "confidence": "中"
-    },
-    {
-      "id": 29,
-      "type": "A",
-      "name": "ko.rb",
-      "region": "京王線沿線",
-      "period": "2025〜2026",
-      "status": "2026年開催記録あり",
-      "summary": "京王線沿線のRubyコミュニティ。都区部も会場として含む",
-      "source": "https://korb.connpass.com/",
-      "confidence": "高"
     },
     {
       "id": 30,
@@ -719,17 +708,6 @@
       "confidence": "中"
     },
     {
-      "id": 66,
-      "type": "E",
-      "name": "Biz-PC研究会",
-      "region": "橋本・多摩地域周辺",
-      "period": "2007〜2012",
-      "status": "報告書に記録あり",
-      "summary": "ITC多摩関連の研究会。活動が同一かは調査中",
-      "source": "https://www.itc.or.jp/foritc/itccommunity/search/dlfiles/S11007-2.pdf",
-      "confidence": "中"
-    },
-    {
       "id": 67,
       "type": "F",
       "name": "Tech Bar UEC LT会（team411）",
@@ -793,39 +771,6 @@
       "status": "開催記録あり",
       "summary": "起業・新事業開発イベント",
       "source": "https://swtama.doorkeeper.jp/events/140759",
-      "confidence": "高"
-    },
-    {
-      "id": 73,
-      "type": "F",
-      "name": "武蔵野線.dev",
-      "region": "武蔵野線沿線（域外も含む）",
-      "period": "2026",
-      "status": "2026年開催記録あり",
-      "summary": "東葛.dev・埼京.dev・多摩.devのクロスコミュニティ",
-      "source": "https://hiliteeternal.hatenablog.com/entry/2026/09/24/130249",
-      "confidence": "高"
-    },
-    {
-      "id": 74,
-      "type": "F",
-      "name": "Rubygemsコードリーディング部",
-      "region": "地域横断・オンライン",
-      "period": "2021前後",
-      "status": "Tama.rb派生の活動記録あり",
-      "summary": "Tama.rbに関連するOSSコード読書会",
-      "source": "https://rubygems-code-reading.connpass.com/",
-      "confidence": "中"
-    },
-    {
-      "id": 75,
-      "type": "F",
-      "name": "JR中央線 Developers",
-      "region": "中央線沿線・中野区など",
-      "period": "2024〜2025",
-      "status": "開催記録あり",
-      "summary": "中央線という沿線名を持つが、主に東京23区内で開催",
-      "source": "https://chuo.connpass.com/",
       "confidence": "高"
     },
     {
@@ -903,39 +848,6 @@
       "status": "グループ登録のみ確認",
       "summary": "ゲーム制作・読書などの作業コミュニティ構想",
       "source": "https://tama-indiegame.connpass.com/",
-      "confidence": "低"
-    },
-    {
-      "id": 83,
-      "type": "G",
-      "name": "東久留米のWeb制作サークル募集",
-      "region": "東久留米市",
-      "period": "不明",
-      "status": "募集投稿のみ",
-      "summary": "独立グループ名・開催実績を未確認",
-      "source": "https://jmty.jp/all/com-kw-web%E5%88%B6%E4%BD%9C",
-      "confidence": "低"
-    },
-    {
-      "id": 84,
-      "type": "G",
-      "name": "多摩エリアでエンジニア友達作り",
-      "region": "八王子周辺",
-      "period": "2024頃",
-      "status": "募集投稿のみ",
-      "summary": "交流・作業会のメンバー募集",
-      "source": "https://tunagate.com/search/tokyo/18829?event_condition=circle",
-      "confidence": "低"
-    },
-    {
-      "id": 85,
-      "type": "G",
-      "name": "JAWS-UG 南武線支部（非公認）",
-      "region": "南武線沿線・域外も含む",
-      "period": "2026以前",
-      "status": "紹介記事中の言及のみ",
-      "summary": "非公認支部とされる活動。開催実績・団体同一性は未確認",
-      "source": "https://hiliteeternal.hatenablog.com/entry/2026/05/02/004003",
       "confidence": "低"
     },
     {
