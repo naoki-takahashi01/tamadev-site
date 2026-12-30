@@ -55,27 +55,27 @@
         <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。地域や分野から探せます。</p>
       </header>
       <div class="archive-stats" aria-label="調査件数">
-        <div class="archive-stat"><strong id="countAll">101</strong><span>調査した活動・団体の候補</span></div>
-        <div class="archive-stat"><strong id="countTech">42</strong><span>うち技術コミュニティ系</span></div>
+        <div class="archive-stat"><strong id="countAll">93</strong><span>調査した活動・団体の候補</span></div>
+        <div class="archive-stat"><strong id="countTech">41</strong><span>うち技術コミュニティ系</span></div>
         <div class="archive-stat"><strong>30</strong><span>調査対象の市町村</span></div>
       </div>
-      <p class="archive-note">※101件には単発イベント・大学サークル・未確認の情報も含みます。「現在活動中のコミュニティが101団体ある」という意味ではありません。</p>
+      <p class="archive-note">掲載対象は、多摩地域で活動した団体、または多摩地域を活動対象として登録・案内されたグループです。開催実績は必須ではありません。件数には単発企画や学生サークルなども含み、現在活動中の独立団体数ではありません。</p>
       <section class="section" aria-labelledby="archive-directory">
         <h2 id="archive-directory">コミュニティ・活動を探す</h2>
-        <p class="note">初期表示は技術コミュニティ系42件です。分類を切り替えると、ほかの活動も見られます。</p>
+        <p class="note">全93件を表示しています。分野や地域、キーワードで絞り込めます。</p>
         <div class="archive-tools">
           <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
           <div><label for="archiveCategory">分野・活動の分類</label>
             <select id="archiveCategory">
+              <option value="all">すべての記録</option>
               <option value="A">エンジニア・技術コミュニティ</option>
-              <option value="all">すべての調査候補</option>
               <option value="B">デザイン・制作</option>
               <option value="C">シビックテック</option>
               <option value="D">プログラミング教育・子ども向け</option>
               <option value="E">地域ICT事業者ネットワーク</option>
               <option value="F">地域横断・単発企画</option>
               <option value="H">大学・学生の技術コミュニティ</option>
-              <option value="G">開催実績などが未確認</option>
+              <option value="G">登録・構想などの記録</option>
             </select>
           </div>
           <div><label for="archiveArea">地域で絞り込み</label>
@@ -107,9 +107,9 @@
       </section>
       <section class="section" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
-        <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動を調べました。記載した年代は確認できた活動の時期で、設立年や終了年とは限りません。</p>
+        <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
-        <p>掲載団体は多摩.devの主催・提携団体とは限りません。情報には漏れや古い記録もあるため、最新情報はリンク先をご確認ください。</p>
+        <p>多摩地域外でしか開催されていない活動や、対象となる団体を特定できない募集情報は含めていません。掲載団体は多摩.devの主催・提携団体とは限りません。最新情報は各リンク先をご確認ください。</p>
       </section>
       <section class="section" aria-labelledby="archive-contact">
         <h2 id="archive-contact">情報の追加・訂正について</h2>
@@ -134,7 +134,7 @@
 <script>
 (() => {
   "use strict";
-  const CATS = {A:"技術コミュニティ",B:"デザイン・制作",C:"シビックテック",D:"教育・子ども",E:"IT事業者",F:"地域横断・単発",G:"開催実績未確認",H:"大学・学生"};
+  const CATS = {A:"技術コミュニティ",B:"デザイン・制作",C:"シビックテック",D:"教育・子ども",E:"IT事業者",F:"地域横断・単発",G:"登録・構想等",H:"大学・学生"};
   const NORTH = ["立川","武蔵野","三鷹","府中","昭島","調布","小金井","小平","東村山","国分寺","国立","狛江","東大和","清瀬","東久留米","武蔵村山","西東京"];
   const SOUTH = ["八王子","町田","日野","多摩市","多摩センター","稲城"];
   const WEST = ["青梅","福生","羽村","あきる野","瑞穂","日の出","奥多摩","檜原"];
@@ -173,7 +173,6 @@
       const tags=make("div","archive-tags");
       tags.append(make("span","archive-tag",CATS[item.type]||item.type));
       if(item.status.includes("最終回")) tags.append(make("span","archive-tag archive-tag--closed","最終回の記録あり"));
-      else if(item.type==="G") tags.append(make("span","archive-tag archive-tag--history","開催実績は未確認"));
       else tags.append(make("span","archive-tag archive-tag--history",item.status));
       tags.append(make("span","archive-tag","資料の確度："+item.confidence));
       const meta=make("p","meta",item.region+" ／ 記録："+item.period);
