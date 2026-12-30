@@ -20,11 +20,6 @@
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-FQ0E6TCXNH");</script>
   <style>
     .archive-intro{max-width:70ch}
-    .archive-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
-    .archive-stat{flex:1 1 135px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8faff}
-    .archive-stat strong{display:block;font-size:1.65rem;line-height:1.2}
-    .archive-stat span{font-size:.85rem;color:var(--muted)}
-    .archive-note{font-size:.9rem;color:var(--sub);background:#f8fafc;padding:12px 14px;border-left:3px solid #cbd5e1;border-radius:4px}
     .archive-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
     .archive-tools label{font-size:.85rem;font-weight:650;display:block;margin-bottom:4px}
     .archive-tools input,.archive-tools select{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;color:var(--text);background:white}
@@ -54,15 +49,8 @@
         <h1>多摩地域の技術コミュニティの記録</h1>
         <p class="lead archive-intro">多摩地域で活動している、または過去に活動していた技術コミュニティ・勉強会などを一覧にしました。地域や分野から探せます。</p>
       </header>
-      <div class="archive-stats" aria-label="調査件数">
-        <div class="archive-stat"><strong id="countAll">93</strong><span>調査した活動・団体の候補</span></div>
-        <div class="archive-stat"><strong id="countTech">41</strong><span>うち技術コミュニティ系</span></div>
-        <div class="archive-stat"><strong>30</strong><span>調査対象の市町村</span></div>
-      </div>
-      <p class="archive-note">掲載対象は、多摩地域で活動した団体、または多摩地域を活動対象として登録・案内されたグループです。開催実績は必須ではありません。件数には単発企画や学生サークルなども含み、現在活動中の独立団体数ではありません。</p>
       <section class="section" aria-labelledby="archive-directory">
         <h2 id="archive-directory">コミュニティ・活動を探す</h2>
-        <p class="note">全93件を表示しています。分野や地域、キーワードで絞り込めます。</p>
         <div class="archive-tools">
           <div class="full"><label for="archiveSearch">キーワード検索</label><input id="archiveSearch" type="search" placeholder="例：八王子、Ruby、もくもく会" autocomplete="off"></div>
           <div><label for="archiveCategory">分野・活動の分類</label>
@@ -202,8 +190,6 @@
     .then(d=>{
       if(!Array.isArray(d.records))throw new Error("invalid data");
       all=d.records;
-      $("countAll").textContent=all.length;
-      $("countTech").textContent=all.filter(x=>x.type==="A").length;
       render();
     })
     .catch(()=>{
