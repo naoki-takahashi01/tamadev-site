@@ -87,6 +87,7 @@
           </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
+        <p class="archive-group-desc" id="activitySortNote">活動情報の確認日：2026/12/30。区分内は次回開催予定、直近の公開活動記録（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順。開催記録数は確認できた件数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。</p>
         <div id="archiveList" aria-live="off"></div>
       </section>
       <section class="section" aria-labelledby="archive-note">
@@ -114,6 +115,38 @@
   const WEST = ["青梅","福生","羽村","あきる野","瑞穂","日の出","奥多摩","檜原"];
   const $ = id => document.getElementById(id);
   let all = [];
+
+  let activityAsOf="2026-12-30";
+  function dateStr(v) { return typeof v==="string" && /^\d{4}(-\d{2}(-\d{2})?)?$/.test(v) ? v : ""; }
+  function dayKey(v) {const s=dateStr(v);return s.length===10?s:s.length===7?s+"-01":s.length===4?s+"-01-01":"";}
+  function jstToday(){const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
+  function activityRank(item, now=jstToday()) {
+    const a=item.activity||{}, latest=dateStr(a.latest), next=dateStr(a.next);
+    const last=dayKey(latest), days=Number.isInteger(a.days)&&a.days>0?a.days:null;
+    const frequency=days===null?0:Math.min(days-1,24);
+    const age=last ? (Date.parse(activityAsOf)-Date.parse(last))/86400000:Infinity;
+    const recent=latest.length===4 && latest===activityAsOf.slice(0,4)?1:age<=90?3:age<=180?2:age<=365?1:0;
+    // An unknown count receives no frequency bonus, rather than a fabricated zero.
+    if(a.ended)return {tier:4,score:0,last,next:"",days};
+    if(next.length===10 && next>=now)return {tier:0,score:recent*25+frequency,last,next,days};
+    if(recent>0)return {tier:1,score:recent*25+frequency,last,next:"",days};
+    if(last)return {tier:2,score:0,last,next:"",days};
+    return {tier:3,score:0,last:"",next:"",days};
+  }
+  function compareActivity(a,b,now=jstToday()){
+    const x=activityRank(a,now),y=activityRank(b,now);
+    return x.tier-y.tier || y.score-x.score || y.last.localeCompare(x.last) || x.next.localeCompare(y.next) || a.id-b.id;
+  }
+  function activityLine(item) {
+    const a=item.activity||{}, parts=[];
+    if(a.next && a.next>=jstToday())parts.push("次回予定："+a.next.replaceAll("-","/"));
+    if(a.latest)parts.push("最新の公開記録："+a.latest.replaceAll("-","/"));
+    if(Number.isInteger(a.days)&&a.days>0)parts.push("直近1年の開催記録："+a.days+"件以上");
+    if(!a.latest&&!a.next)parts.push("活動時期未確認");
+    if(a.ended)parts.push("活動終了の記録あり");
+    return parts.join(" ／ ");
+  }
+
   function areaOf(region) {
     if(region.startsWith("西多摩")) return "west";
     if(/広域|沿線|東京西部|東京都区部|域外|橋本|川崎/.test(region)) return "wide";
@@ -143,7 +176,7 @@
     const fragment=document.createDocumentFragment();
     for(const group of SCOPES) {
       if(scope!=="all" && scope!==group.key) continue;
-      const items=shown.filter(item=>item.scope===group.key);
+      const items=shown.filter(item=>item.scope===group.key).sort((a,b)=>compareActivity(a,b));
       if(!items.length) continue;
       const section=make("section","archive-group");
       const heading=make("h3",null,group.label+"（"+items.length+"件）");
@@ -171,7 +204,24 @@
             sources.append(a);
           }
         } catch(e) {}
-        card.append(title,tags,meta,description,sources);
+        const activityMeta=make("p","meta",activityLine(item));
+        if(item.activity?.source) {
+          try {
+            const au=new URL(item.activity.source,location.href);
+            if(["https:","http:"].includes(au.protocol)){
+              const link=make("a",null,"活動記録 ↗");link.href=au.href;link.target="_blank";link.rel="noopener noreferrer";link.title=item.activity.basis||"活動情報の出典";
+              if(activityMeta.textContent)activityMeta.append(document.createTextNode(" ／ "));
+              activityMeta.append(link);
+            }
+            if(item.activity.nextSource && item.activity.next>=jstToday() && item.activity.nextSource!==item.activity.source){
+              const nu=new URL(item.activity.nextSource,location.href);
+              if(["https:","http:"].includes(nu.protocol)){
+                const nl=make("a",null,"開催予定 ↗");nl.href=nu.href;nl.target="_blank";nl.rel="noopener noreferrer";activityMeta.append(document.createTextNode(" ／ "),nl);
+              }
+            }
+          }catch(e){}
+        }
+        card.append(title,tags,meta,activityMeta,description,sources);
         grid.append(card);
       }
       section.append(grid);
@@ -184,11 +234,12 @@
   for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveScope"]){
     $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
   }
-  fetch("./data.json?v=20261230-events")
+  fetch("./data.json?v=20261230-activity")
     .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(d=>{
       if(!Array.isArray(d.records) || d.records.some(item=>!SCOPES.some(group=>group.key===item.scope)))throw new Error("invalid data");
       all=d.records;
+      if(dateStr(d.activityChecked).length===10) activityAsOf=d.activityChecked;
       render();
     })
     .catch(()=>{
