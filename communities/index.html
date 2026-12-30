@@ -175,7 +175,7 @@
       </section>
       <section class="directory-note" aria-labelledby="archive-note">
         <h2 id="archive-note">この一覧について</h2>
-        <p class="directory-method" id="activitySortNote">活動情報は2026/12/30時点の調査記録です。区分内は調査時点での活動の新しさ（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順に表示します。年間記録は2025/12/31〜2026/12/30の公開開催記録の確認数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。最新の開催予定は各コミュニティのサイトをご確認ください。</p>
+        <p class="directory-method" id="activitySortNote">活動情報は2026/12/30時点の調査記録です。区分内は調査時点での活動の新しさ（90日・180日・1年）と開催頻度、過去の記録、活動時期不明、終了記録の順に表示します。運営元の多摩.devは地域コミュニティ・活動の末尾に掲載します。年間記録は2025/12/31〜2026/12/30の公開開催記録の確認数（開催告知を含み、同日複数枠・中止は除外）で、全活動を網羅するものではありません。最新の開催予定は各コミュニティのサイトをご確認ください。</p>
         <p>2026年12月時点の公開情報をもとに、多摩地域30市町村の活動・団体を調べました。グループ登録や活動案内だけでも掲載対象とし、開催実績は条件にしていません。記載した年代は確認できた記録の時期で、設立年や終了年とは限りません。</p>
         <p>地域コミュニティ・活動には、地域に根差す団体、地域支部、大学・学生団体、登録・構想も含めます。広域の団体による多摩開催回や、独立した地域団体として確認できない企画は開催イベントの欄に整理します。件数は活動中の独立した団体数ではなく、収録した記録の数です。</p>
         <p>例えば、三鷹の<a href="https://mitakarb.doorkeeper.jp/" target="_blank" rel="noopener noreferrer">mitaka.rb</a>、2021年に最終回を迎えた<a href="https://tamarb.connpass.com/" target="_blank" rel="noopener noreferrer">Tama.rb</a>、国立の<a href="https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku" target="_blank" rel="noopener noreferrer">たまもく</a>など、過去の記録も掲載しています。</p>
@@ -216,6 +216,9 @@
     return {tier:2,score:0,last:"",days};
   }
   function compareActivity(a,b){
+    // The host site's own community is always placed last in its section.
+    const hostA=a.name==="多摩.dev",hostB=b.name==="多摩.dev";
+    if(hostA!==hostB)return hostA?1:-1;
     const x=activityRank(a),y=activityRank(b);
     return x.tier-y.tier || y.score-x.score || y.last.localeCompare(x.last) || a.id-b.id;
   }
