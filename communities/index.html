@@ -141,7 +141,8 @@
   const $ = id => document.getElementById(id);
   let all = [];
   function areaOf(region) {
-    if(/広域|沿線|東京西部|東京都区部|域外|橋本|川崎|周辺/.test(region)) return "wide";
+    if(region.startsWith("西多摩")) return "west";
+    if(/広域|沿線|東京西部|東京都区部|域外|橋本|川崎/.test(region)) return "wide";
     const groups = [["north",NORTH],["south",SOUTH],["west",WEST]];
     const found = groups.filter(([,names])=>names.some(n=>region.includes(n)));
     return found.length===1 ? found[0][0] : "wide";
