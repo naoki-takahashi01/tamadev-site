@@ -1025,6 +1025,17 @@
       "summary": "エコにこセンターで月1回の電子工作・PICマイコンプログラミングなどを学習する地域サロン",
       "source": "https://manualzilla.com/doc/6654928/%E5%B8%82%E6%B0%91%E6%B4%BB%E5%8B%95%E5%9B%A3%E4%BD%93%E7%B4%B9%E4%BB%8B%E7%B7%A8",
       "confidence": "高"
+    },
+    {
+      "id": 102,
+      "type": "B",
+      "name": "多摩クリエイター部",
+      "region": "国分寺市",
+      "period": "2027年（第1回開催予定）",
+      "status": "2027年1月24日に第1回開催予定",
+      "summary": "ゲーム・イラスト・音楽・文章など、ジャンルを問わず創作に取り組む人たちのもくもく会。国分寺駅近くで開催予定。",
+      "source": "https://tama-creators.connpass.com/event/415674/",
+      "confidence": "高"
     }
   ]
 }
