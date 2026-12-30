@@ -75,20 +75,6 @@
               <option value="wide">広域・沿線・その他</option>
             </select>
           </div>
-          <div><label for="archiveSort">並び順</label>
-            <select id="archiveSort">
-              <option value="default">調査台帳順</option>
-              <option value="name">名前順</option>
-            </select>
-          </div>
-          <div><label for="archiveConfidence">調査の確度</label>
-            <select id="archiveConfidence">
-              <option value="">すべて</option>
-              <option value="高">高</option>
-              <option value="中">中</option>
-              <option value="低">低</option>
-            </select>
-          </div>
         </div>
         <p class="archive-results" id="archiveResults" role="status" aria-live="polite">データを読み込んでいます…</p>
         <div id="archiveList" class="archive-list" aria-live="off"></div>
@@ -130,14 +116,11 @@
     const term=$("archiveSearch").value.trim().toLocaleLowerCase("ja-JP");
     const category=$("archiveCategory").value;
     const area=$("archiveArea").value;
-    const confidence=$("archiveConfidence").value;
     let shown=all.filter(item => {
       if(category!=="all" && item.type!==category) return false;
       if(area && areaOf(item.region)!==area) return false;
-      if(confidence && item.confidence!==confidence) return false;
       return !term || [item.name,item.region,item.period,item.status,item.summary].join(" ").toLocaleLowerCase("ja-JP").includes(term);
     });
-    if($("archiveSort").value==="name") shown=shown.slice().sort((a,b)=>a.name.localeCompare(b.name,"ja"));
     $("archiveResults").textContent="表示："+shown.length+"件 / 全"+all.length+"件の調査候補（2026年12月時点）";
     const fragment=document.createDocumentFragment();
     for(const item of shown) {
@@ -167,7 +150,7 @@
     list.replaceChildren(fragment);
     if(!shown.length) list.append(make("p","archive-empty","一致する記録はありません。条件を変えてお試しください。"));
   }
-  for(const id of ["archiveSearch","archiveCategory","archiveArea","archiveSort","archiveConfidence"]){
+  for(const id of ["archiveSearch","archiveCategory","archiveArea"]){
     $(id).addEventListener(id==="archiveSearch"?"input":"change",render);
   }
   fetch("./data.json")
