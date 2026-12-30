@@ -441,6 +441,13 @@
         if(item.referenceSource&&item.referenceSource!==item.source&&item.referenceSource!==a.source){
           const reference=safeLink(item.referenceSource,"補足資料 ↗");if(reference){const row=make("p");row.append(reference);body.append(row);}
         }
+        if(Array.isArray(item.relatedSources)){
+          for(const related of item.relatedSources){
+            if(!related||typeof related.url!=="string"||typeof related.label!=="string")continue;
+            const link=safeLink(related.url,related.label+" ↗");
+            if(link){const row=make("p");row.append(link);body.append(row);}
+          }
+        }
         details.append(body);card.append(details);
         grid.append(card);
       }
@@ -484,7 +491,7 @@
     });
   }
   $("archiveSearch").addEventListener("blur",()=>{lastSearchInput=0;});
-  fetch("./data.json?v=20261230-178-records")
+  fetch("./data.json?v=20261230-224-records")
     .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
     .then(d=>{
       if(!Array.isArray(d.records) || d.records.some(item=>!SCOPES.some(group=>group.key===item.scope)))throw new Error("invalid data");
