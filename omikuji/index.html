@@ -59,8 +59,21 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.9rem}
 .share:hover{background:#f5f7f3}
 footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
+/* おみくじ箱を振って、結果が出るまでの短い間を楽しむ。 */
+.drawing{min-height:190px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #49351c12;display:grid;justify-items:center;align-content:center;gap:10px;padding:22px 16px;text-align:center}
+.shake-box{height:95px;width:72px;position:relative;transform-origin:50% 75%;animation:shake-box 1.85s ease-in-out both}
+.shake-box-body{position:absolute;inset:15px 2px 0;background:linear-gradient(90deg,#b9945e 0%,#dabe8b 18%,#e7cda0 48%,#b98e53 100%);border:2px solid #8d653e;border-radius:12px 12px 16px 16px;box-shadow:inset 0 -7px 0 #996b4224;display:grid;place-items:center}
+.shake-box-body::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:#84572e;border-bottom:2px solid #6d4829;border-radius:9px 9px 0 0}
+.shake-box-body span{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;writing-mode:vertical-rl;color:#87413b;font-size:.82rem;letter-spacing:.08em;font-weight:900;background:#fff6e5;border:1px solid #ac8151;padding:4px 3px;margin-top:9px;border-radius:2px}
+.shake-stick{position:absolute;left:32px;top:2px;width:7px;height:34px;background:#e7cb97;border:1px solid #89623e;border-radius:2px;animation:raise-stick 1.85s ease-in-out both;z-index:1}
+.drawing p{margin:0;color:var(--green);font-weight:800;font-size:1.03rem;letter-spacing:.07em}
+.drawing small{color:#716046;font-size:.86rem}
+.result.reveal{animation:result-reveal .38s cubic-bezier(.2,.7,.3,1) both}
+@keyframes shake-box{0%,100%{transform:translateY(0) rotate(0)}10%,30%,50%,70%{transform:translateY(-5px) rotate(-13deg)}20%,40%,60%{transform:translateY(-7px) rotate(13deg)}82%{transform:translateY(0) rotate(-4deg)}90%{transform:rotate(3deg)}}
+@keyframes raise-stick{0%,70%{transform:translateY(7px)}90%,100%{transform:translateY(-13px)}}
+@keyframes result-reveal{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:360px){.result-grid{grid-template-columns:1fr}.wrap{padding-inline:12px}.hero{padding:26px 12px 20px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.shake-box,.shake-stick,.result.reveal{animation:none!important}}
 </style>
 </head>
 <body>
@@ -77,6 +90,11 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <p id="status" class="note" role="status">過去の登壇資料を読み込み中…</p>
   <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
 </div>
+<section class="drawing" id="drawing" hidden aria-label="抽選中">
+  <div class="shake-box" aria-hidden="true"><div class="shake-stick"></div><div class="shake-box-body"><span>多摩.dev</span></div></div>
+  <p id="drawingText" role="status">シャカシャカ…</p>
+  <small>どんなご縁が待っているかな？</small>
+</section>
 <section class="result" id="result" hidden aria-label="おみくじの結果">
   <p class="caption">あなたの運勢</p>
   <h2 class="fortune" id="fortune" tabindex="-1"></h2>
@@ -162,8 +180,19 @@ async function init(){
  $("draw").disabled=!talks.length;
  if(!talks.length)$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";
 }
+let drawing=false;
 $("draw").addEventListener("click",()=>{
- if(!talks.length)return;
+ if(!talks.length||drawing)return;
+ drawing=true;
+ $("draw").disabled=true;
+ $("draw").textContent="おみくじを振っています…";
+ $("result").hidden=true;
+ $("result").classList.remove("reveal");
+ $("drawingText").textContent="シャカシャカ…";
+ $("drawing").hidden=false;
+ $("drawing").scrollIntoView({block:"nearest"});
+ setTimeout(()=>$("drawingText").textContent="もうすぐ出るかも…？",1050);
+ setTimeout(()=>{
  const r=drawFortune(talks);
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
@@ -178,9 +207,14 @@ $("draw").addEventListener("click",()=>{
  const message="多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキーアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nラッキーアイテム："+shortTitle+"\n#tamadev";
  const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url","https://tamadev.jp/omikuji/");
  $("share").href=intent.href;
+ $("drawing").hidden=true;
  $("result").hidden=false;
+ $("result").classList.add("reveal");
  $("draw").textContent="もう一度引く";
+ $("draw").disabled=false;
+ drawing=false;
  $("fortune").focus();
+ },2050);
 });
 init();
 </script>
