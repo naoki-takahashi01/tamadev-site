@@ -131,7 +131,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <p class="note"><a href="https://speakerdeck.com/hiliteeternal/duo-mo-dot-devwohazimemasu" target="_blank" rel="noopener noreferrer">多摩.devの価値観と宣言について ↗</a></p>
   <div class="result-grid event-grid">
     <section class="item">
-      <h3>ラッキー未来イベント</h3>
+      <h3>ラッキーイベント</h3>
       <a id="futureEvent" target="_blank" rel="noopener noreferrer"></a>
       <p id="futureDate"></p>
     </section>
@@ -268,7 +268,7 @@ function shareText(r,past,future){
  const limits=[35,28,28];
  function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
  function render(){
-  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+cityWithRegion(r.city)+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\n未来イベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
+  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+cityWithRegion(r.city)+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
  }
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  let s=render();
