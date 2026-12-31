@@ -52,6 +52,7 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .action-detail{font-size:.8rem;margin:4px 0 0;color:#46584a;overflow-wrap:anywhere}
 .rare{display:inline-block;font-size:.7rem;background:#8e3032;color:#fff;padding:1px 7px;border-radius:99px;margin-bottom:4px}
 .item{margin:10px 0 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.event-grid{margin-top:10px}.event-grid .item{margin:0;min-width:0}.event-grid .item a{font-size:.94rem}
 .item h3{margin:0 0 6px;font-size:.78rem;color:#566753;letter-spacing:.04em}
 .item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
 .item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
@@ -105,7 +106,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <p class="value" id="city"></p>
     </section>
     <section class="field">
-      <h3>ラッキーアクション</h3>
+      <h3>ラッキー多摩.devアクション</h3>
       <span class="rare" id="rare" hidden>超レア！</span>
       <p class="value" id="action"></p>
       <p class="action-detail" id="detail"></p>
@@ -116,6 +117,18 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
     <a id="material" target="_blank" rel="noopener noreferrer"></a>
     <p id="speaker"></p>
   </section>
+  <div class="result-grid event-grid">
+    <section class="item">
+      <h3>ラッキー過去イベント</h3>
+      <a id="pastEvent" target="_blank" rel="noopener noreferrer"></a>
+      <p id="pastDate"></p>
+    </section>
+    <section class="item">
+      <h3>ラッキー未来イベント</h3>
+      <a id="futureEvent" target="_blank" rel="noopener noreferrer"></a>
+      <p id="futureDate"></p>
+    </section>
+  </div>
   <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a></div>
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
@@ -147,6 +160,8 @@ const FORTUNES=[
  ["末吉","焦らず、自分のペースで学びを楽しもう。"]
 ];
 const FALLBACK=[{"title":"AIツール推進PJで学んだオーナーシップとリーダーシップ","speaker":"いいづか","eventName":"多摩.dev #1","eventDate":"2026-02-26","materialUrl":"https://speakerdeck.com/player/18049bd92a6d46ffb99bfbf023b57b28","materialStatus":"published"},{"title":"多摩ニュータウンを、味わう","speaker":"Steve Aoki","eventName":"多摩.dev #1","eventDate":"2026-02-26","materialUrl":"https://speakerdeck.com/player/8a7929089d544f2aae415c40b8afcf16","materialStatus":"published"},{"title":"Semantic Version 単位で戦略を柔軟に変えて、パッケージアップデートを自動化する","speaker":"daitasu","eventName":"多摩.dev #3","eventDate":"2026-06-12","materialUrl":"https://speakerdeck.com/player/dba0ec45a098428da1b698a88bde6bd0","materialStatus":"published"},{"title":"多摩.devで草を食べる話をしたらカンファレンスに登壇していた","speaker":"Steve Aoki","eventName":"多摩.dev #4 〜真夏のLT祭り〜","eventDate":"2026-08-07","materialUrl":"https://speakerdeck.com/player/da569efa9e284b77b2853943a26ec671","materialStatus":"published"},{"title":"立川市は如何にして今の発展を遂げたのか -旧地図から見た地政の歴史-","speaker":"daitasu","eventName":"多摩.dev #5 秋の夜長のトーク会","eventDate":"2026-10-16","materialUrl":"https://talks.daitasu.work/talks/2026/261016_tamadev/","materialStatus":"published"},{"title":"アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話","speaker":"nikkie","eventName":"TechTAMA 2026 Conference | 多摩.dev #6","eventDate":"2026-12-13","materialUrl":"https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1","materialStatus":"published"}];
+const FALLBACK_EVENTS=[{"id":"event-20260226","name":"多摩.dev #1","date":"2026-02-26","url":"https://tamadev.jp/events/20260226/"},{"id":"event-20260424","name":"多摩.dev #2","date":"2026-04-24","url":"https://tamadev.jp/events/20260424/"},{"id":"event-20260517","name":"多摩.dev #2.5 ゆるもく会","date":"2026-05-17","url":"https://tamadev.jp/events/20260517/"},{"id":"event-20260612","name":"多摩.dev #3","date":"2026-06-12","url":"https://tamadev.jp/events/20260612/"},{"id":"event-20260718","name":"多摩.dev #3.5 ゆるもく会","date":"2026-07-18","url":"https://tamadev.jp/events/20260718/"},{"id":"event-20260807","name":"多摩.dev #4 〜真夏のLT祭り〜","date":"2026-08-07","url":"https://tamadev.jp/events/20260807/"},{"id":"event-20260919","name":"多摩.dev #4.5 ゆるもく会","date":"2026-09-19","url":"https://tamadev.jp/events/20260919/"},{"id":"event-20261016","name":"多摩.dev #5 秋の夜長のトーク会","date":"2026-10-16","url":"https://tamadev.jp/events/20261016/"},{"id":"event-20261107","name":"多摩.dev #5.5 休日午前のゆるもく会","date":"2026-11-07","url":"https://tamadev.jp/events/20261107/"},{"id":"event-20261124","name":"多摩.dev #5.75 LTとボードゲームの夜","date":"2026-11-24","url":"https://tamadev.jp/events/20261124/"},{"id":"event-20261213","name":"TechTAMA 2026 Conference | 多摩.dev #6","date":"2026-12-13","url":"https://tamadev.jp/events/20261213/"},{"id":"event-20261226","name":"多摩.dev #6.1 シャクチリソバ会","date":"2026-12-26","url":"https://tamadev.jp/events/20261226/"},{"id":"event-20270115","name":"多摩.dev #6.22 新年会 in 府中","date":"2027-01-15","url":"https://tamadev.jp/events/20270115/"},{"id":"event-20270123","name":"多摩.dev #6.5 休日午前のゆるもく会","date":"2027-01-23","url":"https://tamadev.jp/events/20270123/"},{"id":"event-20270210","name":"多摩.dev #7 人見知りする人させない人ナイト","date":"2027-02-10","url":"https://tamadev.jp/events/20270210/"},{"id":"event-20270313","name":"多摩.dev #7.5 河川敷LT＆ゆるもく会","date":"2027-03-13","url":"https://tamadev.jp/events/20270313/"}];
+const NEW_YEAR_EVENT="event-20270115";
 function todayJst(now=new Date()){
  const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
  const get=t=>parts.find(p=>p.type===t).value;
@@ -159,24 +174,74 @@ function eligible(records,today=todayJst()){
   try{const u=new URL(t.materialUrl);if(u.protocol!=="https:"||u.username||u.password)return false;const key=u.href;if(seen.has(key))return false;seen.add(key);return true;}catch{return false;}
  });
 }
+function eligibleEvents(records){
+ const seen=new Set();
+ return (Array.isArray(records)?records:[]).filter(e=>{
+  if(!e||typeof e.name!=="string"||!e.name.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))return false;
+  try{
+   const u=new URL(e.url);
+   if(u.origin!=="https://tamadev.jp"||u.username||u.password||u.pathname!=="/events/"+e.date.replaceAll("-","")+"/"||seen.has(u.href))return false;
+   seen.add(u.href);return true;
+  }catch{return false;}
+ });
+}
+function groupEvents(events,today=todayJst()){
+ return {past:events.filter(e=>e.date<today),future:events.filter(e=>e.date>=today)};
+}
+function pickFuture(events,rng=Math.random){
+ if(!events.length)return null;
+ const special=events.find(e=>e.id===NEW_YEAR_EVENT||e.date==="2027-01-15");
+ const others=events.filter(e=>e!==special);
+ if(!special)return pick(events,rng);
+ if(!others.length)return special;
+ return rng()<.5?special:pick(others,rng);
+}
+function shareText(r,past,future){
+ const title=s=>Array.from(s||"");
+ const caps=[title(r.talk.title),title(past?.name||"開催記録"),title(future?.name||"開催予定を確認")];
+ const limits=[35,28,28];
+ function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
+ function render(){
+  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nラッキーアイテム："+clip(caps[0],0)+"\nラッキー過去イベント："+clip(caps[1],1)+"\nラッキー未来イベント："+clip(caps[2],2)+"\n#tamadev";
+ }
+ const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
+ let s=render();
+ while(weight(s)>250&&limits.some(x=>x>6)){
+  const lengths=limits.map((v,i)=>Math.min(v,caps[i].length));
+  let idx=lengths.indexOf(Math.max(...lengths));
+  if(limits[idx]<=6)idx=limits.findIndex(x=>x>6);
+  limits[idx]=Math.min(limits[idx]-1,Math.max(6,lengths[idx]-1));s=render();
+ }
+ return s;
+}
+function renderEvent(id,dateId,event,future=false){
+ const a=$(id);
+ a.href=event?event.url:"/events/";
+ a.textContent=(event?event.name:(future?"開催予定を確認する":"開催記録を見る"))+" ↗";
+ $(dateId).textContent=event?event.date.replaceAll("-","/"):(future?"現在、抽選できる未来のイベントはありません。":"");
+}
 function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
 function drawFortune(talks,rng=Math.random){
  const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
  return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng)};
 }
 const $=id=>document.getElementById(id);
-let talks=[];
+let talks=[],events=[];
 async function init(){
  try{
   const res=await fetch("/ai/knowledge.json",{cache:"no-cache"});
   if(!res.ok)throw Error("data");
-  talks=eligible((await res.json()).talks);
+  const data=await res.json();
+  talks=eligible(data.talks);
+  events=eligibleEvents(data.events);
   if(!talks.length)throw Error("empty");
   $("status").textContent="過去の登壇資料 "+talks.length+"本から、今日の1本を引いてみよう。";
  }catch{
   talks=eligible(FALLBACK);
+  events=eligibleEvents(FALLBACK_EVENTS);
   $("status").textContent="登壇資料の一部から引けます。";
  }
+ if(!events.length)events=eligibleEvents(FALLBACK_EVENTS);
  $("draw").disabled=!talks.length;
  if(!talks.length)$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";
 }
@@ -203,8 +268,12 @@ $("draw").addEventListener("click",()=>{
  $("material").textContent=r.talk.title+" ↗";
  $("material").href=r.talk.materialUrl;
  $("speaker").textContent=[r.talk.speaker,r.talk.eventName].filter(Boolean).join(" ｜ ");
- const title=Array.from(r.talk.title),shortTitle=title.length>45?title.slice(0,45).join("")+"…":r.talk.title;
- const message="多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキーアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nラッキーアイテム："+shortTitle+"\n#tamadev";
+ const current=groupEvents(events);
+ const past=current.past.length?pick(current.past):null;
+ const future=pickFuture(current.future);
+ renderEvent("pastEvent","pastDate",past);
+ renderEvent("futureEvent","futureDate",future,true);
+ const message=shareText(r,past,future);
  const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url","https://tamadev.jp/omikuji/");
  $("share").href=intent.href;
  $("drawing").hidden=true;
