@@ -112,6 +112,18 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <p class="action-detail" id="detail"></p>
     </section>
   </div>
+  <div class="result-grid event-grid">
+    <section class="field">
+      <h3>ラッキー多摩.devバリュー</h3>
+      <p class="value" id="luckyValue"></p>
+      <p class="action-detail" id="valueDetail"></p>
+    </section>
+    <section class="field">
+      <h3>ラッキー多摩.dev宣言</h3>
+      <p class="value" id="luckyDeclaration"></p>
+    </section>
+  </div>
+  <p class="note"><a href="https://hiliteeternal.hatenablog.com/entry/2025/12/29/130212" target="_blank" rel="noopener noreferrer">多摩.devの価値観と宣言について ↗</a></p>
   <section class="item">
     <h3>ラッキーアイテム・過去の登壇資料</h3>
     <a id="material" target="_blank" rel="noopener noreferrer"></a>
@@ -152,6 +164,20 @@ const ACTIONS=[
  ["感想ブログを書く","体験や学びを言葉に残してみよう。"]
 ];
 const CORE=["コアスタッフ","一緒に場を育ててみませんか？ 興味が湧いたら運営へ声をかけてみよう。"];
+// 主催者の立ち上げ記事（2025/12/29）に基づく。
+const VALUES=[
+ ["尊重","立場や経験、属性が違ってもお互いを尊重しよう。"],
+ ["対話","正しさを押し付けず、問いかけや対話を大切にしよう。"],
+ ["学び","知識を披露するより、学びを持ち帰ろう。"],
+ ["余白","参加も登壇も運営も、無理なく自分のペースで。"],
+ ["安全","心身ともに安心して学べる場を大切にしよう。"]
+];
+const DECLARATIONS=[
+ ["都心への集中よりもローカルでのつながりを","ローカルでのつながり"],
+ ["志向の収束よりも関心の多様性を","関心の多様性"],
+ ["規模の拡大よりも長期的な持続を","長期的な持続"],
+ ["新規性の熱狂よりも明日も続く豊かさを","明日も続く豊かさ"]
+];
 const FORTUNES=[
  ["大吉","思いがけない学びとの出会いがありそう。"],
  ["中吉","誰かとの会話が新しい発見につながりそう。"],
@@ -198,11 +224,12 @@ function pickFuture(events,rng=Math.random){
 }
 function shareText(r,past,future){
  const title=s=>Array.from(s||"");
- const caps=[title(r.talk.title),title(past?.name||"開催記録"),title(future?.name||"開催予定を確認")];
+ const eventName=e=>e?.name.replace(/^多摩\.dev\s+(?=#)/,"");
+ const caps=[title(r.talk.title),title(eventName(past)||"開催記録"),title(eventName(future)||"開催予定を確認")];
  const limits=[35,28,28];
  function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
  function render(){
-  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nラッキーアイテム："+clip(caps[0],0)+"\nラッキー過去イベント："+clip(caps[1],1)+"\nラッキー未来イベント："+clip(caps[2],2)+"\n#tamadev";
+  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nアイテム："+clip(caps[0],0)+"\n過去イベント："+clip(caps[1],1)+"\n未来イベント："+clip(caps[2],2)+"\n#tamadev";
  }
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  let s=render();
@@ -223,7 +250,7 @@ function renderEvent(id,dateId,event,future=false){
 function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
 function drawFortune(talks,rng=Math.random){
  const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
- return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng)};
+ return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pick(VALUES,rng),declaration:pick(DECLARATIONS,rng)};
 }
 const $=id=>document.getElementById(id);
 let talks=[],events=[];
@@ -264,6 +291,9 @@ $("draw").addEventListener("click",()=>{
  $("city").textContent=r.city;
  $("action").textContent=r.action[0];
  $("detail").textContent=r.action[1];
+ $("luckyValue").textContent=r.value[0];
+ $("valueDetail").textContent=r.value[1];
+ $("luckyDeclaration").textContent=r.declaration[0]+"。";
  $("rare").hidden=!r.rare;
  $("material").textContent=r.talk.title+" ↗";
  $("material").href=r.talk.materialUrl;
