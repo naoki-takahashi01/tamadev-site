@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>多摩.dev おみくじ | 多摩.dev</title>
-<meta name="description" content="たまナビと引く、多摩.devのおみくじ。ラッキー多摩・アクション・過去の登壇資料と出会おう。">
+<meta name="description" content="たまナビと引く、多摩.devのおみくじ。ラッキー多摩・アクション・登壇資料と出会おう。">
 <link rel="canonical" href="https://tamadev.jp/omikuji/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="多摩.dev">
 <meta property="og:title" content="多摩.dev おみくじ">
-<meta property="og:description" content="ラッキー多摩・ラッキーアクション・過去の登壇資料を引いてみよう。">
+<meta property="og:description" content="ラッキー多摩・多摩.devアクション・登壇資料を引いてみよう。">
 <meta property="og:url" content="https://tamadev.jp/omikuji/">
 <meta property="og:image" content="https://tamadev.jp/assets/tamanavi-kagamimochi.webp">
 <meta name="twitter:card" content="summary">
@@ -56,6 +56,11 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .item h3{margin:0 0 6px;font-size:.78rem;color:#566753;letter-spacing:.04em}
 .item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
 .item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
+.slide-card{margin-top:10px;padding:0;overflow:hidden}
+.slide-card .slide-info{padding:14px}
+.slide-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#f5f2e8}
+.slide-card iframe[src^="https://docs.google.com/"]{aspect-ratio:16/10}
+.slide-card .slide-open{display:block;padding:8px 14px 12px;font-size:.86rem}
 .share-row{text-align:center;margin-top:16px}
 .share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.9rem}
 .share:hover{background:#f5f7f3}
@@ -124,23 +129,27 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
     </section>
   </div>
   <p class="note"><a href="https://hiliteeternal.hatenablog.com/entry/2025/12/29/130212" target="_blank" rel="noopener noreferrer">多摩.devの価値観と宣言について ↗</a></p>
-  <section class="item">
-    <h3>ラッキーアイテム・過去の登壇資料</h3>
-    <a id="material" target="_blank" rel="noopener noreferrer"></a>
-    <p id="speaker"></p>
-  </section>
   <div class="result-grid event-grid">
-    <section class="item">
-      <h3>ラッキー過去イベント</h3>
-      <a id="pastEvent" target="_blank" rel="noopener noreferrer"></a>
-      <p id="pastDate"></p>
-    </section>
     <section class="item">
       <h3>ラッキー未来イベント</h3>
       <a id="futureEvent" target="_blank" rel="noopener noreferrer"></a>
       <p id="futureDate"></p>
     </section>
+    <section class="item">
+      <h3>ラッキー過去イベント</h3>
+      <a id="pastEvent" target="_blank" rel="noopener noreferrer"></a>
+      <p id="pastDate"></p>
+    </section>
   </div>
+  <section class="item slide-card">
+    <div class="slide-info">
+      <h3>ラッキー登壇資料</h3>
+      <a id="material" target="_blank" rel="noopener noreferrer"></a>
+      <p id="speaker"></p>
+    </div>
+    <div id="slidePreview" hidden></div>
+    <a class="slide-open" id="slideOpen" target="_blank" rel="noopener noreferrer">登壇資料を別タブで開く ↗</a>
+  </section>
   <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a></div>
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
@@ -148,6 +157,36 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
 <script>
 "use strict";
 const CITIES=["八王子市","立川市","武蔵野市","三鷹市","青梅市","府中市","昭島市","調布市","町田市","小金井市","小平市","日野市","東村山市","国分寺市","国立市","福生市","狛江市","東大和市","清瀬市","東久留米市","武蔵村山市","多摩市","稲城市","羽村市","あきる野市","西東京市","瑞穂町","日の出町","檜原村","奥多摩町"];
+// コミュニティ記録ページと同じ東京都の三多摩地域区分。
+const SOUTH=new Set(["八王子市","町田市","日野市","多摩市","稲城市"]);
+const WEST=new Set(["青梅市","福生市","羽村市","あきる野市","瑞穂町","日の出町","奥多摩町","檜原村"]);
+function cityWithRegion(city){return (SOUTH.has(city)?"南多摩":WEST.has(city)?"西多摩":"北多摩")+" "+city;}
+// 既存の各イベントページに実際に掲載している埋め込みURL。
+const SLIDE_PREVIEWS={"https://www.docswell.com/s/hk_it7/KX2RWM-2026-12-12-techtama":"https://www.docswell.com/slide/KX2RWM/embed","https://speakerdeck.com/77web/what-are-newbies-afraid-of-dot-key":"https://speakerdeck.com/player/7d3779cfa49e45188b8bc85844198de1","https://www.docswell.com/s/Insurtech-lab/Z6NQJ4-2026-12-13-082250":"https://www.docswell.com/slide/Z6NQJ4/embed","https://speakerdeck.com/okuramasafumi/techtama":"https://speakerdeck.com/player/f58223bdbe184ad5bf2faa372ac73d64","https://speakerdeck.com/akitotsukahara/chuudoutai-toiu-kirikuchi-de-enjiniaringu-o-torae-naoshi-te-miru":"https://speakerdeck.com/player/b1882369a9c74789a6a596525d5b5a93","https://speakerdeck.com/contour_gara/shitagaki-toiu-joutai-to-keiyaku-niyoru-sekkei":"https://speakerdeck.com/player/94d47141068146baa0b117b8debeb75a","https://www.docswell.com/s/yoheiyohei4/KL34V4-pair-programming-again-with-ai":"https://www.docswell.com/slide/KL34V4/embed","https://www.docswell.com/s/hmatsu47/ZR8V82-techtama2026":"https://www.docswell.com/slide/ZR8V82/embed","https://speakerdeck.com/enoxa/techtama2026-gatepath-qa-ban":"https://speakerdeck.com/player/e37afd2b9f3349d1b6a9f8661731a9f6","https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1":"https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1","https://speakerdeck.com/yukio0113/techtama2026firstpenguinyukio":"https://speakerdeck.com/player/1f88e457c1b7406cb90def0c2abe3ad3","https://speakerdeck.com/kt52/slide-show":"https://speakerdeck.com/player/fb67fa0532ff402d890af1b09f7a3258","https://www.docswell.com/s/idee_tm/Z3J2EE-2026-12-13-010152":"https://www.docswell.com/slide/Z3J2EE/embed","https://speakerdeck.com/cscengineer/tachikawa-engineer-unplanned-career":"https://speakerdeck.com/player/fc2e69c079a44ddcbce854540493f426","https://speakerdeck.com/aokiplayer/eating-weeds-growing-connections":"https://speakerdeck.com/player/b65e75f83466440b88f0fbd4a222b52f","https://speakerdeck.com/nishiuma/techtama-2026-conference-beppu01":"https://speakerdeck.com/player/c3c734ae5e5e4091bbf2b27aafe8f628","https://speakerdeck.com/takter00/presen-50454211-ab52-4778-b799-93752ce335af":"https://speakerdeck.com/player/59deae260aa94b72a4fde5f54b3eaf36","https://speakerdeck.com/honyanya/same-reading-different-meaning":"https://speakerdeck.com/player/ce4797ced01546e89e803f1d3b9b16f4","https://speakerdeck.com/letsdotdd/the-way-of-engineering-is-found-in-running-the-pdca-cycle":"https://speakerdeck.com/player/af747cb1972b47509243660efea449a6","https://speakerdeck.com/hiro_torii/kojin-kaihatsu-ni-chousen-shita-karakoso-erareta-koto":"https://speakerdeck.com/player/76059bdd948947bf97c2a4d9268c24d9","https://speakerdeck.com/ohmori_yusuke/eigo-ga-hotondo-hanasenai-boku-ga-taiwan-no-kanfarensu-de-kaiwa-dekita-riyuu":"https://speakerdeck.com/player/f1e29a7a67cb4b26b2a999b794658b17","https://docs.google.com/presentation/d/1NaJsagYh9KqHLJSk0hBngd4ppPMlwScuUcPwvrFQfD8/edit?slide=id.h777aba2ec63a37be_0_3#slide=id.h777aba2ec63a37be_0_3":"https://docs.google.com/presentation/d/1NaJsagYh9KqHLJSk0hBngd4ppPMlwScuUcPwvrFQfD8/preview?slide=id.h777aba2ec63a37be_0_3","https://www.docswell.com/s/3838904/5YVYXV-2026-02-27-003241":"https://www.docswell.com/slide/5YVYXV/embed","https://www.docswell.com/s/idee_tm/5PRMQX-2026-04-25-005329":"https://www.docswell.com/slide/5PRMQX/embed","https://talks.daitasu.work/talks/2026/261016_tamadev/":"https://talks.daitasu.work/talks/2026/261016_tamadev/"};
+function slidePreviewUrl(material){
+ if(Object.hasOwn(SLIDE_PREVIEWS,material))return SLIDE_PREVIEWS[material];
+ try{const u=new URL(material);if(u.origin==="https://speakerdeck.com"&&/^\/player\/[0-9a-f]{32}$/.test(u.pathname)&&!u.search&&!u.hash)return u.href;}catch{}
+ return null;
+}
+function clearSlidePreview(){
+ const box=$("slidePreview");box.replaceChildren();box.hidden=true;
+}
+function renderSlide(talk){
+ $("material").textContent=talk.title+" ↗";
+ $("material").href=talk.materialUrl;
+ $("speaker").textContent=[talk.speaker,talk.eventName].filter(Boolean).join(" ｜ ");
+ $("slideOpen").href=talk.materialUrl;
+ clearSlidePreview();
+ const preview=slidePreviewUrl(talk.materialUrl);
+ if(!preview)return;
+ const frame=document.createElement("iframe");
+ frame.src=preview;
+ frame.title=talk.title+"の登壇資料";
+ frame.loading="lazy";
+ frame.referrerPolicy="strict-origin-when-cross-origin";
+ frame.allowFullscreen=true;
+ $("slidePreview").append(frame);$("slidePreview").hidden=false;
+}
 const ACTIONS=[
  ["イベントに参加する","気軽に顔を出してみよう。"],
  ["LT登壇","気になったことを5分で持ち寄ってみよう。"],
@@ -229,7 +268,7 @@ function shareText(r,past,future){
  const limits=[35,28,28];
  function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
  function render(){
-  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nアイテム："+clip(caps[0],0)+"\n過去イベント："+clip(caps[1],1)+"\n未来イベント："+clip(caps[2],2)+"\n#tamadev";
+  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+cityWithRegion(r.city)+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\n未来イベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
  }
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  let s=render();
@@ -279,6 +318,7 @@ $("draw").addEventListener("click",()=>{
  $("draw").disabled=true;
  $("draw").textContent="おみくじを振っています…";
  $("result").hidden=true;
+ clearSlidePreview();
  $("result").classList.remove("reveal");
  $("drawingText").textContent="シャカシャカ…";
  $("drawing").hidden=false;
@@ -288,16 +328,14 @@ $("draw").addEventListener("click",()=>{
  const r=drawFortune(talks);
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
- $("city").textContent=r.city;
+ $("city").textContent=cityWithRegion(r.city);
  $("action").textContent=r.action[0];
  $("detail").textContent=r.action[1];
  $("luckyValue").textContent=r.value[0];
  $("valueDetail").textContent=r.value[1];
  $("luckyDeclaration").textContent=r.declaration[0]+"。";
  $("rare").hidden=!r.rare;
- $("material").textContent=r.talk.title+" ↗";
- $("material").href=r.talk.materialUrl;
- $("speaker").textContent=[r.talk.speaker,r.talk.eventName].filter(Boolean).join(" ｜ ");
+ renderSlide(r.talk);
  const current=groupEvents(events);
  const past=current.past.length?pick(current.past):null;
  const future=pickFuture(current.future);
