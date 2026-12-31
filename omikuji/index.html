@@ -259,7 +259,7 @@ function pickFuture(events,rng=Math.random){
  const others=events.filter(e=>e!==special);
  if(!special)return pick(events,rng);
  if(!others.length)return special;
- return rng()<.5?special:pick(others,rng);
+ return rng()<.65?special:pick(others,rng);
 }
 function shareText(r,past,future){
  const title=s=>Array.from(s||"");
