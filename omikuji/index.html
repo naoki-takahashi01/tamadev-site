@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多摩.dev おみくじ | 多摩.dev</title>
+<meta name="description" content="たまナビと引く、多摩.devのおみくじ。ラッキー多摩・アクション・過去の登壇資料と出会おう。">
+<link rel="canonical" href="https://tamadev.jp/omikuji/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="多摩.dev">
+<meta property="og:title" content="多摩.dev おみくじ">
+<meta property="og:description" content="ラッキー多摩・ラッキーアクション・過去の登壇資料を引いてみよう。">
+<meta property="og:url" content="https://tamadev.jp/omikuji/">
+<meta property="og:image" content="https://tamadev.jp/assets/tamanavi-kagamimochi.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@tamadev_">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{color-scheme:light;--green:#214d40;--red:#a93638;--paper:#fffdf7;--ink:#28372f;--line:#e6d7b8;--gold:#b78536}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.65;background:radial-gradient(ellipse at top,#fff9e9 0,#f5efe0 70%)}
+a{color:var(--green);text-underline-offset:3px}
+.wrap{width:min(100%,660px);margin:auto;padding:16px 16px 44px}
+.back{display:inline-block;font-size:.86rem;color:var(--green);font-weight:700;padding:8px 0}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:var(--green);color:white;padding:32px 18px 26px;text-align:center;box-shadow:0 8px 28px #213c3520}
+.hero::before,.hero::after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:170px;height:170px;pointer-events:none}
+.hero::before{top:-75px;left:-70px;box-shadow:0 0 0 12px #ffffff08,0 0 0 27px #ffffff08}
+.hero::after{bottom:-110px;right:-60px;box-shadow:0 0 0 12px #ffffff08,0 0 0 27px #ffffff08}
+.hero img{width:128px;height:128px;object-fit:contain;display:block;margin:0 auto 3px}
+.eyebrow{margin:0;font-size:.74rem;letter-spacing:.18em;color:#fff0ba;font-weight:800}
+h1{margin:2px 0 7px;font-size:clamp(1.9rem,7vw,2.8rem);letter-spacing:.04em;font-weight:900;line-height:1.25}
+.lead{margin:0;font-size:.94rem;color:#e9f2ec}
+.controls{margin:20px auto;text-align:center}
+button,.share{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border-radius:999px;padding:12px 26px;border:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
+#draw{background:var(--red);color:white;box-shadow:0 4px 0 #762227;font-size:1.13rem;width:min(100%,310px)}
+#draw:hover{background:#922e31}
+#draw:active{transform:translateY(2px);box-shadow:0 2px 0 #762227}
+#draw:disabled{cursor:wait;opacity:.7}
+button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79b31;outline-offset:5px}
+.note{font-size:.79rem;color:#52675a;margin:12px 0 0}
+.result[hidden],[hidden]{display:none!important}
+.result{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px #49351c12;padding:18px 16px 20px;position:relative}
+.result::before{content:"";display:block;height:5px;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);margin:0 0 14px}
+.caption{text-align:center;color:#786044;font-size:.73rem;letter-spacing:.14em;margin:0;font-weight:800}
+.fortune{text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(3.2rem,12vw,5rem);font-weight:900;line-height:1.13;margin:4px 0 6px;color:var(--red);letter-spacing:.08em}
+.fortune:focus{outline:none}
+.message{text-align:center;color:var(--green);font-weight:700;margin:0 0 17px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:#f5f2e8;border:1px solid #e6dfcb;border-radius:12px;padding:12px;min-width:0}
+.field h3{margin:0 0 5px;color:#566753;font-size:.76rem;letter-spacing:.04em}
+.value{font-weight:900;font-size:1.12rem;margin:0;overflow-wrap:anywhere}
+.action-detail{font-size:.8rem;margin:4px 0 0;color:#46584a;overflow-wrap:anywhere}
+.rare{display:inline-block;font-size:.7rem;background:#8e3032;color:#fff;padding:1px 7px;border-radius:99px;margin-bottom:4px}
+.item{margin:10px 0 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.item h3{margin:0 0 6px;font-size:.78rem;color:#566753;letter-spacing:.04em}
+.item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
+.item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
+.share-row{text-align:center;margin-top:16px}
+.share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.9rem}
+.share:hover{background:#f5f7f3}
+footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
+@media(max-width:360px){.result-grid{grid-template-columns:1fr}.wrap{padding-inline:12px}.hero{padding:26px 12px 20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/">← 多摩.dev トップ</a>
+<header class="hero">
+  <p class="eyebrow">TAMA.DEV OMIKUJI</p>
+  <img src="/assets/tamanavi-kagamimochi.webp" alt="鏡もちを持ったたまナビ" width="128" height="128">
+  <h1>多摩.dev おみくじ</h1>
+  <p class="lead">今年も、多摩で新しい学びとご縁を。</p>
+</header>
+<div class="controls">
+  <button type="button" id="draw" disabled>おみくじを引く</button>
+  <p id="status" class="note" role="status">過去の登壇資料を読み込み中…</p>
+  <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
+</div>
+<section class="result" id="result" hidden aria-label="おみくじの結果">
+  <p class="caption">あなたの運勢</p>
+  <h2 class="fortune" id="fortune" tabindex="-1"></h2>
+  <p class="message" id="message"></p>
+  <div class="result-grid">
+    <section class="field">
+      <h3>ラッキー多摩</h3>
+      <p class="value" id="city"></p>
+    </section>
+    <section class="field">
+      <h3>ラッキーアクション</h3>
+      <span class="rare" id="rare" hidden>超レア！</span>
+      <p class="value" id="action"></p>
+      <p class="action-detail" id="detail"></p>
+    </section>
+  </div>
+  <section class="item">
+    <h3>ラッキーアイテム・過去の登壇資料</h3>
+    <a id="material" target="_blank" rel="noopener noreferrer"></a>
+    <p id="speaker"></p>
+  </section>
+  <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a></div>
+</section>
+<footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
+</main>
+<script>
+"use strict";
+const CITIES=["八王子市","立川市","武蔵野市","三鷹市","青梅市","府中市","昭島市","調布市","町田市","小金井市","小平市","日野市","東村山市","国分寺市","国立市","福生市","狛江市","東大和市","清瀬市","東久留米市","武蔵村山市","多摩市","稲城市","羽村市","あきる野市","西東京市","瑞穂町","日の出町","檜原村","奥多摩町"];
+const ACTIONS=[
+ ["イベントに参加する","気軽に顔を出してみよう。"],
+ ["LT登壇","気になったことを5分で持ち寄ってみよう。"],
+ ["10分枠登壇","経験や学びを少しじっくり話してみよう。"],
+ ["飛び込みLT","その日の気づきが新しい発表になるかも。"],
+ ["座談会テーマ出し","みんなと話してみたい問いを持ち寄ろう。"],
+ ["イベント企画","やってみたいことをイベントにしてみよう。"],
+ ["懇親会参加","ごはんを囲んでゆっくり交流しよう。"],
+ ["運営お手伝い","場づくりの裏側も楽しんでみよう。"],
+ ["もくもく作業","自分のペースで取り組んでみよう。"],
+ ["雑談相談","気になっていることを誰かと話してみよう。"],
+ ["草摘み","多摩の自然に目を向けてみよう。"],
+ ["ツイート実況","その場での気づきを気軽に発信してみよう。"],
+ ["感想ブログを書く","体験や学びを言葉に残してみよう。"]
+];
+const CORE=["コアスタッフ","一緒に場を育ててみませんか？ 興味が湧いたら運営へ声をかけてみよう。"];
+const FORTUNES=[
+ ["大吉","思いがけない学びとの出会いがありそう。"],
+ ["中吉","誰かとの会話が新しい発見につながりそう。"],
+ ["吉","日々の小さな気づきを大切にしてみよう。"],
+ ["小吉","少しだけいつもと違うことを試してみよう。"],
+ ["末吉","焦らず、自分のペースで学びを楽しもう。"]
+];
+const FALLBACK=[{"title":"AIツール推進PJで学んだオーナーシップとリーダーシップ","speaker":"いいづか","eventName":"多摩.dev #1","eventDate":"2026-02-26","materialUrl":"https://speakerdeck.com/player/18049bd92a6d46ffb99bfbf023b57b28","materialStatus":"published"},{"title":"多摩ニュータウンを、味わう","speaker":"Steve Aoki","eventName":"多摩.dev #1","eventDate":"2026-02-26","materialUrl":"https://speakerdeck.com/player/8a7929089d544f2aae415c40b8afcf16","materialStatus":"published"},{"title":"Semantic Version 単位で戦略を柔軟に変えて、パッケージアップデートを自動化する","speaker":"daitasu","eventName":"多摩.dev #3","eventDate":"2026-06-12","materialUrl":"https://speakerdeck.com/player/dba0ec45a098428da1b698a88bde6bd0","materialStatus":"published"},{"title":"多摩.devで草を食べる話をしたらカンファレンスに登壇していた","speaker":"Steve Aoki","eventName":"多摩.dev #4 〜真夏のLT祭り〜","eventDate":"2026-08-07","materialUrl":"https://speakerdeck.com/player/da569efa9e284b77b2853943a26ec671","materialStatus":"published"},{"title":"立川市は如何にして今の発展を遂げたのか -旧地図から見た地政の歴史-","speaker":"daitasu","eventName":"多摩.dev #5 秋の夜長のトーク会","eventDate":"2026-10-16","materialUrl":"https://talks.daitasu.work/talks/2026/261016_tamadev/","materialStatus":"published"},{"title":"アイマスの担当アイドルの主演公演を機に、自作PythonパッケージをRustで書き直している話","speaker":"nikkie","eventName":"TechTAMA 2026 Conference | 多摩.dev #6","eventDate":"2026-12-13","materialUrl":"https://ftnext.github.io/2026-slides/techtama/python-rust-emily-matsuri.html#/1","materialStatus":"published"}];
+function todayJst(now=new Date()){
+ const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const get=t=>parts.find(p=>p.type===t).value;
+ return get("year")+"-"+get("month")+"-"+get("day");
+}
+function eligible(records,today=todayJst()){
+ const seen=new Set();
+ return (Array.isArray(records)?records:[]).filter(t=>{
+  if(!t||t.materialStatus!=="published"||typeof t.title!=="string"||!t.title.trim()||typeof t.speaker!=="string"||!t.speaker.trim()||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(t.eventDate)||t.eventDate>=today||/^(オープニング|クロージング|自己紹介タイム|経験交換タイム)$/.test(t.title.trim()))return false;
+  try{const u=new URL(t.materialUrl);if(u.protocol!=="https:"||u.username||u.password)return false;const key=u.href;if(seen.has(key))return false;seen.add(key);return true;}catch{return false;}
+ });
+}
+function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
+function drawFortune(talks,rng=Math.random){
+ const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
+ return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng)};
+}
+const $=id=>document.getElementById(id);
+let talks=[];
+async function init(){
+ try{
+  const res=await fetch("/ai/knowledge.json",{cache:"no-cache"});
+  if(!res.ok)throw Error("data");
+  talks=eligible((await res.json()).talks);
+  if(!talks.length)throw Error("empty");
+  $("status").textContent="過去の登壇資料 "+talks.length+"本から、今日の1本を引いてみよう。";
+ }catch{
+  talks=eligible(FALLBACK);
+  $("status").textContent="登壇資料の一部から引けます。";
+ }
+ $("draw").disabled=!talks.length;
+ if(!talks.length)$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";
+}
+$("draw").addEventListener("click",()=>{
+ if(!talks.length)return;
+ const r=drawFortune(talks);
+ $("fortune").textContent=r.fortune[0];
+ $("message").textContent=r.fortune[1];
+ $("city").textContent=r.city;
+ $("action").textContent=r.action[0];
+ $("detail").textContent=r.action[1];
+ $("rare").hidden=!r.rare;
+ $("material").textContent=r.talk.title+" ↗";
+ $("material").href=r.talk.materialUrl;
+ $("speaker").textContent=[r.talk.speaker,r.talk.eventName].filter(Boolean).join(" ｜ ");
+ const title=Array.from(r.talk.title),shortTitle=title.length>45?title.slice(0,45).join("")+"…":r.talk.title;
+ const message="多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+r.city+"\nラッキーアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nラッキーアイテム："+shortTitle+"\n#tamadev";
+ const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url","https://tamadev.jp/omikuji/");
+ $("share").href=intent.href;
+ $("result").hidden=false;
+ $("draw").textContent="もう一度引く";
+ $("fortune").focus();
+});
+init();
+</script>
+</body>
+</html>
