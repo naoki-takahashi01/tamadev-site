@@ -70,7 +70,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
 .shake-box{height:95px;width:72px;position:relative;transform-origin:50% 75%;animation:shake-box 1.85s ease-in-out both}
 .shake-box-body{position:absolute;inset:15px 2px 0;background:linear-gradient(90deg,#b9945e 0%,#dabe8b 18%,#e7cda0 48%,#b98e53 100%);border:2px solid #8d653e;border-radius:12px 12px 16px 16px;box-shadow:inset 0 -7px 0 #996b4224;display:grid;place-items:center}
 .shake-box-body::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:#84572e;border-bottom:2px solid #6d4829;border-radius:9px 9px 0 0}
-.shake-box-body span{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;writing-mode:vertical-rl;color:#87413b;font-size:.82rem;letter-spacing:.08em;font-weight:900;background:#fff6e5;border:1px solid #ac8151;padding:4px 3px;margin-top:9px;border-radius:2px}
+.shake-label{display:grid;grid-template-columns:max-content max-content;align-items:start;gap:2px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#87413b;font-size:.82rem;letter-spacing:.08em;font-weight:900;background:#fff6e5;border:1px solid #ac8151;padding:4px 3px;margin-top:9px;border-radius:2px}.shake-label span{writing-mode:vertical-rl;white-space:nowrap;line-height:1.1}
 .shake-stick{position:absolute;left:32px;top:2px;width:7px;height:34px;background:#e7cb97;border:1px solid #89623e;border-radius:2px;animation:raise-stick 1.85s ease-in-out both;z-index:1}
 .drawing p{margin:0;color:var(--green);font-weight:800;font-size:1.03rem;letter-spacing:.07em}
 .drawing small{color:#716046;font-size:.86rem}
@@ -97,7 +97,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
 </div>
 <section class="drawing" id="drawing" hidden aria-label="抽選中">
-  <div class="shake-box" aria-hidden="true"><div class="shake-stick"></div><div class="shake-box-body"><span>多摩.dev</span></div></div>
+  <div class="shake-box" aria-hidden="true"><div class="shake-stick"></div><div class="shake-box-body"><div class="shake-label"><span>.dev</span><span>多摩</span></div></div></div>
   <p id="drawingText" role="status">シャカシャカ…</p>
   <small>どんなご縁が待っているかな？</small>
 </section>
