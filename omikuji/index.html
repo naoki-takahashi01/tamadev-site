@@ -591,9 +591,9 @@ function pickFuture(events,rng=Math.random){
  if(!events.length)return null;
  const special=events.find(e=>e.id===NEW_YEAR_EVENT||e.date==="2027-01-15");
  const others=events.filter(e=>e!==special);
- if(special&&(!others.length||rng()<.65))return special;
- // 新年会65%を維持。残り35%は通常5:カワマチ2の重みで抽選する。
- // 4イベントがある間は約14.58%・14.58%・5.83%となる。
+ if(special&&(!others.length||rng()<.5))return special;
+ // 新年会50%。残り50%は通常5:カワマチ2の重みで抽選する。
+ // 4イベントがある間は約20.83%・20.83%・8.33%となる。
  const weight=e=>e.date==="2027-03-13"?2:5;
  const total=others.reduce((sum,e)=>sum+weight(e),0);
  let roll=rng()*total;
