@@ -300,6 +300,8 @@ const ACTIONS=[
  ["感想ブログを書く","体験や学びを言葉に残してみよう。"]
 ];
 const CORE=["コアスタッフ","一緒に場を育ててみませんか？ 興味が湧いたら運営へ声をかけてみよう。"];
+const SOBA=["蕎麦打ち","粉をこねて、のばして、切って。手を動かして新しい学びを楽しもう！"];
+const isRareAction=r=>r.rare||r.action[0]===SOBA[0];
 // 主催者の立ち上げ記事（2025/12/29）に基づく。
 const VALUES=[
  ["尊重","立場や経験、属性が違ってもお互いを尊重しよう。"],
@@ -655,7 +657,7 @@ function parseSharedResult(token){
  if(!Number.isFinite(time.valueOf())||time.toISOString().slice(0,10)!==date)return null;
  const find=(list,id,key)=>{const matches=list.filter(x=>resultId(key(x))===id);return matches.length===1?matches[0]:null;};
  const fortune=find(FORTUNES,p[2],x=>x[0]),city=find(CITIES,p[3],x=>x);
- const rare=p[4]==="r",action=rare?CORE:find(ACTIONS,p[4],x=>x[0]);
+ const rare=p[4]==="r",action=rare?CORE:find([...ACTIONS,SOBA],p[4],x=>x[0]);
  const value=find(VALUES,p[5],x=>x[0]),declaration=find(DECLARATIONS,p[6],x=>x[0]);
  const eventFor=(id)=>{const matches=events.filter(e=>e.date.replaceAll("-","")===id);return matches.length===1?matches[0]:null;};
  const past=p[7]==="-"?null:eventFor(p[7]),future=p[8]==="-"?null:eventFor(p[8]);
@@ -668,7 +670,7 @@ function parseSharedResult(token){
 function shareText(r,past,future,date=todayJst()){
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  const title="🎍 多摩.devおみくじ"+date.slice(0,4)+"："+r.fortune[0]+"！";
- const action=r.action[0]+(r.rare?"（超レア！）":"");
+ const action=r.action[0]+(isRareAction(r)?"（超レア！）":"");
  const event=future?future.name.replace(/^多摩\.dev\s+(?=#)/,""):"";
  const footer=["あなたも引いてみよう！","#tamadev"];
  const lines=[title,"ラッキー多摩："+cityWithRegion(r.city),"ラッキーアクション："+action];
@@ -720,8 +722,8 @@ function pickFortune(rng=Math.random){
  return FORTUNES[3+Math.min(4,Math.floor((roll-.07)/.93*5))];
 }
 function drawFortune(talks,rng=Math.random,previous=null){
- const fortune=pickFortune(rng),city=pick(CITIES,rng),rare=rng()<0.01;
- return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
+ const fortune=pickFortune(rng),city=pick(CITIES,rng),actionRoll=rng(),rare=actionRoll<0.01;
+ return {fortune,city,rare,action:rare?CORE:actionRoll<0.02?SOBA:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
 let talks=[],events=[],dataUnavailable=false;
@@ -735,7 +737,7 @@ function loadResult(){
   const saved=JSON.parse(sessionStorage.getItem(RESULT_KEY)||"null");
   if(!saved||saved.date!==todayJst()||!saved.r)return null;
   const s=saved.r,fortune=FORTUNES.find(x=>x[0]===s.fortune?.[0]),city=CITIES.find(x=>x===s.city);
-  const rare=s.rare===true,action=rare?CORE:ACTIONS.find(x=>x[0]===s.action?.[0]);
+  const rare=s.rare===true,action=rare?CORE:[...ACTIONS,SOBA].find(x=>x[0]===s.action?.[0]);
   const value=VALUES.find(x=>x[0]===s.value?.[0]),declaration=DECLARATIONS.find(x=>x[0]===s.declaration?.[0]);
   const advent=ADVENT_ARTICLES.find(x=>x[3]===s.advent?.[3]);
   const community=s.community==null?null:CROSS_COMMUNITIES.find(c=>c.id===s.community.id);
@@ -902,7 +904,7 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("luckyValue").textContent=r.value[0];
  $("valueDetail").textContent=r.value[1];
  $("luckyDeclaration").textContent=r.declaration[0]+"。";
- $("rare").hidden=!r.rare;
+ $("rare").hidden=!isRareAction(r);
  renderSlide(r.talk);
  $("adventArticleName").textContent=r.advent[1]+" ↗";
  $("adventArticle").href=r.advent[3];

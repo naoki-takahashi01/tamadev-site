@@ -85,7 +85,7 @@ for name,note in D['FORTUNES']:
 data={
  'fortune':fort,
  'city':rowmap(0,[(fnv(k),v) for k,v in zip(D['CITIES'],D['cityLabels'])]),
- 'action':rowmap(1,[(fnv(x[0]),x[0]) for x in D['ACTIONS']]+[('0',D['CORE'][0])]),
+ 'action':rowmap(1,[(fnv(x[0]),x[0]) for x in D['ACTIONS']+[D['SOBA']]]+[('0',D['CORE'][0])]),
  'value':rowmap(2,[(fnv(x[0]),x[0]) for x in D['VALUES']]),
  'declaration':rowmap(3,[(fnv(x[0]),x[0]+'。') for x in D['DECLARATIONS']]),
  'event':rowmap(4,[(x['date'].replace('-',''),x['name']) for x in D['events']]+[('0','開催情報は公式サイトへ')]),
@@ -98,7 +98,7 @@ data={
  'pngEnd':b64(chunk(b'IEND',b''))
 }
 # Ensure all keys in each bank are unique and rendered.
-assert len(data['city'])==30 and len(data['fortune'])==8 and len(data['community'])==25 and len(data['action'])==14
+assert len(data['city'])==30 and len(data['fortune'])==8 and len(data['community'])==25 and len(data['action'])==15
 (ROOT/'cards.generated.mjs').write_text('export const CARDS='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
 def make(keys,name):
  entries=[data[k][v]['strip'] for k,v in keys]+[data['footer']]
