@@ -38,6 +38,8 @@ a{color:var(--green);text-underline-offset:3px}
 .eyebrow{margin:0;font-size:.74rem;letter-spacing:.18em;color:#fff0ba;font-weight:800}
 h1{margin:2px 0 7px;font-size:clamp(1.9rem,7vw,2.8rem);letter-spacing:.04em;font-weight:900;line-height:1.25}
 .lead{margin:0;font-size:.94rem;color:#e9f2ec}
+.intro{margin:8px auto 0;max-width:31em;color:#d8e6de;font-size:.79rem;line-height:1.65}
+.retry-note{font-size:.8rem;color:#52675a;margin:10px 0 0}
 .controls{margin:20px auto;text-align:center}
 button,.share{display:inline-flex;min-height:48px;align-items:center;justify-content:center;border-radius:999px;padding:12px 26px;border:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
 #draw{background:var(--red);color:white;box-shadow:0 4px 0 #762227;font-size:1.13rem;width:min(100%,310px)}
@@ -56,6 +58,7 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{background:#f5f2e8;border:1px solid #e6dfcb;border-radius:12px;padding:12px;min-width:0}
 .field h3{margin:0 0 5px;color:#566753;font-size:.76rem;letter-spacing:.04em}
+.label-part{display:inline-block;white-space:nowrap}
 .value{font-weight:900;font-size:1.12rem;margin:0;overflow-wrap:anywhere}
 .action-detail{font-size:.8rem;margin:4px 0 0;color:#46584a;overflow-wrap:anywhere}
 .rare{display:inline-block;font-size:.7rem;background:#8e3032;color:#fff;padding:1px 7px;border-radius:99px;margin-bottom:4px}
@@ -78,7 +81,10 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .slide-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#f5f2e8}
 .slide-card iframe[src^="https://docs.google.com/"]{aspect-ratio:16/10}
 .slide-card .slide-open{display:block;padding:8px 14px 12px;font-size:.86rem}
-.share-row{text-align:center;margin-top:16px}
+.share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;text-align:center;margin-top:16px}
+#drawAgain{background:var(--red);color:white;box-shadow:0 3px 0 #762227;font-size:.9rem;min-height:44px}
+#drawAgain:hover{background:#922e31}
+#drawAgain:disabled{cursor:wait;opacity:.7}
 .share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.9rem}
 .share:hover{background:#f5f7f3}
 footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
@@ -110,9 +116,11 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <img src="/assets/tamanavi-kagamimochi.webp" alt="鏡もちを持ったたまナビ" width="128" height="128">
   <h1>多摩.dev おみくじ</h1>
   <p class="lead">今年も、多摩で新しい学びとご縁を。</p>
+  <p class="intro">多摩.devは、多摩地域で技術や経験を持ち寄って学び合うコミュニティです。</p>
 </header>
 <div class="controls">
   <button type="button" id="draw" disabled>おみくじを引く</button>
+  <p class="retry-note">何度でも引けます。</p>
   <p id="status" class="note" role="status">読み込み中…</p>
   <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
 </div>
@@ -131,7 +139,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <p class="value" id="city"></p>
     </section>
     <section class="field">
-      <h3>ラッキー多摩.devアクション</h3>
+      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">アクション</span></h3>
       <span class="rare" id="rare" hidden>超レア！</span>
       <p class="value" id="action"></p>
       <p class="action-detail" id="detail"></p>
@@ -139,12 +147,12 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   </div>
   <div class="result-grid event-grid">
     <section class="field">
-      <h3>ラッキー多摩.devバリュー</h3>
+      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">バリュー</span></h3>
       <p class="value" id="luckyValue"></p>
       <p class="action-detail" id="valueDetail"></p>
     </section>
     <section class="field">
-      <h3>ラッキー多摩.dev宣言</h3>
+      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">宣言</span></h3>
       <p class="value" id="luckyDeclaration"></p>
     </section>
   </div>
@@ -178,7 +186,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
     <div id="slidePreview" hidden></div>
     <a class="slide-open" id="slideOpen" target="_blank" rel="noopener noreferrer">登壇資料を別タブで開く ↗</a>
   </section>
-  <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a></div>
+  <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a><button type="button" id="drawAgain">もう一度引く</button></div>
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
 </main>
@@ -335,7 +343,28 @@ function drawFortune(talks,rng=Math.random){
  return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pick(VALUES,rng),declaration:pick(DECLARATIONS,rng),advent:pick(ADVENT_ARTICLES,rng)};
 }
 const $=id=>document.getElementById(id);
-let talks=[],events=[];
+let talks=[],events=[],dataUnavailable=false;
+const RESULT_KEY="tamadev.omikuji.result.v1";
+function saveResult(r,past,future){
+ // 同じタブ内だけで保存する。取得時刻や個人情報を送信しない。
+ try{sessionStorage.setItem(RESULT_KEY,JSON.stringify({date:todayJst(),r,past,future}));}catch{}
+}
+function loadResult(){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(RESULT_KEY)||"null");
+  if(!saved||saved.date!==todayJst()||!saved.r)return null;
+  const s=saved.r,fortune=FORTUNES.find(x=>x[0]===s.fortune?.[0]),city=CITIES.find(x=>x===s.city);
+  const rare=s.rare===true,action=rare?CORE:ACTIONS.find(x=>x[0]===s.action?.[0]);
+  const value=VALUES.find(x=>x[0]===s.value?.[0]),declaration=DECLARATIONS.find(x=>x[0]===s.declaration?.[0]);
+  const advent=ADVENT_ARTICLES.find(x=>x[3]===s.advent?.[3]);
+  const talk=talks.find(x=>x.materialUrl===s.talk?.materialUrl)||(dataUnavailable?eligible([s.talk])[0]:null);
+  if(!fortune||!city||!action||!value||!declaration||!advent||!talk)return null;
+  const findEvent=e=>e?(events.find(x=>x.url===e.url)||(dataUnavailable?eligibleEvents([e])[0]:null)):null;
+  const past=findEvent(saved.past),future=findEvent(saved.future);
+  if((saved.past&&(!past||past.date>=saved.date))||(saved.future&&(!future||future.date<saved.date)))return null;
+  return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future};
+ }catch{return null;}
+}
 async function init(){
  try{
   const res=await fetch("/ai/knowledge.json",{cache:"no-cache"});
@@ -346,6 +375,7 @@ async function init(){
   if(!talks.length)throw Error("empty");
   $("status").hidden=true;
  }catch{
+  dataUnavailable=true;
   talks=eligible(FALLBACK);
   events=eligibleEvents(FALLBACK_EVENTS);
   $("status").textContent="登壇資料の一部から引けます。";
@@ -353,22 +383,11 @@ async function init(){
  if(!events.length)events=eligibleEvents(FALLBACK_EVENTS);
  $("draw").disabled=!talks.length;
  if(!talks.length){$("status").hidden=false;$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";}
+ const previous=loadResult();
+ if(previous)renderResult(previous.r,previous.past,previous.future,false);
 }
 let drawing=false;
-$("draw").addEventListener("click",()=>{
- if(!talks.length||drawing)return;
- drawing=true;
- $("draw").disabled=true;
- $("draw").textContent="おみくじを振っています…";
- $("result").hidden=true;
- clearSlidePreview();
- $("result").classList.remove("reveal");
- $("drawingText").textContent="シャカシャカ…";
- $("drawing").hidden=false;
- $("drawing").scrollIntoView({block:"nearest"});
- setTimeout(()=>$("drawingText").textContent="もうすぐ出るかも…？",1050);
- setTimeout(()=>{
- const r=drawFortune(talks);
+function renderResult(r,past,future,animate){
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
  $("city").textContent=cityWithRegion(r.city);
@@ -387,9 +406,6 @@ $("draw").addEventListener("click",()=>{
  adventImage.removeAttribute("src");
  adventImage.onerror=()=>{adventImage.hidden=true;};
  if(adventPhoto){adventImage.src=adventPhoto;adventImage.hidden=false;}
- const current=groupEvents(events);
- const past=current.past.length?pick(current.past):null;
- const future=pickFuture(current.future);
  renderEvent("pastEvent","pastDate",past);
  renderEvent("futureEvent","futureDate",future,true);
  const message=shareText(r,past,future);
@@ -397,13 +413,37 @@ $("draw").addEventListener("click",()=>{
  $("share").href=intent.href;
  $("drawing").hidden=true;
  $("result").hidden=false;
- $("result").classList.add("reveal");
+ if(animate)$("result").classList.add("reveal");
  $("draw").textContent="もう一度引く";
- $("draw").disabled=false;
+ $("draw").disabled=!talks.length;
+ $("drawAgain").disabled=!talks.length;
  drawing=false;
- $("fortune").focus();
+ if(animate)$("fortune").focus();
+}
+function startDraw(){
+ if(!talks.length||drawing)return;
+ drawing=true;
+ $("draw").disabled=true;
+ $("drawAgain").disabled=true;
+ $("draw").textContent="おみくじを振っています…";
+ $("result").hidden=true;
+ clearSlidePreview();
+ $("result").classList.remove("reveal");
+ $("drawingText").textContent="シャカシャカ…";
+ $("drawing").hidden=false;
+ $("drawing").scrollIntoView({block:"nearest"});
+ setTimeout(()=>$("drawingText").textContent="もうすぐ出るかも…？",1050);
+ setTimeout(()=>{
+  const r=drawFortune(talks);
+  const current=groupEvents(events);
+  const past=current.past.length?pick(current.past):null;
+  const future=pickFuture(current.future);
+  saveResult(r,past,future);
+  renderResult(r,past,future,true);
  },2050);
-});
+}
+$("draw").addEventListener("click",startDraw);
+$("drawAgain").addEventListener("click",startDraw);
 init();
 </script>
 </body>
