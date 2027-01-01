@@ -61,6 +61,8 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .rare{display:inline-block;font-size:.7rem;background:#8e3032;color:#fff;padding:1px 7px;border-radius:99px;margin-bottom:4px}
 .item{margin:10px 0 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .event-grid{margin-top:10px}.event-grid .item{margin:0;min-width:0}.event-grid .item a{font-size:.94rem}
+.event-photo{display:block;width:100%;max-width:162px;aspect-ratio:162/110;object-fit:contain;border-radius:7px;margin:8px auto 10px}
+.event-grid .item a:hover .event-photo{opacity:.94}
 .item h3{margin:0 0 6px;font-size:.78rem;color:#566753;letter-spacing:.04em}
 .item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
 .item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
@@ -143,12 +145,12 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <div class="result-grid event-grid">
     <section class="item">
       <h3>ラッキーイベント</h3>
-      <a id="futureEvent" target="_blank" rel="noopener noreferrer"></a>
+      <a id="futureEvent" target="_blank" rel="noopener noreferrer"><img id="futureEventImage" class="event-photo" alt="" width="162" height="110" loading="lazy" referrerpolicy="no-referrer" hidden><span id="futureEventName"></span></a>
       <p id="futureDate"></p>
     </section>
     <section class="item">
       <h3>ラッキー過去イベント</h3>
-      <a id="pastEvent" target="_blank" rel="noopener noreferrer"></a>
+      <a id="pastEvent" target="_blank" rel="noopener noreferrer"><img id="pastEventImage" class="event-photo" alt="" width="162" height="110" loading="lazy" referrerpolicy="no-referrer" hidden><span id="pastEventName"></span></a>
       <p id="pastDate"></p>
     </section>
   </div>
@@ -291,10 +293,18 @@ function shareText(r,past,future){
  }
  return s;
 }
+// 多摩.dev connpassの公開イベント一覧・詳細に掲載された画像。未発表イベントは画像なし。
+const EVENT_PHOTOS={"20260226":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260424":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260517":"https://media.connpass.com/thumbs/01/ad/01ad7e767a7b838e382f2a854303252f.png","20260612":"https://media.connpass.com/thumbs/6c/45/6c45b07105135e89a0db1d574b0e40e8.png","20260718":"https://media.connpass.com/thumbs/2c/12/2c12de335e7228753591acfcf9355a30.png","20260807":"https://media.connpass.com/thumbs/e1/a5/e1a513c56acf20c2bcf07438fd821be2.png","20260919":"https://media.connpass.com/thumbs/80/7b/807b7a3f557c2961cfcabb6a3256b328.png","20261016":"https://media.connpass.com/thumbs/8c/71/8c7168d78493b79d6dd59321a90c0f34.png","20261107":"https://media.connpass.com/thumbs/dd/05/dd050aee3e0ce9e03306bd241e095035.png","20261124":"https://media.connpass.com/thumbs/9d/91/9d91f367ff6c6b72e157098b4b815dfe.png","20261213":"https://media.connpass.com/thumbs/64/44/6444cdb65f88f25eb9428e0e152a61e4.png","20261226":"https://media.connpass.com/thumbs/1b/ce/1bced4942575f8afeb0ecf9ce4600614.png","20270115":"https://media.connpass.com/thumbs/ca/f4/caf4c74261562cb857cc74a4ebedd777.png","20270123":"https://media.connpass.com/thumbs/5a/38/5a386eaad0ba1adef5e83e1e1a706f3b.png","20270210":"https://media.connpass.com/thumbs/34/8c/348c239337cf2ecb2ea07faec0d87a7c.png"};
 function renderEvent(id,dateId,event,future=false){
  const a=$(id);
  a.href=event?event.url:"/events/";
- a.textContent=(event?event.name:(future?"開催予定を確認する":"開催記録を見る"))+" ↗";
+ $(id+"Name").textContent=(event?event.name:(future?"開催予定を確認する":"開催記録を見る"))+" ↗";
+ const img=$(id+"Image");
+ const photo=event?EVENT_PHOTOS[event.date.replaceAll("-","")]:null;
+ img.hidden=true;
+ img.removeAttribute("src");
+ img.onerror=()=>{img.hidden=true;};
+ if(photo){img.src=photo;img.hidden=false;}
  $(dateId).textContent=event?event.date.replaceAll("-","/"):(future?"現在、抽選できる未来のイベントはありません。":"");
 }
 function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
