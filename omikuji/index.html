@@ -466,17 +466,36 @@ const CROSS_COMMUNITIES=[
   "rare": true,
   "lowRate": true,
   "image": "https://tamadev.jp/hero.png"
+ },
+ {
+  "id": "shibuyaagile",
+  "name": "渋谷アジャイル",
+  "area": "東京・都内各地",
+  "url": "https://shibuyagile.connpass.com/",
+  "rare": true,
+  "lowRate": true,
+  "image": "https://media.connpass.com/thumbs/b6/a0/b6a0fd4e6ca0fad6d2def8e55fd5c526.png"
+ },
+ {
+  "id": "yokohamaagile",
+  "name": "横浜アジャイル",
+  "area": "神奈川・横浜",
+  "url": "https://yokohama-agile.connpass.com/",
+  "rare": true,
+  "lowRate": true,
+  "image": "https://media.connpass.com/thumbs/6c/26/6c26e242f8b9a281400dcd859f775ed1.png"
  }
 ];
 const CROSS_RARE=CROSS_COMMUNITIES.filter(c=>c.rare&&!c.lowRate);
 const CROSS_LOW_RATE=CROSS_COMMUNITIES.filter(c=>c.lowRate);
 const CROSS_NORMAL=CROSS_COMMUNITIES.filter(c=>!c.rare);
 function pickCrossCommunity(rng=Math.random){
- const roll=rng();
- if(roll<.01)return CROSS_LOW_RATE[0];
- if(roll<.02)return CROSS_LOW_RATE[1];
- if(roll<.04)return CROSS_RARE[0];
- if(roll<.06)return CROSS_RARE[1];
+ // 1%枠・2%枠は件数に応じて割り当て、残りの確率を通常枠で均等に分ける。
+ const roll=rng()*100;
+ const lowEnd=CROSS_LOW_RATE.length;
+ const rareEnd=lowEnd+2*CROSS_RARE.length;
+ if(roll<lowEnd)return CROSS_LOW_RATE[Math.floor(roll)];
+ if(roll<rareEnd)return CROSS_RARE[Math.floor((roll-lowEnd)/2)];
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
