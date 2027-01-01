@@ -85,7 +85,16 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .slide-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#f5f2e8}
 .slide-card iframe[src^="https://docs.google.com/"]{aspect-ratio:16/10}
 .slide-card .slide-open{display:block;padding:8px 14px 12px;font-size:.86rem}
-.share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;text-align:center;margin-top:16px}
+.share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;text-align:center;margin-top:16px}
+.share-top{margin:0 0 12px}
+.share-row .share,.share-row .copy-share,.share-row #drawAgain{padding:10px 15px;min-height:44px;font-size:.86rem}
+.copy-share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.86rem}
+.copy-share:hover{background:#f5f7f3}
+.copy-status{font-size:.78rem;color:var(--green);text-align:center;margin:4px 0;overflow-wrap:anywhere}
+.copy-status:empty{margin:0;height:0}
+.copy-fallback{display:block;text-align:center;margin:6px 0 12px;font-size:.8rem}
+.copy-fallback input{display:block;min-width:0;width:100%;max-width:100%;padding:8px;margin-top:4px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.copy-fallback input:focus-visible{outline:3px solid #d79b31;outline-offset:2px}
 #drawAgain{background:var(--red);color:white;box-shadow:0 3px 0 #762227;font-size:.9rem;min-height:44px}
 #drawAgain:hover{background:#922e31}
 #drawAgain:disabled{cursor:wait;opacity:.7}
@@ -137,6 +146,14 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <p class="caption" id="resultCaption">あなたの運勢</p>
   <h2 class="fortune" id="fortune" tabindex="-1"></h2>
   <p class="message" id="message"></p>
+  <div class="share-row share-top">
+    <a class="share" id="shareTop" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a>
+    <button type="button" class="copy-share" id="copyTop">結果リンクをコピー</button>
+  </div>
+  <p class="copy-status" id="copyStatusTop" role="status"></p>
+  <label class="copy-fallback" id="copyFallbackTop" hidden>リンクを選択してコピーしてください
+    <input type="url" id="copyInputTop" readonly aria-label="共有する結果リンク">
+  </label>
   <div class="result-grid">
     <section class="field">
       <h3>ラッキー多摩</h3>
@@ -163,13 +180,13 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <p class="note"><a href="https://speakerdeck.com/hiliteeternal/duo-mo-dot-devwohazimemasu" target="_blank" rel="noopener noreferrer">多摩.devの価値観と宣言について ↗</a></p>
   <div class="result-grid event-grid">
     <section class="item">
-      <h3>ラッキーイベント</h3>
+      <h3><span class="label-part">ラッキー</span><wbr><span class="label-part">イベント</span></h3>
       <a id="futureEvent" target="_blank" rel="noopener noreferrer"><img id="futureEventImage" class="event-photo" alt="" width="162" height="110" loading="lazy" referrerpolicy="no-referrer" hidden><span id="futureEventName"></span></a>
       <p id="futureDate"></p>
       <p><a class="event-list-link" href="/events/#upcoming-events" target="_blank" rel="noopener noreferrer">ほかのイベントを見る ↗</a></p>
     </section>
     <section class="item">
-      <h3>ラッキー過去イベント</h3>
+      <h3><span class="label-part">ラッキー</span><wbr><span class="label-part">過去イベント</span></h3>
       <a id="pastEvent" target="_blank" rel="noopener noreferrer"><img id="pastEventImage" class="event-photo" alt="" width="162" height="110" loading="lazy" referrerpolicy="no-referrer" hidden><span id="pastEventName"></span></a>
       <p id="pastDate"></p>
     </section>
@@ -198,7 +215,15 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <img id="crossCommunityImage" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" hidden>
     </a>
   </section>
-  <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a><button type="button" id="drawAgain">もう一度引く</button></div>
+  <div class="share-row">
+    <a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a>
+    <button type="button" class="copy-share" id="copyBottom">結果リンクをコピー</button>
+    <button type="button" id="drawAgain">もう一度引く</button>
+  </div>
+  <p class="copy-status" id="copyStatusBottom" role="status"></p>
+  <label class="copy-fallback" id="copyFallbackBottom" hidden>リンクを選択してコピーしてください
+    <input type="url" id="copyInputBottom" readonly aria-label="共有する結果リンク">
+  </label>
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
 </main>
@@ -540,18 +565,30 @@ function parseSharedResult(token){
  return {r:{fortune,city,rare,action,talk,value,declaration,advent,community},past,future,date};
 }
 function shareText(r,past,future,date=todayJst()){
- const lines=[
-  "🎍 多摩.devおみくじ"+date.slice(0,4)+"："+r.fortune[0]+"！",
-  "ラッキー多摩："+cityWithRegion(r.city),
-  "ラッキーアクション："+r.action[0]+(r.rare?"（超レア！）":"")
- ];
- if(future){
-  const eventLine="ラッキーイベント："+future.name.replace(/^多摩\.dev\s+(?=#)/,"");
-  // 既存イベント名は省略しない。将来極端に長い名前が登録された場合だけ結果ページへ案内する。
-  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
-  if(weight([...lines,eventLine,"あなたも引いてみよう！","#tamadev"].join("\n"))<=250)lines.push(eventLine);
+ const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
+ const title="🎍 多摩.devおみくじ"+date.slice(0,4)+"："+r.fortune[0]+"！";
+ const action=r.action[0]+(r.rare?"（超レア！）":"");
+ const event=future?future.name.replace(/^多摩\.dev\s+(?=#)/,""):"";
+ const footer=["あなたも引いてみよう！","#tamadev"];
+ const lines=[title,"ラッキー多摩："+cityWithRegion(r.city),"ラッキーアクション："+action];
+ if(event)lines.push("ラッキーイベント："+event);
+ if(r.community)lines.push("ラッキー地域コミュニティ："+r.community.name);
+ const full=[...lines,...footer].join("\n");
+ if(weight(full)<=250)return full;
+ if(!r.community){
+  // 旧共有結果には地域コミュニティを追加せず、従来どおりに表示する。
+  return [...lines.slice(0,3),...footer].join("\n");
  }
- return [...lines,"あなたも引いてみよう！","#tamadev"].join("\n");
+ // 長いコミュニティ名でも切り詰めず、必要な場合には項目ラベルだけを短くする。
+ const compact=[title,"多摩："+cityWithRegion(r.city),"アクション："+action];
+ if(event)compact.push("イベント："+event);
+ compact.push("地域コミュニティ："+r.community.name);
+ const short=[...compact,...footer].join("\n");
+ if(weight(short)<=250)return short;
+ const shorter=[...compact,"#tamadev"].join("\n");
+ if(weight(shorter)<=250)return shorter;
+ // 将来極端に長いイベント名が追加された場合も、地域コミュニティ名と結果リンクは残す。
+ return [...compact.filter(line=>!line.startsWith("イベント：")),"#tamadev"].join("\n");
 }
 // 多摩.dev connpassの公開イベント一覧・詳細に掲載された画像。未発表イベントは画像なし。
 const EVENT_PHOTOS={"20260226":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260424":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260517":"https://media.connpass.com/thumbs/01/ad/01ad7e767a7b838e382f2a854303252f.png","20260612":"https://media.connpass.com/thumbs/6c/45/6c45b07105135e89a0db1d574b0e40e8.png","20260718":"https://media.connpass.com/thumbs/2c/12/2c12de335e7228753591acfcf9355a30.png","20260807":"https://media.connpass.com/thumbs/e1/a5/e1a513c56acf20c2bcf07438fd821be2.png","20260919":"https://media.connpass.com/thumbs/80/7b/807b7a3f557c2961cfcabb6a3256b328.png","20261016":"https://media.connpass.com/thumbs/8c/71/8c7168d78493b79d6dd59321a90c0f34.png","20261107":"https://media.connpass.com/thumbs/dd/05/dd050aee3e0ce9e03306bd241e095035.png","20261124":"https://media.connpass.com/thumbs/9d/91/9d91f367ff6c6b72e157098b4b815dfe.png","20261213":"https://media.connpass.com/thumbs/64/44/6444cdb65f88f25eb9428e0e152a61e4.png","20261226":"https://media.connpass.com/thumbs/1b/ce/1bced4942575f8afeb0ecf9ce4600614.png","20270115":"https://media.connpass.com/thumbs/ca/f4/caf4c74261562cb857cc74a4ebedd777.png","20270123":"https://media.connpass.com/thumbs/5a/38/5a386eaad0ba1adef5e83e1e1a706f3b.png","20270210":"https://media.connpass.com/thumbs/34/8c/348c239337cf2ecb2ea07faec0d87a7c.png"};
@@ -629,7 +666,52 @@ async function init(){
  const previous=loadResult();
  if(previous)renderResult(previous.r,previous.past,previous.future,false,previous.date);
 }
-let drawing=false;
+let drawing=false,shareResultUrl="";
+function resetCopyPanels(){
+ for(const suffix of ["Top","Bottom"]){
+  $("copyStatus"+suffix).textContent="";
+  $("copyFallback"+suffix).hidden=true;
+  $("copyInput"+suffix).value="";
+ }
+}
+async function copySharedResult(suffix){
+ const url=shareResultUrl;
+ if(!url)return;
+ const status=$("copyStatus"+suffix),fallback=$("copyFallback"+suffix),input=$("copyInput"+suffix);
+ status.textContent="";
+ fallback.hidden=true;
+ try{
+  if(!navigator.clipboard||!navigator.clipboard.writeText)throw Error("clipboard unavailable");
+  await navigator.clipboard.writeText(url);
+  if(shareResultUrl!==url)return;
+  status.textContent="結果リンクをコピーしました！";
+ }catch{
+  if(shareResultUrl!==url)return;
+  input.value=url;
+  fallback.hidden=false;
+  status.textContent="自動コピーできませんでした。下のリンクをコピーしてください。";
+  input.focus();
+  input.select();
+ }
+}
+const ACTION_LABEL_PARTS={
+ "イベントに参加する":["イベントに","参加する"],"LT登壇":["LT登壇"],"10分枠登壇":["10分枠","登壇"],
+ "飛び込みLT":["飛び込みLT"],"座談会テーマ出し":["座談会","テーマ出し"],"イベント企画":["イベント","企画"],
+ "懇親会参加":["懇親会","参加"],"運営お手伝い":["運営","お手伝い"],"もくもく作業":["もくもく","作業"],
+ "雑談相談":["雑談相談"],"草摘み":["草摘み"],"ツイート実況":["ツイート","実況"],
+ "感想ブログを書く":["感想ブログ","を書く"],"コアスタッフ":["コア","スタッフ"]
+};
+function renderActionLabel(label){
+ const target=$("action");
+ target.replaceChildren();
+ const parts=ACTION_LABEL_PARTS[label]||[label];
+ parts.forEach((part,i)=>{
+  if(i)target.append(document.createElement("wbr"));
+  const span=document.createElement("span");
+  span.className="label-part";span.textContent=part;
+  target.append(span);
+ });
+}
 function renderCrossCommunity(community){
  const card=$("crossCommunityCard"),img=$("crossCommunityImage");
  card.hidden=!community;
@@ -647,7 +729,7 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
  $("city").textContent=cityWithRegion(r.city);
- $("action").textContent=r.action[0];
+ renderActionLabel(r.action[0]);
  $("detail").textContent=r.action[1];
  $("luckyValue").textContent=r.value[0];
  $("valueDetail").textContent=r.value[1];
@@ -666,8 +748,11 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  renderEvent("futureEvent","futureDate",future,true);
  renderCrossCommunity(r.community);
  const message=shareText(r,past,future,date);
- const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",sharedUrl(r,past,future,date));
+ shareResultUrl=sharedUrl(r,past,future,date);
+ resetCopyPanels();
+ const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",shareResultUrl);
  $("share").href=intent.href;
+ $("shareTop").href=intent.href;
  $("drawing").hidden=true;
  $("result").hidden=false;
  if(animate)$("result").classList.add("reveal");
@@ -685,6 +770,8 @@ function startDraw(){
  $("drawAgain").disabled=true;
  $("draw").textContent="おみくじを振っています…";
  $("result").hidden=true;
+ shareResultUrl="";
+ resetCopyPanels();
  clearSlidePreview();
  $("result").classList.remove("reveal");
  $("drawingText").textContent="シャカシャカ…";
@@ -712,6 +799,8 @@ function startDraw(){
 }
 $("draw").addEventListener("click",startDraw);
 $("drawAgain").addEventListener("click",startDraw);
+$("copyTop").addEventListener("click",()=>copySharedResult("Top"));
+$("copyBottom").addEventListener("click",()=>copySharedResult("Bottom"));
 init();
 </script>
 </body>
