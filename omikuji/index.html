@@ -69,7 +69,7 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .item h3{margin:0 0 6px;font-size:.78rem;color:#566753;letter-spacing:.04em}
 .item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
 .item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
-.item .advent-list{font-size:.82rem;font-weight:600;display:inline}
+.item .advent-list,.event-grid .item .event-list-link{font-size:.82rem;font-weight:600;display:inline}
 .advent-card .advent-card-link{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e6dfcb;border-radius:9px;background:#fffdf7;text-decoration:none}
 .advent-card .advent-card-link:hover{background:#f5f2e8}
 .advent-card-copy{flex:1;min-width:0}
@@ -116,7 +116,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <img src="/assets/tamanavi-kagamimochi.webp" alt="鏡もちを持ったたまナビ" width="128" height="128">
   <h1>多摩.dev おみくじ</h1>
   <p class="lead">今年も、多摩で新しい学びとご縁を。</p>
-  <p class="intro">多摩.devは、多摩地域で技術や経験を持ち寄って学び合うコミュニティです。</p>
+  <p class="intro">多摩.devは、多摩地域で技術や経験を持ち寄って学び合うコミュニティです。<br>初参加の方も歓迎です。</p>
 </header>
 <div class="controls">
   <button type="button" id="draw" disabled>おみくじを引く</button>
@@ -162,6 +162,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <h3>ラッキーイベント</h3>
       <a id="futureEvent" target="_blank" rel="noopener noreferrer"><img id="futureEventImage" class="event-photo" alt="" width="162" height="110" loading="lazy" referrerpolicy="no-referrer" hidden><span id="futureEventName"></span></a>
       <p id="futureDate"></p>
+      <p><a class="event-list-link" href="/events/#upcoming-events" target="_blank" rel="noopener noreferrer">ほかのイベントを見る ↗</a></p>
     </section>
     <section class="item">
       <h3>ラッキー過去イベント</h3>
