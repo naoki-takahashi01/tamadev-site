@@ -11,9 +11,17 @@
 <meta property="og:title" content="多摩.dev おみくじ">
 <meta property="og:description" content="ラッキー多摩・多摩.devアクション・登壇資料を引いてみよう。">
 <meta property="og:url" content="https://tamadev.jp/omikuji/">
-<meta property="og:image" content="https://tamadev.jp/assets/tamanavi-kagamimochi.webp">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://tamadev.jp/omikuji/share-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鏡もちを持ったたまナビと多摩.devおみくじ">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@tamadev_">
+<meta name="twitter:title" content="多摩.dev おみくじ">
+<meta name="twitter:description" content="今年も、多摩で新しい学びとご縁を。おみくじを引いてみよう。">
+<meta name="twitter:image" content="https://tamadev.jp/omikuji/share-card.jpg">
+<meta name="twitter:image:alt" content="鏡もちを持ったたまナビと多摩.devおみくじ">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <style>
 :root{color-scheme:light;--green:#214d40;--red:#a93638;--paper:#fffdf7;--ink:#28372f;--line:#e6d7b8;--gold:#b78536}
@@ -268,7 +276,7 @@ function shareText(r,past,future){
  const limits=[35,28,28];
  function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
  function render(){
-  return "多摩.dev おみくじ："+r.fortune[0]+"\nラッキー多摩："+cityWithRegion(r.city)+"\nラッキー多摩.devアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
+  return "🎍 多摩.devおみくじ"+todayJst().slice(0,4)+"："+r.fortune[0]+"！\nラッキー多摩："+cityWithRegion(r.city)+"\nアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
  }
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  let s=render();
