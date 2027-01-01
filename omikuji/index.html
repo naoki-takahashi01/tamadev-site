@@ -430,15 +430,18 @@ const CROSS_COMMUNITIES=[
   "name": "Chigasaki.dev",
   "area": "神奈川・茅ヶ崎",
   "url": "https://chigasakidev.connpass.com/",
-  "rare": false
+  "rare": true,
+  "unannounced": true
  }
 ];
-const CROSS_RARE=CROSS_COMMUNITIES.filter(c=>c.rare);
+const CROSS_RARE=CROSS_COMMUNITIES.filter(c=>c.rare&&!c.unannounced);
+const CROSS_UNANNOUNCED=CROSS_COMMUNITIES.filter(c=>c.unannounced);
 const CROSS_NORMAL=CROSS_COMMUNITIES.filter(c=>!c.rare);
 function pickCrossCommunity(rng=Math.random){
  const roll=rng();
- if(roll<.02)return CROSS_RARE[0];
- if(roll<.04)return CROSS_RARE[1];
+ if(roll<.01)return CROSS_UNANNOUNCED[0];
+ if(roll<.03)return CROSS_RARE[0];
+ if(roll<.05)return CROSS_RARE[1];
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
@@ -628,6 +631,7 @@ function renderCrossCommunity(community){
  $("crossCommunityName").textContent=community.name+" ↗";
  $("crossCommunityArea").textContent=community.area;
  $("crossRare").hidden=!community.rare;
+ $("crossRare").textContent=community.unannounced?"超レア！":"レア！";
  if(community.image){img.src=community.image;img.hidden=false;}
 }
 function renderResult(r,past,future,animate,date=todayJst(),shared=false){
