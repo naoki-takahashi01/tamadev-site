@@ -54,6 +54,19 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .caption{text-align:center;color:#786044;font-size:.73rem;letter-spacing:.14em;margin:0;font-weight:800}
 .fortune{text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(3.2rem,12vw,5rem);font-weight:900;line-height:1.13;margin:4px 0 6px;color:var(--red);letter-spacing:.08em}
 .fortune:focus{outline:none}
+/* 特別な運勢だけ、その場で一度だけお祝いする。結果の操作やスクロールを妨げない。 */
+.fortune-head{position:relative;isolation:isolate;display:flow-root}
+.fortune-head>.caption,.fortune-head>.fortune,.fortune-head>.message{position:relative;z-index:1}
+.fortune[data-tier="super"]{color:#95601d;text-shadow:0 1px 0 #ffedb7}
+.fortune[data-tier="tama"]{color:var(--green);text-shadow:0 1px 0 #e1cc91}
+.celebration{position:absolute;inset:-10px -6px 0;overflow:hidden;pointer-events:none;z-index:0}
+.celebration-piece{position:absolute;left:var(--origin);top:58%;width:var(--size);height:calc(var(--size) * 1.55);border-radius:1px;background:var(--color);opacity:0;animation:celebration-confetti var(--duration) cubic-bezier(.18,.55,.58,1) var(--delay) both}
+.celebration-piece:nth-child(3n){border-radius:50%;height:var(--size)}
+.fortune.special-pop{animation:fortune-special-pop .9s cubic-bezier(.2,.8,.3,1) both}
+@keyframes fortune-special-pop{0%{opacity:0;transform:scale(.55)}44%{opacity:1;transform:scale(1.12)}72%{transform:scale(.98)}100%{opacity:1;transform:scale(1)}}
+@keyframes celebration-confetti{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}12%{opacity:1}42%{opacity:1;transform:translate3d(var(--mid),var(--rise),0) rotate(var(--half-turn))}76%{opacity:.92}100%{opacity:0;transform:translate3d(var(--end),100px,0) rotate(var(--turn))}}
+@media(prefers-reduced-motion:reduce){.celebration{display:none!important}.fortune.special-pop{animation:none!important}}
+
 .message{text-align:center;color:var(--green);font-weight:700;margin:0 0 17px}
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{background:#f5f2e8;border:1px solid #e6dfcb;border-radius:12px;padding:12px;min-width:0}
@@ -144,9 +157,12 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <small>どんなご縁が待っているかな？</small>
 </section>
 <section class="result" id="result" hidden aria-label="おみくじの結果">
-  <p class="caption" id="resultCaption">あなたの運勢</p>
-  <h2 class="fortune" id="fortune" tabindex="-1"></h2>
-  <p class="message" id="message"></p>
+  <div class="fortune-head">
+    <div class="celebration" id="celebration" aria-hidden="true" hidden></div>
+    <p class="caption" id="resultCaption">あなたの運勢</p>
+    <h2 class="fortune" id="fortune" tabindex="-1"></h2>
+    <p class="message" id="message"></p>
+  </div>
   <div class="result-grid">
     <section class="field">
       <h3>ラッキー多摩</h3>
@@ -812,6 +828,47 @@ function renderCrossCommunity(community){
  $("crossCommunityArea").textContent=community.area;
  if(community.image){img.src=community.image;img.hidden=false;}
 }
+
+let celebrationTimer=null;
+function clearCelebration(){
+ if(celebrationTimer!==null){clearTimeout(celebrationTimer);celebrationTimer=null;}
+ const layer=$("celebration");
+ layer.hidden=true;
+ layer.replaceChildren();
+ $("fortune").classList.remove("special-pop");
+}
+function renderFortuneCelebration(name,animate){
+ clearCelebration();
+ const fortune=$("fortune"),tier=name==="多摩吉"?"tama":name==="超大吉"?"super":"";
+ fortune.dataset.tier=tier;
+ if(!tier||!animate||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
+ const layer=$("celebration");
+ const palette=tier==="tama"?["#214d40","#39745b","#b78536","#efc36b","#dddfb0"]:["#a97425","#d8a544","#f1c969","#f9dfa0","#c78b30"];
+ // 乱数を使わず、演出が抽選確率や結果に影響しないようにする。
+ const count=tier==="tama"?40:30;
+ for(let i=0;i<count;i++){
+  const piece=document.createElement("span"),side=i%2?1:-1,j=Math.floor(i/2);
+  piece.className="celebration-piece";
+  const vars={
+   "--origin":side===1?"8%":"92%",
+   "--size":(5+j%5)+"px",
+   "--color":palette[(j+i)%palette.length],
+   "--mid":(side*(18+j%8*11))+"px",
+   "--end":(side*(45+j%10*11))+"px",
+   "--rise":(-30-j%7*14)+"px",
+   "--half-turn":(side*(120+j%5*85))+"deg",
+   "--turn":(side*(300+j%5*120))+"deg",
+   "--delay":(j%6*70)+"ms",
+   "--duration":(1050+j%5*110)+"ms"
+  };
+  for(const [key,value] of Object.entries(vars))piece.style.setProperty(key,value);
+  layer.append(piece);
+ }
+ layer.hidden=false;
+ fortune.classList.add("special-pop");
+ celebrationTimer=setTimeout(clearCelebration,2000);
+}
+
 function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("resultCaption").textContent=shared?"シェアされたおみくじ（"+date.replaceAll("-","/")+"）":"あなたの運勢";
  $("fortune").textContent=r.fortune[0];
@@ -852,6 +909,7 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("drawing").hidden=true;
  $("result").hidden=false;
  if(animate)$("result").classList.add("reveal");
+ renderFortuneCelebration(r.fortune[0],animate&&!shared);
  $("draw").textContent=shared?"自分も引く":"もう一度引く";
  $("drawAgain").textContent=shared?"自分も引く":"もう一度引く";
  $("draw").disabled=!talks.length;
@@ -866,6 +924,7 @@ function startDraw(){
  $("drawAgain").disabled=true;
  $("draw").textContent="おみくじを振っています…";
  $("result").hidden=true;
+ clearCelebration();
  shareResultUrl="";
  resetCopyPanels();
  clearSlidePreview();
