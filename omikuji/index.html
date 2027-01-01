@@ -667,6 +667,8 @@ function parseSharedResult(token){
  if((p[7]!=="-"&&(!past||past.date>=date))||(p[8]!=="-"&&(!future||future.date<date)))return null;
  return {r:{fortune,city,rare,action,talk,value,declaration,advent,community},past,future,date};
 }
+// Xはドット付きのコミュニティ名を別URLとして扱う場合がある。投稿文だけ区切りを入れ、結果ページ・画像は正式名称のままにする。
+function shareCommunityName(name){return name.replace(/\.(?=[A-Za-z]{2,}\b)/g," .");}
 function shareText(r,past,future,date=todayJst()){
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  const title="🎍 多摩.devおみくじ"+date.slice(0,4)+"："+r.fortune[0]+"！";
@@ -675,7 +677,7 @@ function shareText(r,past,future,date=todayJst()){
  const footer=["あなたも引いてみよう！","#tamadev"];
  const lines=[title,"ラッキー多摩："+cityWithRegion(r.city),"ラッキーアクション："+action];
  if(event)lines.push("ラッキーイベント："+event);
- if(r.community)lines.push("ラッキー地域コミュニティ："+r.community.name);
+ if(r.community)lines.push("ラッキー地域コミュニティ："+shareCommunityName(r.community.name));
  const full=[...lines,...footer].join("\n");
  if(weight(full)<=250)return full;
  if(!r.community){
@@ -685,7 +687,7 @@ function shareText(r,past,future,date=todayJst()){
  // 長いコミュニティ名でも切り詰めず、必要な場合には項目ラベルだけを短くする。
  const compact=[title,"多摩："+cityWithRegion(r.city),"アクション："+action];
  if(event)compact.push("イベント："+event);
- compact.push("地域コミュニティ："+r.community.name);
+ compact.push("地域コミュニティ："+shareCommunityName(r.community.name));
  const short=[...compact,...footer].join("\n");
  if(weight(short)<=250)return short;
  const shorter=[...compact,"#tamadev"].join("\n");
