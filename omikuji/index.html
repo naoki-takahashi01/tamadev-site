@@ -67,6 +67,12 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .item a{display:block;font-size:1.04rem;font-weight:800;overflow-wrap:anywhere;text-decoration:underline}
 .item p{margin:4px 0 0;font-size:.84rem;color:#516153;overflow-wrap:anywhere}
 .item .advent-list{font-size:.82rem;font-weight:600;display:inline}
+.advent-card .advent-card-link{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e6dfcb;border-radius:9px;background:#fffdf7;text-decoration:none}
+.advent-card .advent-card-link:hover{background:#f5f2e8}
+.advent-card-copy{flex:1;min-width:0}
+#adventArticleName{display:block;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+#adventByline{display:block;margin-top:6px;font-size:.8rem;font-weight:400;color:#516153}
+.advent-image{flex:0 0 35%;width:35%;max-width:180px;aspect-ratio:1.91/1;object-fit:contain;border-radius:5px;background:#f5f2e8}
 .slide-card{margin-top:10px;padding:0;overflow:hidden}
 .slide-card .slide-info{padding:14px}
 .slide-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#f5f2e8}
@@ -107,7 +113,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
 </header>
 <div class="controls">
   <button type="button" id="draw" disabled>おみくじを引く</button>
-  <p id="status" class="note" role="status">過去の登壇資料を読み込み中…</p>
+  <p id="status" class="note" role="status">読み込み中…</p>
   <noscript><p>おみくじを引くにはJavaScriptを有効にしてください。</p></noscript>
 </div>
 <section class="drawing" id="drawing" hidden aria-label="抽選中">
@@ -155,6 +161,14 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <p id="pastDate"></p>
     </section>
   </div>
+  <section class="item advent-card">
+    <h3>ラッキーアドカレ記事</h3>
+    <a id="adventArticle" class="advent-card-link" target="_blank" rel="noopener noreferrer">
+      <span class="advent-card-copy"><span id="adventArticleName"></span><span id="adventByline"></span></span>
+      <img id="adventImage" class="advent-image" alt="" width="180" height="94" loading="lazy" referrerpolicy="no-referrer" hidden>
+    </a>
+    <p><a class="advent-list" href="https://tamadev-advent-2026.hiliteeternal.workers.dev/" target="_blank" rel="noopener noreferrer">アドベントカレンダー2026の全体を見る ↗</a></p>
+  </section>
   <section class="item slide-card">
     <div class="slide-info">
       <h3>ラッキー登壇資料</h3>
@@ -163,12 +177,6 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
     </div>
     <div id="slidePreview" hidden></div>
     <a class="slide-open" id="slideOpen" target="_blank" rel="noopener noreferrer">登壇資料を別タブで開く ↗</a>
-  </section>
-  <section class="item">
-    <h3>ラッキーアドカレ記事</h3>
-    <a id="adventArticle" target="_blank" rel="noopener noreferrer"></a>
-    <p id="adventByline"></p>
-    <p><a class="advent-list" href="https://tamadev-advent-2026.hiliteeternal.workers.dev/" target="_blank" rel="noopener noreferrer">アドベントカレンダー2026の全体を見る ↗</a></p>
   </section>
   <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a></div>
 </section>
@@ -241,6 +249,8 @@ const DECLARATIONS=[
 // 12/1–25 https://adventar.org/calendars/12773
 // 12/26–31 https://tamadev-advent-2026.hiliteeternal.workers.dev/
 const ADVENT_ARTICLES=[[1,"多摩.dev で多摩川を味わうことになった（みんなで）","スティーブ","https://yagamo-style.com/2026/tamadev-advent-2026/"],[2,"登壇のハードルは、高さより広さ","幡ヶ谷亭直吉","https://hiliteeternal.hatenablog.com/entry/2026/12/02/000707"],[3,"なんとなくの週次定例をやめて毎日話そう","Koki Ogai","https://zenn.dev/genda_jp/articles/2026-12-03-daily-talk"],[4,"多摩の最果て、丹波山のすすめ","かはぴぴ","https://note.com/kahapipi/n/n983e406f9230"],[5,"多摩.devの開催地を三多摩で整理してみた","幡ヶ谷亭直吉","https://hiliteeternal.hatenablog.com/entry/2026/12/05/083538"],[6,"成人式の日、南大沢の駅は遠かった","小泉岳人","https://note.com/rich_hyssop406/n/n86329ef0caae"],[7,"たまもく回顧","kazto","https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku"],[8,"ごはんだ！ごはんを食べよう！","kikurine","https://kikurine.surge.sh/1796640883744/"],[9,"世田谷もかつて多摩だった話","福井桂太","https://note.com/keitafukui/n/n2fda0e622bcd"],[10,"2歳児と年120回お出かけしてたどり着いた装備一覧","Koki Ogai","https://site.oddgai.workers.dev/blog/2026-12-10-outing-goods/"],[11,"地域コミュニティの良さを若手エンジニア（仮想）と語り合ってみた","モブエンジニア","https://note.com/mob_engineer/n/n4de95272530b"],[13,"多摩.devの魅力はなんぼあっても良いですからね","西から来た馬ヅラの男","https://note.com/beppu01/n/ne68a8de399f5"],[14,"地域コミュニティってなんだっけ？ ── TechTAMA 2026 Conference キーノートのエッセンシャル版","こうの","https://note.com/hk_it7/n/nc9de6cfab172"],[15,"徒歩圏内に技術コミュニティがある幸せ（TechTAMA 2026 Conference参加レポート）","sugiwe","https://sugiwe.hatenablog.jp/entry/tech-tama-2026"],[16,"多摩地域の美味しい店","どうちん","https://note.com/yuta3050/n/n200a570494d0"],[17,"八王子にあるサウナで出会えた「心から推しているアウフギーサー」から学んだこと","Yuya N","https://note.com/yuya_n0115/n/n6c33afc8daf1"],[18,"多摩.devに参加してきた、そして中野.devを開いた一年","ryugen04","https://ryugen04.hatenablog.com/entry/2026/12/25/130101"],[19,"多摩.devと多摩川.dev、そしてコミュニティ運営について","Wonder || かわうら","https://iwonder.hatenablog.jp/entry/2026/12/19/035327"],[20,"多摩のおすすめの山を紹介します #tamadev","daichi","https://da1chi.hatenablog.jp/entry/2026/12/20/001103"],[21,"多摩川の下流域から中流域で焚き火ができるところ。","Kaitou","https://kaitou.hatenadiary.com/entry/%E5%A4%9A%E6%91%A9%E5%B7%9D%E3%81%AE%E4%B8%8B%E6%B5%81%E5%9F%9F%E3%81%8B%E3%82%89%E4%B8%AD%E6%B5%81%E5%9F%9F%E3%81%A7%E7%84%9A%E3%81%8D%E7%81%AB%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%A8%E3%81%93%E3%82%8D"],[22,"即レスする技術","かはぴぴ","https://note.com/kahapipi/n/nb45409303931"],[23,"国土数値情報から多摩地区の地図をReactで描く（mapshaper + visx）","武蔵下町情報舎","https://zenn.dev/shitamachi_it/articles/tama-map-mapshaper-visx"],[24,"育児は仕事の役に立つ","Koki Ogai","https://site.oddgai.workers.dev/blog/2026-12-24-outing-learning/"],[25,"多摩に勉強会があるということが自由だ","がら","https://garagara21kt.hatenablog.com/entry/2026/12/25/235733"],[26,"TechTAMA 2026でアイドルマスター ミリオンライブ！とエンジニアリングの交差を発表しての後記（ただし怪文書）","nikkie","https://nikkie-ftnext.hatenablog.com/entry/thank-you-techtama26conf-leading-roles-experience-like-her"],[28,"TechTAMA 2026 Conference / 多摩.dev #6 参加レポート","おーはし","https://me93o84.hatenablog.com/entry/2026/12/28/234000"],[29,"彼らが最初「正本」を禁止したとき","log5","https://log5.jp/blog/first-they-came-for-the-delve/"],[30,"帽子を被るということ","daitasu","https://blog.daitasu.work/entry/2026/12/30/080000"],[31,"広大なコミュニティの海のなかで。多摩.devの1年","髙橋直規（幡ヶ谷亭直吉）","https://hiliteeternal.hatenablog.com/entry/2026/12/31/100247"]];
+// 各公開記事のOGP画像、一部はAdventarの記事カードで照合した画像URL。
+const ADVENT_IMAGES={"1":"https://yagamo-style.com/images/open_graph_logo.png","2":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035347104351/1796371395","3":"https://res.cloudinary.com/zenn/image/upload/s--R9Z21UiR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2581%25AA%25E3%2582%2593%25E3%2581%25A8%25E3%2581%25AA%25E3%2581%258F%25E3%2581%25AE%25E9%2580%25B1%25E6%25AC%25A1%25E5%25AE%259A%25E4%25BE%258B%25E3%2582%2592%25E3%2582%2584%25E3%2582%2581%25E3%2581%25A6%25E6%25AF%258E%25E6%2597%25A5%25E8%25A9%25B1%25E3%2581%259D%25E3%2581%2586%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:oddgai%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNiM2M1MjhkNjguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GENDA%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzRhYWNkNTY0NDEuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE","4":"https://assets.st-note.com/production/uploads/images/343364202/rectangle_large_type_2_a0f7b9e614e564951a134da6acf4e0ee.png?fit=bounds&quality=85&width=1280","5":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035348420935/1796427338","6":"https://assets.st-note.com/production/uploads/images/345690722/rectangle_large_type_2_17fb709c36161bcfd126ec99a16eaffc.png?fit=bounds&quality=85&width=1280","7":"https://assets.blog.kazto.dev/images/ogp-large.png","8":"https://kikurine.surge.sh/1796640883744/ogp.jpg","9":"https://assets.st-note.com/production/uploads/images/343884474/rectangle_large_type_2_029a76f1c791e2a09ab8c9dfe4ba50a4.jpeg?fit=bounds&quality=85&width=1280","10":"https://site.oddgai.workers.dev/og/blog/2026-12-10-outing-goods.png","11":"https://assets.st-note.com/production/uploads/images/347731980/rectangle_large_type_2_a1b213b15f5fe36ba139b304bbd23e8b.png?fit=bounds&quality=85&width=1280","13":"https://assets.st-note.com/production/uploads/images/348773520/rectangle_large_type_2_f79dfcb816ceb1f3f43ac40b505dd3f5.png?fit=bounds&quality=85&width=1280","14":"https://assets.st-note.com/production/uploads/images/349029759/rectangle_large_type_2_d3846349e331844fb2b89cecd9ed1071.png?fit=bounds&quality=85&width=1280","15":"https://ogimage.blog.st-hatena.com/6801883189080924956/14729835035354455225/1797292418","16":"https://assets.st-note.com/production/uploads/images/350695592/rectangle_large_type_2_60572f60278721a6e8fa381fb8e8724c.jpeg?fit=bounds&quality=85&width=1280","17":"https://assets.st-note.com/production/uploads/images/351219536/rectangle_large_type_2_90d690e52b1108f9627a35a777cc5547.jpeg?fit=bounds&quality=85&width=1280","18":"https://ogimage.blog.st-hatena.com/6802888565248663471/14729835035360275141/1798171261","19":"https://ogimage.blog.st-hatena.com/26006613432797457/14729835035357105172/1797620239","20":"https://cdn.image.st-hatena.com/image/scale/48ebc92c38a7ff566c701112b08308037c291b66/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fd%2Fda1chi24%2F20261219%2F20261219235506.jpg","21":"https://ogimage.blog.st-hatena.com/17179246901311203112/14729835035356499675/1797778815","22":"https://assets.st-note.com/production/uploads/images/351982431/rectangle_large_type_2_7037596c91387795e6473c2ffc630783.jpeg?fit=bounds&quality=85&width=1280","23":"https://res.cloudinary.com/zenn/image/upload/s--l3APd8T5--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%259B%25BD%25E5%259C%259F%25E6%2595%25B0%25E5%2580%25A4%25E6%2583%2585%25E5%25A0%25B1%25E3%2581%258B%25E3%2582%2589%25E5%25A4%259A%25E6%2591%25A9%25E5%259C%25B0%25E5%258C%25BA%25E3%2581%25AE%25E5%259C%25B0%25E5%259B%25B3%25E3%2582%2592React%25E3%2581%25A7%25E6%258F%258F%25E3%2581%258F%25EF%25BC%2588mapshaper%2520%252B%2520visx%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E6%25AD%25A6%25E8%2594%25B5%25E4%25B8%258B%25E7%2594%25BA%25E6%2583%2585%25E5%25A0%25B1%25E8%2588%258E%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSndpUmFSSmZoZ2FvcjZLTmNpMElSckgxVzBMdUV1bjZ3MThSbTFlU0xtYmllOFh3ND1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE","24":"https://site.oddgai.workers.dev/og/blog/2026-12-24-outing-learning.png","25":"https://cdn.image.st-hatena.com/image/scale/2e839dd0214c3e71496f183d725d19d1251b2faa/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fg%2Fgaragara21kt%2F20261225%2F20261225231141.jpg","26":"https://ogimage.blog.st-hatena.com/8599973812319890363/14729835035360548225/1798206880","28":"https://cdn.image.st-hatena.com/image/scale/c1e1c658e7a6d60226e49d4859e68227dc7819fc/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fm%2Fme93o84%2F20261228%2F20261228202647.jpg","29":"https://log5.jp/assets/blog/c8e59249e96fa536503b.jpg","30":"https://cdn.image.st-hatena.com/image/scale/f3dcb8384f32a7f1473b835cee1e3fbe51197c5a/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fd%2Fdaitasu%2F20261229%2F20261229211801.png","31":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035363279054/1798678967"};
 const FORTUNES=[
  ["大吉","思いがけない学びとの出会いがありそう。"],
  ["中吉","誰かとの会話が新しい発見につながりそう。"],
@@ -283,24 +293,25 @@ function pickFuture(events,rng=Math.random){
  const others=events.filter(e=>e!==special);
  if(!special)return pick(events,rng);
  if(!others.length)return special;
- return rng()<.65?special:pick(others,rng);
+ return rng()<.70?special:pick(others,rng);
 }
 function shareText(r,past,future){
  const title=s=>Array.from(s||"");
+ const year=todayJst().slice(0,4);
  const eventName=e=>e?.name.replace(/^多摩\.dev\s+(?=#)/,"");
  const caps=[title(r.talk.title),title(eventName(past)||"開催記録"),title(eventName(future)||"開催予定を確認"),title(r.advent[1])];
  const limits=[35,28,28,32];
  function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
  function render(){
-  return "🎍 多摩.devおみくじ"+todayJst().slice(0,4)+"："+r.fortune[0]+"！\nラッキー多摩："+cityWithRegion(r.city)+"\nアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\n登壇資料："+clip(caps[0],0)+"\nアドカレ記事："+clip(caps[3],3)+"\n#tamadev";
+  return "🎍 多摩.devおみくじ"+year+"："+r.fortune[0]+"！\nラッキー多摩："+cityWithRegion(r.city)+"\nアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\nアドカレ記事："+clip(caps[3],3)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
  }
  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
  let s=render();
- while(weight(s)>250&&limits.some(x=>x>6)){
+ while(weight(s)>250&&limits.some(x=>x>4)){
   const lengths=limits.map((v,i)=>Math.min(v,caps[i].length));
   let idx=lengths.indexOf(Math.max(...lengths));
-  if(limits[idx]<=6)idx=limits.findIndex(x=>x>6);
-  limits[idx]=Math.min(limits[idx]-1,Math.max(6,lengths[idx]-1));s=render();
+  if(limits[idx]<=4)idx=limits.findIndex(x=>x>4);
+  limits[idx]=Math.min(limits[idx]-1,Math.max(4,lengths[idx]-1));s=render();
  }
  return s;
 }
@@ -333,7 +344,7 @@ async function init(){
   talks=eligible(data.talks);
   events=eligibleEvents(data.events);
   if(!talks.length)throw Error("empty");
-  $("status").textContent="過去の登壇資料 "+talks.length+"本から、今日の1本を引いてみよう。";
+  $("status").hidden=true;
  }catch{
   talks=eligible(FALLBACK);
   events=eligibleEvents(FALLBACK_EVENTS);
@@ -341,7 +352,7 @@ async function init(){
  }
  if(!events.length)events=eligibleEvents(FALLBACK_EVENTS);
  $("draw").disabled=!talks.length;
- if(!talks.length)$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";
+ if(!talks.length){$("status").hidden=false;$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";}
 }
 let drawing=false;
 $("draw").addEventListener("click",()=>{
@@ -368,9 +379,14 @@ $("draw").addEventListener("click",()=>{
  $("luckyDeclaration").textContent=r.declaration[0]+"。";
  $("rare").hidden=!r.rare;
  renderSlide(r.talk);
- $("adventArticle").textContent=r.advent[1]+" ↗";
+ $("adventArticleName").textContent=r.advent[1]+" ↗";
  $("adventArticle").href=r.advent[3];
  $("adventByline").textContent="12/"+r.advent[0]+" ｜ "+r.advent[2];
+ const adventImage=$("adventImage"),adventPhoto=ADVENT_IMAGES[r.advent[0]];
+ adventImage.hidden=true;
+ adventImage.removeAttribute("src");
+ adventImage.onerror=()=>{adventImage.hidden=true;};
+ if(adventPhoto){adventImage.src=adventPhoto;adventImage.hidden=false;}
  const current=groupEvents(events);
  const past=current.past.length?pick(current.past):null;
  const future=pickFuture(current.future);
