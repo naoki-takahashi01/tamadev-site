@@ -88,7 +88,6 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .slide-card iframe[src^="https://docs.google.com/"]{aspect-ratio:16/10}
 .slide-card .slide-open{display:block;padding:8px 14px 12px;font-size:.86rem}
 .share-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;text-align:center;margin-top:16px}
-.share-top{margin:0 0 12px}
 .share-row .share,.share-row .copy-share,.share-row #drawAgain{padding:10px 15px;min-height:44px;font-size:.86rem}
 .copy-share{min-height:44px;border:1px solid var(--green);color:var(--green);background:#fff;font-size:.86rem}
 .copy-share:hover{background:#f5f7f3}
@@ -148,14 +147,6 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <p class="caption" id="resultCaption">あなたの運勢</p>
   <h2 class="fortune" id="fortune" tabindex="-1"></h2>
   <p class="message" id="message"></p>
-  <div class="share-row share-top">
-    <a class="share" id="shareTop" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a>
-    <button type="button" class="copy-share" id="copyTop">結果リンクをコピー</button>
-  </div>
-  <p class="copy-status" id="copyStatusTop" role="status"></p>
-  <label class="copy-fallback" id="copyFallbackTop" hidden>リンクを選択してコピーしてください
-    <input type="url" id="copyInputTop" readonly aria-label="共有する結果リンク">
-  </label>
   <div class="result-grid">
     <section class="field">
       <h3>ラッキー多摩</h3>
@@ -708,11 +699,9 @@ async function init(){
 }
 let drawing=false,shareResultUrl="",lastShown=null;
 function resetCopyPanels(){
- for(const suffix of ["Top","Bottom"]){
-  $("copyStatus"+suffix).textContent="";
-  $("copyFallback"+suffix).hidden=true;
-  $("copyInput"+suffix).value="";
- }
+ $("copyStatusBottom").textContent="";
+ $("copyFallbackBottom").hidden=true;
+ $("copyInputBottom").value="";
 }
 async function copySharedResult(suffix){
  const url=shareResultUrl;
@@ -811,7 +800,6 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  resetCopyPanels();
  const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",shareResultUrl);
  $("share").href=intent.href;
- $("shareTop").href=intent.href;
  $("drawing").hidden=true;
  $("result").hidden=false;
  if(animate)$("result").classList.add("reveal");
@@ -851,7 +839,6 @@ function startDraw(){
 }
 $("draw").addEventListener("click",startDraw);
 $("drawAgain").addEventListener("click",startDraw);
-$("copyTop").addEventListener("click",()=>copySharedResult("Top"));
 $("copyBottom").addEventListener("click",()=>copySharedResult("Bottom"));
 init();
 </script>
