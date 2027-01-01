@@ -586,7 +586,7 @@ function pickFuture(events,rng=Math.random){
  return others[others.length-1];
 }
 // バージョン付きの公開データIDだけをURLに含める。任意の文字列やURLを画面に表示しない。
-const SHARE_BASE="https://tamadev.jp/omikuji/";
+const SHARE_BASE="https://omikuji.tamadev.jp/r/";
 function resultId(value){
  let hash=2166136261;
  for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}
@@ -640,9 +640,7 @@ function unpackResultToken(token){
  }catch{return null;}
 }
 function sharedUrl(r,past,future,date){
- const url=new URL(SHARE_BASE);
- url.searchParams.set("result",resultToken(r,past,future,date));
- return url.href;
+ return new URL(resultToken(r,past,future,date),SHARE_BASE).href;
 }
 function parseSharedResult(token){
  if(typeof token==="string"&&token.startsWith("v3."))token=unpackResultToken(token);

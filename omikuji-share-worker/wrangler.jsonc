@@ -3,6 +3,13 @@
   "main": "index.mjs",
   "compatibility_date": "2026-12-31",
   "workers_dev": true,
-  "routes": [{"pattern":"omikuji.tamadev.jp","custom_domain":true}],
-  "observability": {"enabled": false}
+  "routes": [
+    {
+      "pattern": "omikuji.tamadev.jp",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
 }
