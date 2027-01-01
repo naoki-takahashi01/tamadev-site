@@ -493,6 +493,8 @@ function pickCrossCommunity(rng=Math.random){
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
+ ["多摩吉","多摩で出会う人や学びが、あなたの一年を豊かにしてくれそう。"],
+ ["超大吉","新しい挑戦が、思いがけないご縁と大きな学びにつながりそう！"],
  ["大吉","思いがけない学びとの出会いがありそう。"],
  ["中吉","誰かとの会話が新しい発見につながりそう。"],
  ["吉","日々の小さな気づきを大切にしてみよう。"],
@@ -551,7 +553,7 @@ function resultId(value){
  for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}
  return (hash>>>0).toString(36);
 }
-function resultToken(r,past,future,date){
+function legacyResultToken(r,past,future,date){
  const fields=[r.community?"v2":"v1",date.replaceAll("-",""),resultId(r.fortune[0]),resultId(r.city),
   r.rare?"r":resultId(r.action[0]),resultId(r.value[0]),resultId(r.declaration[0]),
   past?past.date.replaceAll("-",""):"-",future?future.date.replaceAll("-",""):"-",
@@ -559,12 +561,52 @@ function resultToken(r,past,future,date){
  if(r.community)fields.push(r.community.id);
  return fields.join(".");
 }
+// v3は固定長のバイナリをURL-safe Base64に変換する。日付や名称はURLに直接書かない。
+// ハッシュは従来と同じため、項目の並び替えや追加で既存結果が変化しない。
+function resultToken(r,past,future,date){
+ const bytes=new Uint8Array(42),view=new DataView(bytes.buffer);
+ const hash=value=>parseInt(resultId(value),36);
+ const dateNumber=d=>d?Number(d.replaceAll("-","")):0;
+ bytes[0]=(r.rare?1:0)|(r.community?2:0);
+ view.setUint32(1,dateNumber(date));
+ view.setUint32(5,hash(r.fortune[0]));
+ view.setUint32(9,hash(r.city));
+ view.setUint32(13,r.rare?0:hash(r.action[0]));
+ view.setUint32(17,hash(r.value[0]));
+ view.setUint32(21,hash(r.declaration[0]));
+ view.setUint32(25,dateNumber(past?.date));
+ view.setUint32(29,dateNumber(future?.date));
+ bytes[33]=Number(r.advent[0]);
+ view.setUint32(34,hash(r.talk.materialUrl));
+ view.setUint32(38,r.community?hash(r.community.id):0);
+ return "v3."+btoa(String.fromCharCode(...bytes)).replaceAll("+","-").replaceAll("/","_");
+}
+function unpackResultToken(token){
+ if(!/^v3\.[A-Za-z0-9_-]{56}$/.test(token))return null;
+ try{
+  const bytes=Uint8Array.from(atob(token.slice(3).replaceAll("-","+").replaceAll("_","/")),c=>c.charCodeAt(0));
+  if(bytes.length!==42||bytes[0]>3)return null;
+  const view=new DataView(bytes.buffer),rare=!!(bytes[0]&1),hasCommunity=!!(bytes[0]&2);
+  if((rare&&view.getUint32(13)!==0)||(!hasCommunity&&view.getUint32(38)!==0))return null;
+  const number=offset=>view.getUint32(offset);
+  const hash=offset=>number(offset).toString(36);
+  const date=offset=>number(offset)?String(number(offset)).padStart(8,"0"):"-";
+  const fields=[hasCommunity?"v2":"v1",date(1),hash(5),hash(9),rare?"r":hash(13),hash(17),hash(21),date(25),date(29),bytes[33],hash(34)];
+  if(hasCommunity){
+   const matches=CROSS_COMMUNITIES.filter(c=>resultId(c.id)===hash(38));
+   if(matches.length!==1)return null;
+   fields.push(matches[0].id);
+  }
+  return fields.join(".");
+ }catch{return null;}
+}
 function sharedUrl(r,past,future,date){
  const url=new URL(SHARE_BASE);
  url.searchParams.set("result",resultToken(r,past,future,date));
  return url.href;
 }
 function parseSharedResult(token){
+ if(typeof token==="string"&&token.startsWith("v3."))token=unpackResultToken(token);
  if(typeof token!=="string"||token.length>160||!/^v[12]\.[0-9]{8}\.[a-z0-9.\-]+$/.test(token))return null;
  const p=token.split(".");
  if(p.length!==(p[0]==="v2"?12:11))return null;
@@ -631,8 +673,15 @@ function pickDifferent(items,previous,rng=Math.random){
  const alternatives=previous?items.filter(item=>item[0]!==previous[0]):items;
  return pick(alternatives.length?alternatives:items,rng);
 }
+function pickFortune(rng=Math.random){
+ // 多摩吉1%、超大吉5%、従来の5種類は残り94%を均等に配分する。
+ const roll=rng();
+ if(roll<.01)return FORTUNES[0];
+ if(roll<.06)return FORTUNES[1];
+ return FORTUNES[2+Math.min(4,Math.floor((roll-.06)/.94*5))];
+}
 function drawFortune(talks,rng=Math.random,previous=null){
- const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
+ const fortune=pickFortune(rng),city=pick(CITIES,rng),rare=rng()<0.01;
  return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
@@ -682,7 +731,7 @@ async function init(){
  const token=new URL(location.href).searchParams.get("result");
  if(token!==null){
   // 同じタブの自分の結果は、URLで開き直しても自分の結果のまま復元。
-  if(previous&&resultToken(previous.r,previous.past,previous.future,previous.date)===token){
+  if(previous&&(resultToken(previous.r,previous.past,previous.future,previous.date)===token||legacyResultToken(previous.r,previous.past,previous.future,previous.date)===token)){
    renderResult(previous.r,previous.past,previous.future,false,previous.date);
    return;
   }
