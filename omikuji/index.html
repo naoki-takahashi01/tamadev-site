@@ -532,6 +532,7 @@ function pickCrossCommunity(rng=Math.random){
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
+ ["大多摩吉","多摩から広がる学びとご縁が、大きな可能性につながる一年に！"],
  ["多摩吉","多摩で出会う人や学びが、あなたの一年を豊かにしてくれそう。"],
  ["超大吉","新しい挑戦が、思いがけないご縁と大きな学びにつながりそう！"],
  ["大吉","思いがけない学びとの出会いがありそう。"],
@@ -711,11 +712,12 @@ function pickDifferent(items,previous,rng=Math.random){
  return pick(alternatives.length?alternatives:items,rng);
 }
 function pickFortune(rng=Math.random){
- // 多摩吉1%、超大吉5%、従来の5種類は残り94%を均等に配分する。
+ // 大多摩吉・多摩吉は各1%、超大吉は5%、従来の5種類は残り93%を均等に配分する。
  const roll=rng();
  if(roll<.01)return FORTUNES[0];
- if(roll<.06)return FORTUNES[1];
- return FORTUNES[2+Math.min(4,Math.floor((roll-.06)/.94*5))];
+ if(roll<.02)return FORTUNES[1];
+ if(roll<.07)return FORTUNES[2];
+ return FORTUNES[3+Math.min(4,Math.floor((roll-.07)/.93*5))];
 }
 function drawFortune(talks,rng=Math.random,previous=null){
  const fortune=pickFortune(rng),city=pick(CITIES,rng),rare=rng()<0.01;
@@ -860,7 +862,7 @@ function clearCelebration(){
 }
 function renderFortuneCelebration(name,animate){
  clearCelebration();
- const fortune=$("fortune"),tier=name==="多摩吉"?"tama":name==="超大吉"?"super":"";
+ const fortune=$("fortune"),tier=(name==="多摩吉"||name==="大多摩吉")?"tama":name==="超大吉"?"super":"";
  fortune.dataset.tier=tier;
  if(!tier||!animate||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
  const layer=$("celebration");
