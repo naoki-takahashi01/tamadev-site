@@ -493,6 +493,8 @@ function pickCrossCommunity(rng=Math.random){
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
+ ["多摩吉","多摩で出会う人や学びが、あなたの一年を豊かにしてくれそう。"],
+ ["超大吉","新しい挑戦が、思いがけないご縁と大きな学びにつながりそう！"],
  ["大吉","思いがけない学びとの出会いがありそう。"],
  ["中吉","誰かとの会話が新しい発見につながりそう。"],
  ["吉","日々の小さな気づきを大切にしてみよう。"],
@@ -631,8 +633,15 @@ function pickDifferent(items,previous,rng=Math.random){
  const alternatives=previous?items.filter(item=>item[0]!==previous[0]):items;
  return pick(alternatives.length?alternatives:items,rng);
 }
+function pickFortune(rng=Math.random){
+ // 多摩吉1%、超大吉5%、従来の5種類は残り94%を均等に配分する。
+ const roll=rng();
+ if(roll<.01)return FORTUNES[0];
+ if(roll<.06)return FORTUNES[1];
+ return FORTUNES[2+Math.min(4,Math.floor((roll-.06)/.94*5))];
+}
 function drawFortune(talks,rng=Math.random,previous=null){
- const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
+ const fortune=pickFortune(rng),city=pick(CITIES,rng),rare=rng()<0.01;
  return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
