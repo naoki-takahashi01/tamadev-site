@@ -739,9 +739,12 @@ function pickFortune(rng=Math.random){
  if(roll<.08)return FORTUNES[3];
  return FORTUNES[4+Math.min(4,Math.floor((roll-.08)/.92*5))];
 }
+// コアスタッフ・蕎麦打ち各1%、草摘み5%、その他の12種は残り93%を均等に抽選する。
+const GRASS_ACTION=ACTIONS.find(a=>a[0]==="草摘み");
+const STANDARD_ACTIONS=ACTIONS.filter(a=>a!==GRASS_ACTION);
 function drawFortune(talks,rng=Math.random,previous=null){
  const fortune=pickFortune(rng),city=pick(CITIES,rng),actionRoll=rng(),rare=actionRoll<0.01;
- return {fortune,city,rare,action:rare?CORE:actionRoll<0.02?SOBA:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
+ return {fortune,city,rare,action:rare?CORE:actionRoll<0.02?SOBA:actionRoll<0.07?GRASS_ACTION:pick(STANDARD_ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
 let talks=[],events=[],dataUnavailable=false;
