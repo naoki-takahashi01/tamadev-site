@@ -58,7 +58,9 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .field{background:#f5f2e8;border:1px solid #e6dfcb;border-radius:12px;padding:12px;min-width:0}
 .field h3{margin:0 0 5px;color:#566753;font-size:.76rem;letter-spacing:.04em}
-.label-part{display:inline-block;white-space:nowrap}
+.label-part{display:inline-block;white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.field h3 .label-part{letter-spacing:0}
+#city{overflow-wrap:normal}
 .value{font-weight:900;font-size:1.12rem;margin:0;overflow-wrap:anywhere}
 .action-detail{font-size:.8rem;margin:4px 0 0;color:#46584a;overflow-wrap:anywhere}
 .rare{display:inline-block;font-size:.7rem;background:#8e3032;color:#fff;padding:1px 7px;border-radius:99px;margin-bottom:4px}
@@ -160,7 +162,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <p class="value" id="city"></p>
     </section>
     <section class="field">
-      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">アクション</span></h3>
+      <h3><span class="label-part">ラッキー</span><wbr><span class="label-part">多摩.devアクション</span></h3>
       <span class="rare" id="rare" hidden>超レア！</span>
       <p class="value" id="action"></p>
       <p class="action-detail" id="detail"></p>
@@ -168,12 +170,12 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   </div>
   <div class="result-grid event-grid">
     <section class="field">
-      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">バリュー</span></h3>
+      <h3><span class="label-part">ラッキー</span><wbr><span class="label-part">多摩.devバリュー</span></h3>
       <p class="value" id="luckyValue"></p>
       <p class="action-detail" id="valueDetail"></p>
     </section>
     <section class="field">
-      <h3>ラッキー<wbr><span class="label-part">多摩.dev</span><wbr><span class="label-part">宣言</span></h3>
+      <h3><span class="label-part">ラッキー</span><wbr><span class="label-part">多摩.dev宣言</span></h3>
       <p class="value" id="luckyDeclaration"></p>
     </section>
   </div>
@@ -214,6 +216,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
       <span class="advent-card-copy"><span id="crossCommunityName"></span><span id="crossCommunityArea"></span></span>
       <img id="crossCommunityImage" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" hidden>
     </a>
+    <p>この地域コミュニティを訪れると、新しい出会いや幸運が待っているかも！</p>
   </section>
   <div class="share-row">
     <a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a>
@@ -538,9 +541,17 @@ function pickFuture(events,rng=Math.random){
  if(!events.length)return null;
  const special=events.find(e=>e.id===NEW_YEAR_EVENT||e.date==="2027-01-15");
  const others=events.filter(e=>e!==special);
- if(!special)return pick(events,rng);
- if(!others.length)return special;
- return rng()<.70?special:pick(others,rng);
+ if(special&&(!others.length||rng()<.70))return special;
+ // 新年会70%を維持。残りは通常5:カワマチ2の重みで抽選する。
+ // 4イベントがある間は12.5%・12.5%・5%となる。
+ const weight=e=>e.date==="2027-03-13"?2:5;
+ const total=others.reduce((sum,e)=>sum+weight(e),0);
+ let roll=rng()*total;
+ for(const event of others){
+  roll-=weight(event);
+  if(roll<0)return event;
+ }
+ return others[others.length-1];
 }
 // バージョン付きの公開データIDだけをURLに含める。任意の文字列やURLを画面に表示しない。
 const SHARE_BASE="https://tamadev.jp/omikuji/";
@@ -624,9 +635,14 @@ function renderEvent(id,dateId,event,future=false){
  $(dateId).textContent=event?event.date.replaceAll("-","/"):(future?"現在、抽選できる未来のイベントはありません。":"");
 }
 function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
-function drawFortune(talks,rng=Math.random){
+function pickDifferent(items,previous,rng=Math.random){
+ // 直前のバリュー・宣言だけを除外し、残りは均等に抽選する。
+ const alternatives=previous?items.filter(item=>item[0]!==previous[0]):items;
+ return pick(alternatives.length?alternatives:items,rng);
+}
+function drawFortune(talks,rng=Math.random,previous=null){
  const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
- return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pick(VALUES,rng),declaration:pick(DECLARATIONS,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
+ return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pickDifferent(VALUES,previous?.value,rng),declaration:pickDifferent(DECLARATIONS,previous?.declaration,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
 let talks=[],events=[],dataUnavailable=false;
@@ -671,8 +687,14 @@ async function init(){
  if(!events.length)events=eligibleEvents(FALLBACK_EVENTS);
  $("draw").disabled=!talks.length;
  if(!talks.length){$("status").hidden=false;$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";}
+ const previous=loadResult();
  const token=new URL(location.href).searchParams.get("result");
  if(token!==null){
+  // 同じタブの自分の結果は、URLで開き直しても自分の結果のまま復元。
+  if(previous&&resultToken(previous.r,previous.past,previous.future,previous.date)===token){
+   renderResult(previous.r,previous.past,previous.future,false,previous.date);
+   return;
+  }
   const shared=parseSharedResult(token);
   if(shared){
    renderResult(shared.r,shared.past,shared.future,false,shared.date,true);
@@ -682,10 +704,9 @@ async function init(){
   $("status").textContent="共有された結果を読み込めませんでした。新しくおみくじを引いてみましょう。";
   return;
  }
- const previous=loadResult();
  if(previous)renderResult(previous.r,previous.past,previous.future,false,previous.date);
 }
-let drawing=false,shareResultUrl="";
+let drawing=false,shareResultUrl="",lastShown=null;
 function resetCopyPanels(){
  for(const suffix of ["Top","Bottom"]){
   $("copyStatus"+suffix).textContent="";
@@ -720,6 +741,16 @@ const ACTION_LABEL_PARTS={
  "雑談相談":["雑談相談"],"草摘み":["草摘み"],"ツイート実況":["ツイート","実況"],
  "感想ブログを書く":["感想ブログ","を書く"],"コアスタッフ":["コア","スタッフ"]
 };
+function renderCityLabel(city){
+ const target=$("city"),parts=cityWithRegion(city).split(" ");
+ target.replaceChildren();
+ parts.forEach((part,i)=>{
+  if(i){target.append(" ");target.append(document.createElement("wbr"));}
+  const span=document.createElement("span");
+  span.className="label-part";span.textContent=part;
+  target.append(span);
+ });
+}
 function renderActionLabel(label){
  const target=$("action");
  target.replaceChildren();
@@ -747,7 +778,7 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("resultCaption").textContent=shared?"シェアされたおみくじ（"+date.replaceAll("-","/")+"）":"あなたの運勢";
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
- $("city").textContent=cityWithRegion(r.city);
+ renderCityLabel(r.city);
  renderActionLabel(r.action[0]);
  $("detail").textContent=r.action[1];
  $("luckyValue").textContent=r.value[0];
@@ -768,6 +799,15 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  renderCrossCommunity(r.community);
  const message=shareText(r,past,future,date);
  shareResultUrl=sharedUrl(r,past,future,date);
+ lastShown=r;
+ if(!shared){
+  // 結果を直接コピーできるURLに更新する。履歴は増やさない。
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set("result",resultToken(r,past,future,date));
+   history.replaceState(history.state,"",url.href);
+  }catch{}
+ }
  resetCopyPanels();
  const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",shareResultUrl);
  $("share").href=intent.href;
@@ -798,20 +838,13 @@ function startDraw(){
  $("drawing").scrollIntoView({block:"nearest"});
  setTimeout(()=>$("drawingText").textContent="もうすぐ出るかも…？",1050);
  setTimeout(()=>{
-  const date=todayJst(),r=drawFortune(talks);
+  const date=todayJst(),r=drawFortune(talks,Math.random,lastShown);
   const current=groupEvents(events,date);
   const past=current.past.length?pick(current.past):null;
   const future=pickFuture(current.future);
-  // 共有URLから自分の抽選へ切り替える。共有結果は自分の保存済み結果に上書きしない。
-  try{
-   const url=new URL(location.href);
-   if(url.searchParams.has("result")){
-    url.searchParams.delete("result");
-    history.replaceState(history.state,"",url.href);
-    if(!dataUnavailable)$("status").hidden=true;
-    else $("status").textContent="登壇資料の一部から引けます。";
-   }
-  }catch{}
+  // 新しい自分の結果を保存する際にURLも更新する。
+  if(!dataUnavailable)$("status").hidden=true;
+  else $("status").textContent="登壇資料の一部から引けます。";
   saveResult(r,past,future,date);
   renderResult(r,past,future,true,date);
  },2050);
