@@ -74,7 +74,7 @@ def rowmap(row,values):
 fort={}
 for name,note in D['FORTUNES']:
  img=base.copy();d=ImageDraw.Draw(img)
- color=green if name in ('多摩吉','大多摩吉') else '#9d641c' if name=='超大吉' else red
+ color=green if name in ('多摩吉','大多摩吉','超多摩吉') else '#9d641c' if name=='超大吉' else red
  text(d,(620,52),'今年の運勢',20,green)
  text(d,(738,104),name,76,color,serif,anchor='mm',width=236)
  d.line((862,48,862,151),fill=gold,width=2)
@@ -98,7 +98,7 @@ data={
  'pngEnd':b64(chunk(b'IEND',b''))
 }
 # Ensure all keys in each bank are unique and rendered.
-assert len(data['city'])==30 and len(data['fortune'])==8 and len(data['community'])==25 and len(data['action'])==15
+assert len(data['city'])==30 and len(data['fortune'])==9 and len(data['community'])==25 and len(data['action'])==15
 (ROOT/'cards.generated.mjs').write_text('export const CARDS='+json.dumps(data,ensure_ascii=False,separators=(',',':'))+';\n')
 def make(keys,name):
  entries=[data[k][v]['strip'] for k,v in keys]+[data['footer']]

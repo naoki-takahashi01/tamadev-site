@@ -65,7 +65,20 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 .fortune.special-pop{animation:fortune-special-pop .9s cubic-bezier(.2,.8,.3,1) both}
 @keyframes fortune-special-pop{0%{opacity:0;transform:scale(.55)}44%{opacity:1;transform:scale(1.12)}72%{transform:scale(.98)}100%{opacity:1;transform:scale(1)}}
 @keyframes celebration-confetti{0%{opacity:0;transform:translate3d(0,0,0) rotate(0)}12%{opacity:1}42%{opacity:1;transform:translate3d(var(--mid),var(--rise),0) rotate(var(--half-turn))}76%{opacity:.92}100%{opacity:0;transform:translate3d(var(--end),100px,0) rotate(var(--turn))}}
-@media(prefers-reduced-motion:reduce){.celebration{display:none!important}.fortune.special-pop{animation:none!important}}
+
+/* 多摩吉3種の最高演出。画面を遮らない緑・金の紙吹雪と、運勢を囲むほのかな光。 */
+.grand-celebration{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1000}
+.grand-flake{position:absolute;top:-24px;left:var(--x);width:var(--size);height:calc(var(--size)*1.65);border-radius:2px;background:var(--color);opacity:0;animation:grand-fall var(--duration) cubic-bezier(.2,.45,.7,1) var(--delay) both}
+.grand-flake:nth-child(5n){border-radius:0;height:var(--size);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.celebration.tama-grand::before,.celebration.tama-grand::after{content:"";position:absolute;left:50%;top:46%;width:min(86%,360px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none}
+.celebration.tama-grand::before{background:radial-gradient(circle,#ffd97e55 0%,#efc36b33 36%,#f8eed600 70%);animation:tama-halo 2.4s ease-out both}
+.celebration.tama-grand::after{border:2px solid #d6ac55;box-shadow:0 0 12px #efc36b8a,inset 0 0 12px #efc36b8a;animation:tama-ring 1.8s ease-out .15s both}
+.fortune.grand-pop{animation:tama-fortune-pop 1.65s cubic-bezier(.2,.8,.3,1) both}
+@keyframes grand-fall{0%{opacity:0;transform:translate3d(0,-24px,0) rotate(0)}8%{opacity:1}72%{opacity:.96}100%{opacity:0;transform:translate3d(var(--drift),calc(100dvh + 48px),0) rotate(var(--turn))}}
+@keyframes tama-halo{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}32%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@keyframes tama-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}26%{opacity:.72}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+@keyframes tama-fortune-pop{0%{opacity:0;transform:scale(.65);text-shadow:0 0 0 transparent}35%{opacity:1;transform:scale(1.06);text-shadow:0 0 20px #efc36b,0 2px 0 #f4d792}65%{transform:scale(.99);text-shadow:0 0 9px #efc36b77}100%{transform:scale(1);opacity:1;text-shadow:0 1px 0 #e1cc91}}
+@media(prefers-reduced-motion:reduce){.celebration,.grand-celebration{display:none!important}.fortune.special-pop,.fortune.grand-pop{animation:none!important}}
 
 .message{text-align:center;color:var(--green);font-weight:700;margin:0 0 17px}
 .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -239,6 +252,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
 </main>
+<div id="grandCelebration" class="grand-celebration" aria-hidden="true" hidden></div>
 <script>
 "use strict";
 const CITIES=["八王子市","立川市","武蔵野市","三鷹市","青梅市","府中市","昭島市","調布市","町田市","小金井市","小平市","日野市","東村山市","国分寺市","国立市","福生市","狛江市","東大和市","清瀬市","東久留米市","武蔵村山市","多摩市","稲城市","羽村市","あきる野市","西東京市","瑞穂町","日の出町","檜原村","奥多摩町"];
@@ -534,6 +548,7 @@ function pickCrossCommunity(rng=Math.random){
  return pick(CROSS_NORMAL,rng);
 }
 const FORTUNES=[
+ ["超多摩吉","多摩から大きく広がる学びとご縁。あなたの一歩が、誰かの幸運にもつながる一年に！"],
  ["大多摩吉","多摩から広がる学びとご縁が、大きな可能性につながる一年に！"],
  ["多摩吉","多摩で出会う人や学びが、あなたの一年を豊かにしてくれそう。"],
  ["超大吉","新しい挑戦が、思いがけないご縁と大きな学びにつながりそう！"],
@@ -716,12 +731,13 @@ function pickDifferent(items,previous,rng=Math.random){
  return pick(alternatives.length?alternatives:items,rng);
 }
 function pickFortune(rng=Math.random){
- // 大多摩吉・多摩吉は各1%、超大吉は5%、従来の5種類は残り93%を均等に配分する。
+ // 超多摩吉・大多摩吉・多摩吉は各1%、超大吉は5%、通常5種類は残り92%を均等に配分する。
  const roll=rng();
  if(roll<.01)return FORTUNES[0];
  if(roll<.02)return FORTUNES[1];
- if(roll<.07)return FORTUNES[2];
- return FORTUNES[3+Math.min(4,Math.floor((roll-.07)/.93*5))];
+ if(roll<.03)return FORTUNES[2];
+ if(roll<.08)return FORTUNES[3];
+ return FORTUNES[4+Math.min(4,Math.floor((roll-.08)/.92*5))];
 }
 function drawFortune(talks,rng=Math.random,previous=null){
  const fortune=pickFortune(rng),city=pick(CITIES,rng),actionRoll=rng(),rare=actionRoll<0.01;
@@ -862,17 +878,19 @@ function clearCelebration(){
  const layer=$("celebration");
  layer.hidden=true;
  layer.replaceChildren();
- $("fortune").classList.remove("special-pop");
+ layer.classList.remove("tama-grand");
+ const grand=$("grandCelebration");grand.hidden=true;grand.replaceChildren();
+ $("fortune").classList.remove("special-pop","grand-pop");
 }
 function renderFortuneCelebration(name,animate){
  clearCelebration();
- const fortune=$("fortune"),tier=(name==="多摩吉"||name==="大多摩吉")?"tama":name==="超大吉"?"super":"";
+ const fortune=$("fortune"),tier=["多摩吉","大多摩吉","超多摩吉"].includes(name)?"tama":name==="超大吉"?"super":"";
  fortune.dataset.tier=tier;
  if(!tier||!animate||(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
  const layer=$("celebration");
  const palette=tier==="tama"?["#214d40","#39745b","#b78536","#efc36b","#dddfb0"]:["#a97425","#d8a544","#f1c969","#f9dfa0","#c78b30"];
  // 乱数を使わず、演出が抽選確率や結果に影響しないようにする。
- const count=tier==="tama"?40:30;
+ const count=tier==="tama"?64:30;
  for(let i=0;i<count;i++){
   const piece=document.createElement("span"),side=i%2?1:-1,j=Math.floor(i/2);
   piece.className="celebration-piece";
@@ -892,8 +910,24 @@ function renderFortuneCelebration(name,animate){
   layer.append(piece);
  }
  layer.hidden=false;
- fortune.classList.add("special-pop");
- celebrationTimer=setTimeout(clearCelebration,2000);
+ if(tier==="tama"){
+  layer.classList.add("tama-grand");fortune.classList.add("grand-pop");
+  const grand=$("grandCelebration");
+  // 固定オーバーレイは画面の操作を奪わず、実際に引いた時だけ一度再生する。
+  for(let i=0;i<76;i++){
+   const p=document.createElement("span");p.className="grand-flake";
+   const vars={
+    "--x":((i*53+7)%100)+"%","--size":(5+i%6)+"px","--color":palette[(i*3)%palette.length],
+    "--drift":((i%2?1:-1)*(20+i%9*13))+"px","--turn":((i%2?1:-1)*(300+i%7*80))+"deg",
+    "--delay":(i%13*56)+"ms","--duration":(1900+i%6*155)+"ms"
+   };
+   for(const [k,v] of Object.entries(vars))p.style.setProperty(k,v);
+   grand.append(p);
+  }
+  grand.hidden=false;celebrationTimer=setTimeout(clearCelebration,3500);
+ }else{
+  fortune.classList.add("special-pop");celebrationTimer=setTimeout(clearCelebration,2000);
+ }
 }
 
 function renderResult(r,past,future,animate,date=todayJst(),shared=false){
