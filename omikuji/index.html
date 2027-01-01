@@ -730,14 +730,15 @@ function pickDifferent(items,previous,rng=Math.random){
  const alternatives=previous?items.filter(item=>item[0]!==previous[0]):items;
  return pick(alternatives.length?alternatives:items,rng);
 }
+// 運勢の出現率（合計100%）。多摩吉3種類の希少度に段階をつける。
+const FORTUNE_WEIGHTS={"超多摩吉":1,"大多摩吉":2,"多摩吉":3,"超大吉":5,"大吉":20,"中吉":20,"吉":18,"小吉":15,"末吉":16};
 function pickFortune(rng=Math.random){
- // 超多摩吉・大多摩吉・多摩吉は各1%、超大吉は5%、通常5種類は残り92%を均等に配分する。
- const roll=rng();
- if(roll<.01)return FORTUNES[0];
- if(roll<.02)return FORTUNES[1];
- if(roll<.03)return FORTUNES[2];
- if(roll<.08)return FORTUNES[3];
- return FORTUNES[4+Math.min(4,Math.floor((roll-.08)/.92*5))];
+ let roll=rng()*100;
+ for(const fortune of FORTUNES){
+  roll-=FORTUNE_WEIGHTS[fortune[0]];
+  if(roll<0)return fortune;
+ }
+ return FORTUNES.at(-1);
 }
 // コアスタッフ・蕎麦打ち各1%、草摘み5%、その他の12種は残り93%を均等に抽選する。
 const GRASS_ACTION=ACTIONS.find(a=>a[0]==="草摘み");
