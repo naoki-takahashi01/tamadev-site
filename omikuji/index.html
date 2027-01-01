@@ -76,6 +76,10 @@ button:focus-visible,.share:focus-visible,a:focus-visible{outline:3px solid #d79
 #adventArticleName{display:block;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
 #adventByline{display:block;margin-top:6px;font-size:.8rem;font-weight:400;color:#516153}
 .advent-image{flex:0 0 35%;width:35%;max-width:180px;aspect-ratio:1.91/1;object-fit:contain;border-radius:5px;background:#f5f2e8}
+/* クロスコミュニティも記事カードと統一。ロゴがない団体は文字のみ。 */
+#crossCommunityName{display:block;text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+#crossCommunityArea{display:block;margin-top:6px;font-size:.8rem;font-weight:400;color:#516153}
+#crossCommunityImage{flex:0 0 28%;width:28%;max-width:112px;aspect-ratio:1/1;object-fit:contain;border-radius:5px;background:#f5f2e8}
 .slide-card{margin-top:10px;padding:0;overflow:hidden}
 .slide-card .slide-info{padding:14px}
 .slide-card iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#f5f2e8}
@@ -187,6 +191,13 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
     <div id="slidePreview" hidden></div>
     <a class="slide-open" id="slideOpen" target="_blank" rel="noopener noreferrer">登壇資料を別タブで開く ↗</a>
   </section>
+  <section class="item advent-card" id="crossCommunityCard" hidden>
+    <h3>ラッキークロスコミュニティ</h3>
+    <a id="crossCommunity" class="advent-card-link" target="_blank" rel="noopener noreferrer">
+      <span class="advent-card-copy"><span id="crossRare" class="rare" hidden>レア！</span><span id="crossCommunityName"></span><span id="crossCommunityArea"></span></span>
+      <img id="crossCommunityImage" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" hidden>
+    </a>
+  </section>
   <div class="share-row"><a class="share" id="share" target="_blank" rel="noopener noreferrer">𝕏 で結果をシェア</a><button type="button" id="drawAgain">もう一度引く</button></div>
 </section>
 <footer>多摩のどこかで、またお会いしましょう。<br><a href="/events/">多摩.devの開催情報・開催記録</a></footer>
@@ -260,6 +271,179 @@ const DECLARATIONS=[
 const ADVENT_ARTICLES=[[1,"多摩.dev で多摩川を味わうことになった（みんなで）","スティーブ","https://yagamo-style.com/2026/tamadev-advent-2026/"],[2,"登壇のハードルは、高さより広さ","幡ヶ谷亭直吉","https://hiliteeternal.hatenablog.com/entry/2026/12/02/000707"],[3,"なんとなくの週次定例をやめて毎日話そう","Koki Ogai","https://zenn.dev/genda_jp/articles/2026-12-03-daily-talk"],[4,"多摩の最果て、丹波山のすすめ","かはぴぴ","https://note.com/kahapipi/n/n983e406f9230"],[5,"多摩.devの開催地を三多摩で整理してみた","幡ヶ谷亭直吉","https://hiliteeternal.hatenablog.com/entry/2026/12/05/083538"],[6,"成人式の日、南大沢の駅は遠かった","小泉岳人","https://note.com/rich_hyssop406/n/n86329ef0caae"],[7,"たまもく回顧","kazto","https://blog.kazto.dev/posts/2026-12-07-look-back-on-tamamoku"],[8,"ごはんだ！ごはんを食べよう！","kikurine","https://kikurine.surge.sh/1796640883744/"],[9,"世田谷もかつて多摩だった話","福井桂太","https://note.com/keitafukui/n/n2fda0e622bcd"],[10,"2歳児と年120回お出かけしてたどり着いた装備一覧","Koki Ogai","https://site.oddgai.workers.dev/blog/2026-12-10-outing-goods/"],[11,"地域コミュニティの良さを若手エンジニア（仮想）と語り合ってみた","モブエンジニア","https://note.com/mob_engineer/n/n4de95272530b"],[13,"多摩.devの魅力はなんぼあっても良いですからね","西から来た馬ヅラの男","https://note.com/beppu01/n/ne68a8de399f5"],[14,"地域コミュニティってなんだっけ？ ── TechTAMA 2026 Conference キーノートのエッセンシャル版","こうの","https://note.com/hk_it7/n/nc9de6cfab172"],[15,"徒歩圏内に技術コミュニティがある幸せ（TechTAMA 2026 Conference参加レポート）","sugiwe","https://sugiwe.hatenablog.jp/entry/tech-tama-2026"],[16,"多摩地域の美味しい店","どうちん","https://note.com/yuta3050/n/n200a570494d0"],[17,"八王子にあるサウナで出会えた「心から推しているアウフギーサー」から学んだこと","Yuya N","https://note.com/yuya_n0115/n/n6c33afc8daf1"],[18,"多摩.devに参加してきた、そして中野.devを開いた一年","ryugen04","https://ryugen04.hatenablog.com/entry/2026/12/25/130101"],[19,"多摩.devと多摩川.dev、そしてコミュニティ運営について","Wonder || かわうら","https://iwonder.hatenablog.jp/entry/2026/12/19/035327"],[20,"多摩のおすすめの山を紹介します #tamadev","daichi","https://da1chi.hatenablog.jp/entry/2026/12/20/001103"],[21,"多摩川の下流域から中流域で焚き火ができるところ。","Kaitou","https://kaitou.hatenadiary.com/entry/%E5%A4%9A%E6%91%A9%E5%B7%9D%E3%81%AE%E4%B8%8B%E6%B5%81%E5%9F%9F%E3%81%8B%E3%82%89%E4%B8%AD%E6%B5%81%E5%9F%9F%E3%81%A7%E7%84%9A%E3%81%8D%E7%81%AB%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%A8%E3%81%93%E3%82%8D"],[22,"即レスする技術","かはぴぴ","https://note.com/kahapipi/n/nb45409303931"],[23,"国土数値情報から多摩地区の地図をReactで描く（mapshaper + visx）","武蔵下町情報舎","https://zenn.dev/shitamachi_it/articles/tama-map-mapshaper-visx"],[24,"育児は仕事の役に立つ","Koki Ogai","https://site.oddgai.workers.dev/blog/2026-12-24-outing-learning/"],[25,"多摩に勉強会があるということが自由だ","がら","https://garagara21kt.hatenablog.com/entry/2026/12/25/235733"],[26,"TechTAMA 2026でアイドルマスター ミリオンライブ！とエンジニアリングの交差を発表しての後記（ただし怪文書）","nikkie","https://nikkie-ftnext.hatenablog.com/entry/thank-you-techtama26conf-leading-roles-experience-like-her"],[28,"TechTAMA 2026 Conference / 多摩.dev #6 参加レポート","おーはし","https://me93o84.hatenablog.com/entry/2026/12/28/234000"],[29,"彼らが最初「正本」を禁止したとき","log5","https://log5.jp/blog/first-they-came-for-the-delve/"],[30,"帽子を被るということ","daitasu","https://blog.daitasu.work/entry/2026/12/30/080000"],[31,"広大なコミュニティの海のなかで。多摩.devの1年","髙橋直規（幡ヶ谷亭直吉）","https://hiliteeternal.hatenablog.com/entry/2026/12/31/100247"]];
 // 各公開記事のOGP画像、一部はAdventarの記事カードで照合した画像URL。
 const ADVENT_IMAGES={"1":"https://yagamo-style.com/images/open_graph_logo.png","2":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035347104351/1796371395","3":"https://res.cloudinary.com/zenn/image/upload/s--R9Z21UiR--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2581%25AA%25E3%2582%2593%25E3%2581%25A8%25E3%2581%25AA%25E3%2581%258F%25E3%2581%25AE%25E9%2580%25B1%25E6%25AC%25A1%25E5%25AE%259A%25E4%25BE%258B%25E3%2582%2592%25E3%2582%2584%25E3%2582%2581%25E3%2581%25A6%25E6%25AF%258E%25E6%2597%25A5%25E8%25A9%25B1%25E3%2581%259D%25E3%2581%2586%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:oddgai%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNiM2M1MjhkNjguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GENDA%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzRhYWNkNTY0NDEuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE","4":"https://assets.st-note.com/production/uploads/images/343364202/rectangle_large_type_2_a0f7b9e614e564951a134da6acf4e0ee.png?fit=bounds&quality=85&width=1280","5":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035348420935/1796427338","6":"https://assets.st-note.com/production/uploads/images/345690722/rectangle_large_type_2_17fb709c36161bcfd126ec99a16eaffc.png?fit=bounds&quality=85&width=1280","7":"https://assets.blog.kazto.dev/images/ogp-large.png","8":"https://kikurine.surge.sh/1796640883744/ogp.jpg","9":"https://assets.st-note.com/production/uploads/images/343884474/rectangle_large_type_2_029a76f1c791e2a09ab8c9dfe4ba50a4.jpeg?fit=bounds&quality=85&width=1280","10":"https://site.oddgai.workers.dev/og/blog/2026-12-10-outing-goods.png","11":"https://assets.st-note.com/production/uploads/images/347731980/rectangle_large_type_2_a1b213b15f5fe36ba139b304bbd23e8b.png?fit=bounds&quality=85&width=1280","13":"https://assets.st-note.com/production/uploads/images/348773520/rectangle_large_type_2_f79dfcb816ceb1f3f43ac40b505dd3f5.png?fit=bounds&quality=85&width=1280","14":"https://assets.st-note.com/production/uploads/images/349029759/rectangle_large_type_2_d3846349e331844fb2b89cecd9ed1071.png?fit=bounds&quality=85&width=1280","15":"https://ogimage.blog.st-hatena.com/6801883189080924956/14729835035354455225/1797292418","16":"https://assets.st-note.com/production/uploads/images/350695592/rectangle_large_type_2_60572f60278721a6e8fa381fb8e8724c.jpeg?fit=bounds&quality=85&width=1280","17":"https://assets.st-note.com/production/uploads/images/351219536/rectangle_large_type_2_90d690e52b1108f9627a35a777cc5547.jpeg?fit=bounds&quality=85&width=1280","18":"https://ogimage.blog.st-hatena.com/6802888565248663471/14729835035360275141/1798171261","19":"https://ogimage.blog.st-hatena.com/26006613432797457/14729835035357105172/1797620239","20":"https://cdn.image.st-hatena.com/image/scale/48ebc92c38a7ff566c701112b08308037c291b66/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fd%2Fda1chi24%2F20261219%2F20261219235506.jpg","21":"https://ogimage.blog.st-hatena.com/17179246901311203112/14729835035356499675/1797778815","22":"https://assets.st-note.com/production/uploads/images/351982431/rectangle_large_type_2_7037596c91387795e6473c2ffc630783.jpeg?fit=bounds&quality=85&width=1280","23":"https://res.cloudinary.com/zenn/image/upload/s--l3APd8T5--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E5%259B%25BD%25E5%259C%259F%25E6%2595%25B0%25E5%2580%25A4%25E6%2583%2585%25E5%25A0%25B1%25E3%2581%258B%25E3%2582%2589%25E5%25A4%259A%25E6%2591%25A9%25E5%259C%25B0%25E5%258C%25BA%25E3%2581%25AE%25E5%259C%25B0%25E5%259B%25B3%25E3%2582%2592React%25E3%2581%25A7%25E6%258F%258F%25E3%2581%258F%25EF%25BC%2588mapshaper%2520%252B%2520visx%25EF%25BC%2589%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E6%25AD%25A6%25E8%2594%25B5%25E4%25B8%258B%25E7%2594%25BA%25E6%2583%2585%25E5%25A0%25B1%25E8%2588%258E%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSndpUmFSSmZoZ2FvcjZLTmNpMElSckgxVzBMdUV1bjZ3MThSbTFlU0xtYmllOFh3ND1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE","24":"https://site.oddgai.workers.dev/og/blog/2026-12-24-outing-learning.png","25":"https://cdn.image.st-hatena.com/image/scale/2e839dd0214c3e71496f183d725d19d1251b2faa/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fg%2Fgaragara21kt%2F20261225%2F20261225231141.jpg","26":"https://ogimage.blog.st-hatena.com/8599973812319890363/14729835035360548225/1798206880","28":"https://cdn.image.st-hatena.com/image/scale/c1e1c658e7a6d60226e49d4859e68227dc7819fc/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fm%2Fme93o84%2F20261228%2F20261228202647.jpg","29":"https://log5.jp/assets/blog/c8e59249e96fa536503b.jpg","30":"https://cdn.image.st-hatena.com/image/scale/f3dcb8384f32a7f1473b835cee1e3fbe51197c5a/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fd%2Fdaitasu%2F20261229%2F20261229211801.png","31":"https://ogimage.blog.st-hatena.com/6802418398306546561/14729835035363279054/1798678967"};
+// コミュニティ公式のconnpassグループ・公開OGP画像。画像なしの場合は文字カード。
+// 王子ゆるもく会は赤羽と同じグループ上の独立企画のため、初回公式イベントへリンク。
+const CROSS_COMMUNITIES=[
+ {
+  "id": "toukatsu",
+  "name": "東葛.dev",
+  "area": "千葉・東葛地区",
+  "url": "https://toukatsu.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/d7/a6/d7a6f83ac6e855c71f8cf35f61521c52.png"
+ },
+ {
+  "id": "saikyo",
+  "name": "埼京.dev",
+  "area": "埼京線沿線",
+  "url": "https://sai-kyo.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/83/96/83968ec614ea303ba32f1cb2eeb64b93.png"
+ },
+ {
+  "id": "kitaku",
+  "name": "きたく.dev",
+  "area": "東京・北区",
+  "url": "https://kitaku.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/58/12/5812a50e706bb6c2c71f8d3ef6394ac6.png"
+ },
+ {
+  "id": "tachikawa",
+  "name": "Tachikawa.any",
+  "area": "東京・立川周辺",
+  "url": "https://tachikawaany.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/da/7a/da7a5bd4d35d9dc23fbe7850ddd8b995.png"
+ },
+ {
+  "id": "tamagawa",
+  "name": "Tamagawa.dev",
+  "area": "多摩川沿い",
+  "url": "https://mokumokutamagawa.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/11/3e/113e056f7f888c18b6df2d46c79e8ad7.png"
+ },
+ {
+  "id": "nerima",
+  "name": "練馬.any",
+  "area": "東京・練馬",
+  "url": "https://narima-waiwai.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/d7/72/d772a558b8a13d795b1283db765d7269.png"
+ },
+ {
+  "id": "nakano",
+  "name": "中野.dev",
+  "area": "東京・中野",
+  "url": "https://nakano-dev.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/61/11/611172901aa017a0a0172ecb0221abe2.png"
+ },
+ {
+  "id": "yokohama",
+  "name": "横浜北部ソフトウェアエンジニアの集い",
+  "area": "神奈川・横浜北部",
+  "url": "https://yokohama-north.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/07/5e/075e2c060df88ebd599212be92d6d4c6.png"
+ },
+ {
+  "id": "jiyugaoka",
+  "name": "自由が丘.any",
+  "area": "東京・自由が丘",
+  "url": "https://jiyugaoka-any.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/55/01/55011736cfda1f299edc91d12f50d66a.png"
+ },
+ {
+  "id": "futako",
+  "name": "フタコ.dev",
+  "area": "二子玉川周辺",
+  "url": "https://futako-dev.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/af/37/af37959ca7bbe4d0d7c56375a5c90083.png"
+ },
+ {
+  "id": "komae",
+  "name": "狛江IT部",
+  "area": "東京・狛江周辺",
+  "url": "https://komae-it.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/0c/87/0c8769531dbebd21c59b071d75f87543.png"
+ },
+ {
+  "id": "saitama",
+  "name": "Tech Saitama（盆栽.dev）",
+  "area": "埼玉",
+  "url": "https://bonsai-dev.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/4c/a3/4ca3c6f47ff070da37c0cd61ba6b74f7.png"
+ },
+ {
+  "id": "funabashi",
+  "name": "Funabashi.dev",
+  "area": "千葉・船橋",
+  "url": "https://funabashidev.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/52/26/522608a50db4262d34d2f9492cbc6b05.png"
+ },
+ {
+  "id": "musashino",
+  "name": "武蔵野線.dev",
+  "area": "武蔵野線沿線",
+  "url": "https://musashino-line.connpass.com/",
+  "rare": true,
+  "image": "https://media.connpass.com/thumbs/9d/c4/9dc4e889dfdb5983e4f6e45f9a599650.png"
+ },
+ {
+  "id": "kichijoji",
+  "name": "吉祥寺.pm",
+  "area": "東京・吉祥寺",
+  "url": "https://kichijojipm.connpass.com/",
+  "rare": true,
+  "image": "https://media.connpass.com/thumbs/e1/c5/e1c5288af7273571f9ab494600d579f7.png"
+ },
+ {
+  "id": "akabane",
+  "name": "赤羽ゆるもく会",
+  "area": "東京・赤羽",
+  "url": "https://akabane-yurumoku.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/80/c4/80c4fb843c2dad3b9f0de8ace07eba8a.png"
+ },
+ {
+  "id": "oji",
+  "name": "王子ゆるもく会",
+  "area": "東京・王子",
+  "url": "https://akabane-yurumoku.connpass.com/event/413890/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/9c/65/9c65caa9aaedc8fed0d20bb944038063.png"
+ },
+ {
+  "id": "shonan",
+  "name": "湘南.dev",
+  "area": "神奈川・湘南",
+  "url": "https://shonandev.connpass.com/",
+  "rare": false,
+  "image": "https://media.connpass.com/thumbs/b5/f8/b5f800aaa2ef8f00368e05d26315897c.png"
+ },
+ {
+  "id": "sugamo",
+  "name": "Sugamo.なんか",
+  "area": "東京・巣鴨周辺",
+  "url": "https://sugamo-nanka.connpass.com/",
+  "rare": false
+ },
+ {
+  "id": "chigasaki",
+  "name": "Chigasaki.dev",
+  "area": "神奈川・茅ヶ崎",
+  "url": "https://chigasakidev.connpass.com/",
+  "rare": true,
+  "unannounced": true
+ }
+];
+const CROSS_RARE=CROSS_COMMUNITIES.filter(c=>c.rare&&!c.unannounced);
+const CROSS_UNANNOUNCED=CROSS_COMMUNITIES.filter(c=>c.unannounced);
+const CROSS_NORMAL=CROSS_COMMUNITIES.filter(c=>!c.rare);
+function pickCrossCommunity(rng=Math.random){
+ const roll=rng();
+ if(roll<.01)return CROSS_UNANNOUNCED[0];
+ if(roll<.03)return CROSS_RARE[0];
+ if(roll<.05)return CROSS_RARE[1];
+ return pick(CROSS_NORMAL,rng);
+}
 const FORTUNES=[
  ["大吉","思いがけない学びとの出会いがありそう。"],
  ["中吉","誰かとの会話が新しい発見につながりそう。"],
@@ -312,10 +496,12 @@ function resultId(value){
  return (hash>>>0).toString(36);
 }
 function resultToken(r,past,future,date){
- return ["v1",date.replaceAll("-",""),resultId(r.fortune[0]),resultId(r.city),
+ const fields=[r.community?"v2":"v1",date.replaceAll("-",""),resultId(r.fortune[0]),resultId(r.city),
   r.rare?"r":resultId(r.action[0]),resultId(r.value[0]),resultId(r.declaration[0]),
   past?past.date.replaceAll("-",""):"-",future?future.date.replaceAll("-",""):"-",
-  r.advent[0],resultId(r.talk.materialUrl)].join(".");
+  r.advent[0],resultId(r.talk.materialUrl)];
+ if(r.community)fields.push(r.community.id);
+ return fields.join(".");
 }
 function sharedUrl(r,past,future,date){
  const url=new URL(SHARE_BASE);
@@ -323,9 +509,11 @@ function sharedUrl(r,past,future,date){
  return url.href;
 }
 function parseSharedResult(token){
- if(typeof token!=="string"||token.length>140||!/^v1\.[0-9]{8}\.[a-z0-9.\-]+$/.test(token))return null;
+ if(typeof token!=="string"||token.length>160||!/^v[12]\.[0-9]{8}\.[a-z0-9.\-]+$/.test(token))return null;
  const p=token.split(".");
- if(p.length!==11)return null;
+ if(p.length!==(p[0]==="v2"?12:11))return null;
+ const community=p[0]==="v2"?CROSS_COMMUNITIES.find(c=>c.id===p[11]):null;
+ if(p[0]==="v2"&&!community)return null;
  const date=p[1].replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3");
  const time=new Date(date+"T00:00:00Z");
  if(!Number.isFinite(time.valueOf())||time.toISOString().slice(0,10)!==date)return null;
@@ -339,7 +527,7 @@ function parseSharedResult(token){
  const talk=find(talks,p[10],x=>x.materialUrl);
  if(!fortune||!city||!action||!value||!declaration||!advent||!talk||talk.eventDate>=date)return null;
  if((p[7]!=="-"&&(!past||past.date>=date))||(p[8]!=="-"&&(!future||future.date<date)))return null;
- return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future,date};
+ return {r:{fortune,city,rare,action,talk,value,declaration,advent,community},past,future,date};
 }
 function shareText(r,past,future,date=todayJst()){
  const lines=[
@@ -372,7 +560,7 @@ function renderEvent(id,dateId,event,future=false){
 function pick(a,rng=Math.random){return a[Math.floor(rng()*a.length)];}
 function drawFortune(talks,rng=Math.random){
  const fortune=pick(FORTUNES,rng),city=pick(CITIES,rng),rare=rng()<0.01;
- return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pick(VALUES,rng),declaration:pick(DECLARATIONS,rng),advent:pick(ADVENT_ARTICLES,rng)};
+ return {fortune,city,rare,action:rare?CORE:pick(ACTIONS,rng),talk:pick(talks,rng),value:pick(VALUES,rng),declaration:pick(DECLARATIONS,rng),advent:pick(ADVENT_ARTICLES,rng),community:pickCrossCommunity(rng)};
 }
 const $=id=>document.getElementById(id);
 let talks=[],events=[],dataUnavailable=false;
@@ -389,12 +577,14 @@ function loadResult(){
   const rare=s.rare===true,action=rare?CORE:ACTIONS.find(x=>x[0]===s.action?.[0]);
   const value=VALUES.find(x=>x[0]===s.value?.[0]),declaration=DECLARATIONS.find(x=>x[0]===s.declaration?.[0]);
   const advent=ADVENT_ARTICLES.find(x=>x[3]===s.advent?.[3]);
+  const community=s.community==null?null:CROSS_COMMUNITIES.find(c=>c.id===s.community.id);
+  if(s.community!=null&&!community)return null;
   const talk=talks.find(x=>x.materialUrl===s.talk?.materialUrl)||(dataUnavailable?eligible([s.talk])[0]:null);
   if(!fortune||!city||!action||!value||!declaration||!advent||!talk)return null;
   const findEvent=e=>e?(events.find(x=>x.url===e.url)||(dataUnavailable?eligibleEvents([e])[0]:null)):null;
   const past=findEvent(saved.past),future=findEvent(saved.future);
   if((saved.past&&(!past||past.date>=saved.date))||(saved.future&&(!future||future.date<saved.date)))return null;
-  return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future,date:saved.date};
+  return {r:{fortune,city,rare,action,talk,value,declaration,advent,community},past,future,date:saved.date};
  }catch{return null;}
 }
 async function init(){
@@ -430,6 +620,20 @@ async function init(){
  if(previous)renderResult(previous.r,previous.past,previous.future,false,previous.date);
 }
 let drawing=false;
+function renderCrossCommunity(community){
+ const card=$("crossCommunityCard"),img=$("crossCommunityImage");
+ card.hidden=!community;
+ img.hidden=true;
+ img.removeAttribute("src");
+ img.onerror=()=>{img.hidden=true;};
+ if(!community)return;
+ $("crossCommunity").href=community.url;
+ $("crossCommunityName").textContent=community.name+" ↗";
+ $("crossCommunityArea").textContent=community.area;
+ $("crossRare").hidden=!community.rare;
+ $("crossRare").textContent=community.unannounced?"超レア！":"レア！";
+ if(community.image){img.src=community.image;img.hidden=false;}
+}
 function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  $("resultCaption").textContent=shared?"シェアされたおみくじ（"+date.replaceAll("-","/")+"）":"あなたの運勢";
  $("fortune").textContent=r.fortune[0];
@@ -452,6 +656,7 @@ function renderResult(r,past,future,animate,date=todayJst(),shared=false){
  if(adventPhoto){adventImage.src=adventPhoto;adventImage.hidden=false;}
  renderEvent("pastEvent","pastDate",past);
  renderEvent("futureEvent","futureDate",future,true);
+ renderCrossCommunity(r.community);
  const message=shareText(r,past,future,date);
  const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",sharedUrl(r,past,future,date));
  $("share").href=intent.href;
