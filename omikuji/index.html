@@ -130,7 +130,7 @@ footer{text-align:center;color:#54665a;font-size:.78rem;padding:18px 0 0}
   <small>どんなご縁が待っているかな？</small>
 </section>
 <section class="result" id="result" hidden aria-label="おみくじの結果">
-  <p class="caption">あなたの運勢</p>
+  <p class="caption" id="resultCaption">あなたの運勢</p>
   <h2 class="fortune" id="fortune" tabindex="-1"></h2>
   <p class="message" id="message"></p>
   <div class="result-grid">
@@ -304,25 +304,56 @@ function pickFuture(events,rng=Math.random){
  if(!others.length)return special;
  return rng()<.70?special:pick(others,rng);
 }
-function shareText(r,past,future){
- const title=s=>Array.from(s||"");
- const year=todayJst().slice(0,4);
- const eventName=e=>e?.name.replace(/^多摩\.dev\s+(?=#)/,"");
- const caps=[title(r.talk.title),title(eventName(past)||"開催記録"),title(eventName(future)||"開催予定を確認"),title(r.advent[1])];
- const limits=[35,28,28,32];
- function clip(v,i){return v.length>limits[i]?v.slice(0,limits[i]).join("")+"…":v.join("");}
- function render(){
-  return "🎍 多摩.devおみくじ"+year+"："+r.fortune[0]+"！\nラッキー多摩："+cityWithRegion(r.city)+"\nアクション："+r.action[0]+(r.rare?"（超レア！）":"")+"\nバリュー："+r.value[0]+"\n宣言："+r.declaration[1]+"\nイベント："+clip(caps[2],2)+"\n過去イベント："+clip(caps[1],1)+"\nアドカレ記事："+clip(caps[3],3)+"\n登壇資料："+clip(caps[0],0)+"\n#tamadev";
+// バージョン付きの公開データIDだけをURLに含める。任意の文字列やURLを画面に表示しない。
+const SHARE_BASE="https://tamadev.jp/omikuji/";
+function resultId(value){
+ let hash=2166136261;
+ for(let i=0;i<value.length;i++){hash^=value.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ return (hash>>>0).toString(36);
+}
+function resultToken(r,past,future,date){
+ return ["v1",date.replaceAll("-",""),resultId(r.fortune[0]),resultId(r.city),
+  r.rare?"r":resultId(r.action[0]),resultId(r.value[0]),resultId(r.declaration[0]),
+  past?past.date.replaceAll("-",""):"-",future?future.date.replaceAll("-",""):"-",
+  r.advent[0],resultId(r.talk.materialUrl)].join(".");
+}
+function sharedUrl(r,past,future,date){
+ const url=new URL(SHARE_BASE);
+ url.searchParams.set("result",resultToken(r,past,future,date));
+ return url.href;
+}
+function parseSharedResult(token){
+ if(typeof token!=="string"||token.length>140||!/^v1\.[0-9]{8}\.[a-z0-9.\-]+$/.test(token))return null;
+ const p=token.split(".");
+ if(p.length!==11)return null;
+ const date=p[1].replace(/^(\d{4})(\d{2})(\d{2})$/,"$1-$2-$3");
+ const time=new Date(date+"T00:00:00Z");
+ if(!Number.isFinite(time.valueOf())||time.toISOString().slice(0,10)!==date)return null;
+ const find=(list,id,key)=>{const matches=list.filter(x=>resultId(key(x))===id);return matches.length===1?matches[0]:null;};
+ const fortune=find(FORTUNES,p[2],x=>x[0]),city=find(CITIES,p[3],x=>x);
+ const rare=p[4]==="r",action=rare?CORE:find(ACTIONS,p[4],x=>x[0]);
+ const value=find(VALUES,p[5],x=>x[0]),declaration=find(DECLARATIONS,p[6],x=>x[0]);
+ const eventFor=(id)=>{const matches=events.filter(e=>e.date.replaceAll("-","")===id);return matches.length===1?matches[0]:null;};
+ const past=p[7]==="-"?null:eventFor(p[7]),future=p[8]==="-"?null:eventFor(p[8]);
+ const advent=ADVENT_ARTICLES.find(a=>String(a[0])===p[9]);
+ const talk=find(talks,p[10],x=>x.materialUrl);
+ if(!fortune||!city||!action||!value||!declaration||!advent||!talk||talk.eventDate>=date)return null;
+ if((p[7]!=="-"&&(!past||past.date>=date))||(p[8]!=="-"&&(!future||future.date<date)))return null;
+ return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future,date};
+}
+function shareText(r,past,future,date=todayJst()){
+ const lines=[
+  "🎍 多摩.devおみくじ"+date.slice(0,4)+"："+r.fortune[0]+"！",
+  "ラッキー多摩："+cityWithRegion(r.city),
+  "ラッキーアクション："+r.action[0]+(r.rare?"（超レア！）":"")
+ ];
+ if(future){
+  const eventLine="ラッキーイベント："+future.name.replace(/^多摩\.dev\s+(?=#)/,"");
+  // 既存イベント名は省略しない。将来極端に長い名前が登録された場合だけ結果ページへ案内する。
+  const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
+  if(weight([...lines,eventLine,"あなたも引いてみよう！","#tamadev"].join("\n"))<=250)lines.push(eventLine);
  }
- const weight=s=>Array.from(s).reduce((a,c)=>a+(c.codePointAt(0)<=127?1:2),0);
- let s=render();
- while(weight(s)>250&&limits.some(x=>x>4)){
-  const lengths=limits.map((v,i)=>Math.min(v,caps[i].length));
-  let idx=lengths.indexOf(Math.max(...lengths));
-  if(limits[idx]<=4)idx=limits.findIndex(x=>x>4);
-  limits[idx]=Math.min(limits[idx]-1,Math.max(4,lengths[idx]-1));s=render();
- }
- return s;
+ return [...lines,"あなたも引いてみよう！","#tamadev"].join("\n");
 }
 // 多摩.dev connpassの公開イベント一覧・詳細に掲載された画像。未発表イベントは画像なし。
 const EVENT_PHOTOS={"20260226":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260424":"https://media.connpass.com/thumbs/5c/2e/5c2e070e65e33bc8f7dace83e757af4d.png","20260517":"https://media.connpass.com/thumbs/01/ad/01ad7e767a7b838e382f2a854303252f.png","20260612":"https://media.connpass.com/thumbs/6c/45/6c45b07105135e89a0db1d574b0e40e8.png","20260718":"https://media.connpass.com/thumbs/2c/12/2c12de335e7228753591acfcf9355a30.png","20260807":"https://media.connpass.com/thumbs/e1/a5/e1a513c56acf20c2bcf07438fd821be2.png","20260919":"https://media.connpass.com/thumbs/80/7b/807b7a3f557c2961cfcabb6a3256b328.png","20261016":"https://media.connpass.com/thumbs/8c/71/8c7168d78493b79d6dd59321a90c0f34.png","20261107":"https://media.connpass.com/thumbs/dd/05/dd050aee3e0ce9e03306bd241e095035.png","20261124":"https://media.connpass.com/thumbs/9d/91/9d91f367ff6c6b72e157098b4b815dfe.png","20261213":"https://media.connpass.com/thumbs/64/44/6444cdb65f88f25eb9428e0e152a61e4.png","20261226":"https://media.connpass.com/thumbs/1b/ce/1bced4942575f8afeb0ecf9ce4600614.png","20270115":"https://media.connpass.com/thumbs/ca/f4/caf4c74261562cb857cc74a4ebedd777.png","20270123":"https://media.connpass.com/thumbs/5a/38/5a386eaad0ba1adef5e83e1e1a706f3b.png","20270210":"https://media.connpass.com/thumbs/34/8c/348c239337cf2ecb2ea07faec0d87a7c.png"};
@@ -346,9 +377,9 @@ function drawFortune(talks,rng=Math.random){
 const $=id=>document.getElementById(id);
 let talks=[],events=[],dataUnavailable=false;
 const RESULT_KEY="tamadev.omikuji.result.v1";
-function saveResult(r,past,future){
+function saveResult(r,past,future,date=todayJst()){
  // 同じタブ内だけで保存する。取得時刻や個人情報を送信しない。
- try{sessionStorage.setItem(RESULT_KEY,JSON.stringify({date:todayJst(),r,past,future}));}catch{}
+ try{sessionStorage.setItem(RESULT_KEY,JSON.stringify({date,r,past,future}));}catch{}
 }
 function loadResult(){
  try{
@@ -363,7 +394,7 @@ function loadResult(){
   const findEvent=e=>e?(events.find(x=>x.url===e.url)||(dataUnavailable?eligibleEvents([e])[0]:null)):null;
   const past=findEvent(saved.past),future=findEvent(saved.future);
   if((saved.past&&(!past||past.date>=saved.date))||(saved.future&&(!future||future.date<saved.date)))return null;
-  return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future};
+  return {r:{fortune,city,rare,action,talk,value,declaration,advent},past,future,date:saved.date};
  }catch{return null;}
 }
 async function init(){
@@ -384,11 +415,23 @@ async function init(){
  if(!events.length)events=eligibleEvents(FALLBACK_EVENTS);
  $("draw").disabled=!talks.length;
  if(!talks.length){$("status").hidden=false;$("status").textContent="登壇資料を読み込めませんでした。ページを再読み込みしてください。";}
+ const token=new URL(location.href).searchParams.get("result");
+ if(token!==null){
+  const shared=parseSharedResult(token);
+  if(shared){
+   renderResult(shared.r,shared.past,shared.future,false,shared.date,true);
+   return;
+  }
+  $("status").hidden=false;
+  $("status").textContent="共有された結果を読み込めませんでした。新しくおみくじを引いてみましょう。";
+  return;
+ }
  const previous=loadResult();
- if(previous)renderResult(previous.r,previous.past,previous.future,false);
+ if(previous)renderResult(previous.r,previous.past,previous.future,false,previous.date);
 }
 let drawing=false;
-function renderResult(r,past,future,animate){
+function renderResult(r,past,future,animate,date=todayJst(),shared=false){
+ $("resultCaption").textContent=shared?"シェアされたおみくじ（"+date.replaceAll("-","/")+"）":"あなたの運勢";
  $("fortune").textContent=r.fortune[0];
  $("message").textContent=r.fortune[1];
  $("city").textContent=cityWithRegion(r.city);
@@ -409,13 +452,14 @@ function renderResult(r,past,future,animate){
  if(adventPhoto){adventImage.src=adventPhoto;adventImage.hidden=false;}
  renderEvent("pastEvent","pastDate",past);
  renderEvent("futureEvent","futureDate",future,true);
- const message=shareText(r,past,future);
- const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url","https://tamadev.jp/omikuji/");
+ const message=shareText(r,past,future,date);
+ const intent=new URL("https://twitter.com/intent/tweet");intent.searchParams.set("text",message);intent.searchParams.set("url",sharedUrl(r,past,future,date));
  $("share").href=intent.href;
  $("drawing").hidden=true;
  $("result").hidden=false;
  if(animate)$("result").classList.add("reveal");
- $("draw").textContent="もう一度引く";
+ $("draw").textContent=shared?"自分も引く":"もう一度引く";
+ $("drawAgain").textContent=shared?"自分も引く":"もう一度引く";
  $("draw").disabled=!talks.length;
  $("drawAgain").disabled=!talks.length;
  drawing=false;
@@ -435,12 +479,22 @@ function startDraw(){
  $("drawing").scrollIntoView({block:"nearest"});
  setTimeout(()=>$("drawingText").textContent="もうすぐ出るかも…？",1050);
  setTimeout(()=>{
-  const r=drawFortune(talks);
-  const current=groupEvents(events);
+  const date=todayJst(),r=drawFortune(talks);
+  const current=groupEvents(events,date);
   const past=current.past.length?pick(current.past):null;
   const future=pickFuture(current.future);
-  saveResult(r,past,future);
-  renderResult(r,past,future,true);
+  // 共有URLから自分の抽選へ切り替える。共有結果は自分の保存済み結果に上書きしない。
+  try{
+   const url=new URL(location.href);
+   if(url.searchParams.has("result")){
+    url.searchParams.delete("result");
+    history.replaceState(history.state,"",url.href);
+    if(!dataUnavailable)$("status").hidden=true;
+    else $("status").textContent="登壇資料の一部から引けます。";
+   }
+  }catch{}
+  saveResult(r,past,future,date);
+  renderResult(r,past,future,true,date);
  },2050);
 }
 $("draw").addEventListener("click",startDraw);
