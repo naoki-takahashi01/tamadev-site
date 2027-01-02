@@ -43,13 +43,13 @@ const TRAINING={
  '2026-11-07':{skill:'leaf',width:710,tip:'巻物で木の葉アタックを覚え、離れた的を撃とう。',gates:[{x:475,kind:'leaf'}]}
 };
 const BOSS_SPECS={
- '2026-02-26':{kind:'pigeon',name:'大鳩',hp:1,w:76,h:66,speed:320,wind:.92,stun:1.8,charge:.85,call:'大鳩が空から飛び込んでくる！'},
- '2026-04-24':{kind:'monkey',name:'サル',hp:2,w:70,h:74,speed:315,wind:.9,stun:1.7,charge:.88,call:'サルが飛び跳ねてくる！'},
- '2026-06-12':{kind:'deer',name:'シカ',hp:2,w:84,h:92,speed:395,wind:1,stun:1.65,charge:.68,call:'シカが駆け抜けるぞ！'},
- '2026-08-07':{kind:'boar',name:'イノシシ',hp:2,w:92,h:63,speed:420,wind:1.12,stun:1.8,charge:.68,call:'イノシシの猛突進！'},
- '2026-10-16':{kind:'bear',name:'熊',hp:2,w:84,h:91,speed:355,wind:.96,stun:1.55,charge:.86,call:'熊が突進の構え！'},
- '2026-12-13':{kind:'greatbear',name:'大熊',hp:3,w:103,h:108,speed:390,wind:.84,stun:1.4,charge:.82,call:'大熊の猛突進をかわそう！'},
- '2026-12-26':{kind:'soba',name:'蕎麦打ち大魔神',hp:3,w:96,h:99,speed:330,wind:.92,stun:1.6,charge:.9,call:'蕎麦打ち大魔神、麺棒を構えた！'}
+ '2026-02-26':{kind:'pigeon',name:'大鳩',hp:2,w:76,h:66,speed:320,wind:.92,stun:1.8,charge:.85,call:'大鳩が空から飛び込んでくる！'},
+ '2026-04-24':{kind:'monkey',name:'サル',hp:3,w:70,h:74,speed:315,wind:.9,stun:1.7,charge:.88,call:'サルが飛び跳ねてくる！'},
+ '2026-06-12':{kind:'deer',name:'シカ',hp:4,w:84,h:92,speed:395,wind:1,stun:1.65,charge:.68,call:'シカが駆け抜けるぞ！'},
+ '2026-08-07':{kind:'boar',name:'イノシシ',hp:5,w:92,h:63,speed:420,wind:1.12,stun:1.8,charge:.68,call:'イノシシの猛突進！'},
+ '2026-10-16':{kind:'bear',name:'熊',hp:6,w:84,h:91,speed:355,wind:.96,stun:1.55,charge:.86,call:'熊が突進の構え！'},
+ '2026-12-13':{kind:'greatbear',name:'大熊',hp:7,w:103,h:108,speed:390,wind:.84,stun:1.4,charge:.82,call:'大熊の猛突進をかわそう！'},
+ '2026-12-26':{kind:'soba',name:'蕎麦打ち大魔神',hp:8,w:96,h:99,speed:330,wind:.92,stun:1.6,charge:.9,call:'蕎麦打ち大魔神、麺棒を構えた！'}
 };
 function normalizeSkills(v){return [...new Set((Array.isArray(v)?v:[]).filter(k=>Object.hasOwn(SKILL_NAMES,k)))];}
 function hasSkill(w,k){return w.skills.includes(k);}
@@ -209,7 +209,7 @@ function updateBoss(world,dt,oldX=world.player.x){
   if(b.phase==='recover'&&b.retreatX!==null){const delta=b.retreatX-b.x;b.x+=Math.sign(delta)*Math.min(Math.abs(delta),150*dt);}
   if(b.phase==='reposition'){const dx=b.resetX-b.x;b.x+=Math.sign(dx)*Math.min(Math.abs(dx),205*dt);if(Math.abs(b.resetX-b.x)<.1)launchBossMove(world,b);}
   if(b.phase==='charge'){
-   const m=BOSS_MOVES[b.move],progress=clampEngine(1-b.timer/m.time),fury=1+(b.hpMax-b.hp)*.07;
+   const m=BOSS_MOVES[b.move],progress=clampEngine(1-b.timer/m.time),fury=1+Math.min(.24,(b.hpMax-b.hp)*.055);
    let speed=0;
    if(b.move==='pigeon')speed=200+190*progress;
    else if(b.move==='monkey')speed=185+(Math.abs(Math.sin(progress*Math.PI*2))*95);
@@ -574,7 +574,7 @@ function mascot(){const p=world.player,reacting=world.time<p.reactionUntil,kind=
  if(kind){if(kind==='hurt')ellipse(p.x+p.w/2-16*p.dir,p.y-4,3.5,6,'#86c9d9');if(kind==='happy')star(p.x+p.w/2-23*p.dir,p.y-10,6,'#efcf72');}
 }
 function draw(){background();ctx.save();const shake=!calmMotion.matches&&world.time<world.shakeUntil?Math.sin(world.time*95)*2.5:0;ctx.translate(-camera+shake,0);for(const q of world.solids)if(q.x+q.w>=camera&&q.x<=camera+canvas.width)groundBlock(q);for(const d of world.devices)if(d.x+d.w>=camera-100&&d.x<=camera+canvas.width+100)deviceDraw(d);for(const h of world.hazards)if(h.x+h.w>=camera&&h.x<=camera+canvas.width)hazardDraw(h);if(world.training){scrollDraw(world.training.scroll);for(const gate of world.training.gates)gateDraw(gate);}for(const q of world.projectiles)projectileDraw(q);for(const q of world.bossShots){if(q.kind==='pin'){hazardDraw({...q,kind:'soba',active:true,min:q.x-q.vx*(1.8-q.life)});}else{poly([[q.x,q.y+q.h],[q.x+q.w*.24,q.y+3],[q.x+q.w*.56,q.y+q.h*.45],[q.x+q.w*.8,q.y],[q.x+q.w,q.y+q.h]],'#d7ab71');line(q.x,FLOOR-1,q.x+q.w,FLOOR-1,'#b78b56',3);}}if(world.boss&&world.boss.x+world.boss.w>=camera-100&&world.boss.x<=camera+canvas.width+100)bossDraw(world.boss);for(const h of world.heals)healDraw(h);for(const g of world.gems)gemDraw(g);for(const e of world.enemies)enemyDraw(e);parentDraw(world.stage.parent);if(world.stage.checkpoint!==null)flag(world.stage.checkpoint,world.checkpoint);goal();mascot();effectDraw();ctx.restore();round(12,12,110,27,9,'#fffdf4cc');ctx.font='bold 13px system-ui,sans-serif';ctx.fillStyle='#315440';ctx.fillText(world.index===BONUS_INDEX?'蕎麦打ち BONUS':world.stage.place+' ／ '+(world.index+1),19,30);
- if(world.boss?.active&&!world.boss.defeated){const b=world.boss,x=canvas.width-151;round(x,12,139,35,7,'#fffdf0eb');ctx.save();ctx.font='bold 12px "Noto Sans CJK JP",system-ui';ctx.fillStyle='#4b5f4b';ctx.fillText(b.name,x+9,26);for(let i=0;i<b.hpMax;i++)round(x+10+i*25,31,20,7,3,i<b.hp?'#c98668':'#dfdacd');ctx.restore();}
+ if(world.boss?.active&&!world.boss.defeated){const b=world.boss,x=canvas.width-151;round(x,12,139,35,7,'#fffdf0eb');ctx.save();ctx.font='bold 12px "Noto Sans CJK JP",system-ui';ctx.fillStyle='#4b5f4b';ctx.fillText(b.name,x+9,26);const cell=Math.min(25,119/b.hpMax),barWidth=cell-3;for(let i=0;i<b.hpMax;i++)round(x+10+i*cell,31,barWidth,7,Math.min(3,barWidth/2),i<b.hp?'#c98668':'#dfdacd');ctx.restore();}
 }
 function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(mode==='playing'){if(hitFreeze>0){hitFreeze=Math.max(0,hitFreeze-dt);draw();requestAnimationFrame(frame);return;}acc+=dt;let n=0;while(acc>=STEP&&n++<6&&mode==='playing'){step(world,input());if(world.events.includes('learn')){skills=normalizeSkills(world.skills);persist();}if(world.events.includes('comment'))announce(world.comment);if(world.events.includes('hit')){clearInput();announce(world.comment+' 残りの元気 '+world.hearts);camera=Math.max(0,Math.min(world.stage.length-canvas.width,world.player.x-canvas.width*.33));}if(world.events.includes('attackHit')&&!calmMotion.matches)hitFreeze=.055;if(world.picked?.length){let changed=false;for(const item of world.picked){const k=world.stage.id+'|'+item.id;if(!collected.has(k)){collected.add(k);changed=true;toast(item);}}if(changed){persist();renderCollection();}}acc-=STEP;if(world.events.includes('parentGreeting'))parentGreeting();handleEnd();if(hitFreeze>0){acc=0;break;}}const target=Math.max(0,Math.min(world.stage.length-canvas.width,world.player.x-canvas.width*.33));camera+=(target-camera)*Math.min(1,dt*10);hud();}else acc=0;draw();requestAnimationFrame(frame);}
 ready(stageIndex);renderCollection();resize();hud();requestAnimationFrame(frame);
