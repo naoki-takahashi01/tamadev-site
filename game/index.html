@@ -96,7 +96,7 @@ const mainClearCount=clears=>STAGES.filter((s,i)=>i!==BONUS_INDEX&&clears.has(s.
 const stageLabel=index=>index===BONUS_INDEX?'BONUS STAGE':(index===FINAL_INDEX?'FINAL ':STAGES[index]?.training?'TRAIN ':STAGES[index]?.shortCourse?'SHORT ':'STAGE ')+String(index+1).padStart(2,'0')+' / '+String(MAIN_STAGE_COUNT).padStart(2,'0');
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
 function createWorld(index=0,score=0,hearts=MAX_HEARTS,knownSkills=[]){
- const s=STAGES[index];return {index,stage:s,score,hearts,time:0,status:'playing',parentMet:false,checkpoint:false,checkpointX:70,player:{x:70,y:FLOOR-48,w:40,h:48,vx:0,vy:0,grounded:true,coyote:.1,jumpBuffer:0,dir:1,immune:0,support:-1,doubleUsed:false,dashTime:0,dashCooldown:0,knockTime:0,knockDir:0,leafCooldown:0,attack:'',attackTime:0,cooldown:0,respawnLock:0,reaction:'',reactionUntil:0},skills:normalizeSkills(knownSkills),training:s.training?{skill:s.training.skill,scroll:{x:123,y:FLOOR-49,w:30,h:39,taken:false},gates:s.training.gates.map(g=>({...g,w:g.w||34,y:g.kind==='double'?FLOOR-185:FLOOR-170,h:g.kind==='double'?185:170,done:false}))}:null,boss:s.boss?{...s.boss,y:FLOOR-s.boss.h,phase:'waiting',timer:0,hitUntil:0,retreatX:null,cycle:0,move:'',fired:false,dir:-1,defeated:false,active:false}:null,projectiles:[],bossShots:[],heals:s.heals.map(x=>({x:x-17,y:FLOOR-40,w:34,h:34,taken:false})),fx:[],flyers:[],flash:null,comment:'',commentUntil:0,shakeUntil:0,devices:s.devices.map((d,i)=>({...d,id:i,active:true,sinkAt:null,recoverAt:null,dx:0})),hazards:s.hazards.map(h=>({...h,x:h.min,y:FLOOR-h.h,active:true})),solids:[...s.ground.map(([a,b])=>({x:a,y:FLOOR,w:b-a,h:H-FLOOR,ground:true})),...s.platforms.map(([x,y,w])=>({x,y,w,h:18,ground:false})),...(s.training?.gates||[]).filter(g=>g.kind==='double').map(g=>({x:g.x,y:FLOOR-185,w:g.w||100,h:18,ground:false,trainingGate:true}))],gems:s.gems.map(([x,y,item])=>({x:x-15,y:y-14,w:30,h:28,taken:false,item})),enemies:s.enemies.map(([min,max,x],i)=>({x,y:FLOOR-30,w:33,h:30,min,max,dir:i%2?-1:1,active:true})),events:[]};
+ const s=STAGES[index];return {index,stage:s,score,hearts,time:0,status:'playing',parentMet:false,checkpoint:false,checkpointX:70,player:{x:70,y:FLOOR-48,w:40,h:48,vx:0,vy:0,grounded:true,coyote:.1,jumpBuffer:0,dir:1,immune:0,support:-1,doubleUsed:false,dashTime:0,dashCooldown:0,knockTime:0,knockDir:0,leafCooldown:0,attack:'',attackTime:0,cooldown:0,respawnLock:0,reaction:'',reactionUntil:0},skills:normalizeSkills(knownSkills),training:s.training?{skill:s.training.skill,scroll:{x:123,y:FLOOR-49,w:30,h:39,taken:false},gates:s.training.gates.map(g=>({...g,w:g.w||34,y:g.kind==='double'?FLOOR-185:FLOOR-170,h:g.kind==='double'?185:170,done:false}))}:null,boss:s.boss?{...s.boss,y:FLOOR-s.boss.h,phase:'waiting',timer:0,hitUntil:0,retreatX:null,resetX:null,cycle:0,move:'',fired:false,dir:-1,defeated:false,active:false}:null,projectiles:[],bossShots:[],heals:s.heals.map(x=>({x:x-17,y:FLOOR-40,w:34,h:34,taken:false})),fx:[],flyers:[],flash:null,comment:'',commentUntil:0,shakeUntil:0,devices:s.devices.map((d,i)=>({...d,id:i,active:true,sinkAt:null,recoverAt:null,dx:0})),hazards:s.hazards.map(h=>({...h,x:h.min,y:FLOOR-h.h,active:true})),solids:[...s.ground.map(([a,b])=>({x:a,y:FLOOR,w:b-a,h:H-FLOOR,ground:true})),...s.platforms.map(([x,y,w])=>({x,y,w,h:18,ground:false})),...(s.training?.gates||[]).filter(g=>g.kind==='double').map(g=>({x:g.x,y:FLOOR-185,w:g.w||100,h:18,ground:false,trainingGate:true}))],gems:s.gems.map(([x,y,item])=>({x:x-15,y:y-14,w:30,h:28,taken:false,item})),enemies:s.enemies.map(([min,max,x],i)=>({x,y:FLOOR-30,w:33,h:30,min,max,dir:i%2?-1:1,active:true})),events:[]};
 }
 // Action feedback is game state, so pause/retry cannot leave stale effects behind.
 const COMMENTARY={
@@ -192,16 +192,22 @@ const BOSS_MOVES={
  soba:{name:'麺棒転がし',time:1.30,wind:.92,advice:'麺棒が転がってくる！ 飛び越えよう。'}
 };
 function bossMove(b){return b.kind==='greatbear'&&b.cycle%2===1?'greatrush':b.kind;}
-function startBossWind(world,b,first=false){b.move=bossMove(b);b.phase='windup';b.timer=BOSS_MOVES[b.move].wind+(first?.18:0);b.fired=false;b.retreatX=null;b.dir=bossDir(b,world.player);if(!first)comment(world,BOSS_MOVES[b.move].advice,1.4);}
+function launchBossMove(world,b){b.phase='charge';b.timer=BOSS_MOVES[b.move].time;b.dir=bossDir(b,world.player);b.resetX=null;comment(world,BOSS_MOVES[b.move].advice,1.4);}
+function prepareBossMove(world,b){b.move=bossMove(b);b.fired=false;b.retreatX=null;b.resetX=null;b.dir=bossDir(b,world.player);
+ const rushing=['pigeon','monkey','deer','boar','greatrush','bear'].includes(b.move),runway=b.dir<0?b.x-b.min:b.max-b.x;
+ // A boss at the edge must first step back into the arena, not charge against the clamp.
+ if(rushing&&runway<110){b.phase='reposition';b.resetX=(b.min+b.max)/2;b.dir=b.resetX<b.x?-1:1;return;}
+ launchBossMove(world,b);
+}
 function bossShot(world,b,kind,dir){const w=kind==='wave'?44:52,h=kind==='wave'?20:30;world.bossShots.push({kind,x:b.x+b.w/2+dir*(b.w/2+3)-(dir<0?w:0),y:FLOOR-h,w,h,vx:dir*(kind==='wave'?330:300),life:1.8,dir});}
 function stepBossShots(world,dt){const p=world.player;for(const q of world.bossShots){q.x+=q.vx*dt;q.life-=dt;if(q.life<=0)continue;const box=attackBox(p);if(box&&hit(box,q)){q.life=0;bonk(world,q.x+q.w/2,q.y+q.h/2);continue;}if(!p.immune&&hit(p,q)){world.boss.phase='recover';world.boss.timer=1.1;world.boss.retreatX=null;respawn(world,q.kind==='wave'?'大熊の衝撃波にぶつかった！':'麺棒に巻き込まれた！');return true;}}world.bossShots=world.bossShots.filter(q=>q.life>0);return false;}
 function updateBoss(world,dt,oldX=world.player.x){
  const b=world.boss,p=world.player;if(!b||b.defeated)return false;
- if(!b.active){if(p.x+p.w<b.arenaStart-25)return false;b.active=true;startBossWind(world,b,true);world.checkpoint=true;world.checkpointX=b.arenaStart-65;comment(world,b.name+'が現れた！',2.2);}
+ if(!b.active){if(p.x+p.w<b.arenaStart-25)return false;b.active=true;prepareBossMove(world,b);world.checkpoint=true;world.checkpointX=b.arenaStart-65;comment(world,BOSS_MOVES[b.move].advice,1.6);}
  else{
   b.timer-=dt;
   if(b.phase==='recover'&&b.retreatX!==null){const delta=b.retreatX-b.x;b.x+=Math.sign(delta)*Math.min(Math.abs(delta),150*dt);}
-  if(b.phase==='windup'&&b.timer<=0){b.phase='charge';b.timer=BOSS_MOVES[b.move].time;b.dir=bossDir(b,p);}
+  if(b.phase==='reposition'){const dx=b.resetX-b.x;b.x+=Math.sign(dx)*Math.min(Math.abs(dx),205*dt);if(Math.abs(b.resetX-b.x)<.1)launchBossMove(world,b);}
   if(b.phase==='charge'){
    const m=BOSS_MOVES[b.move],progress=clampEngine(1-b.timer/m.time),fury=1+(b.hpMax-b.hp)*.07;
    let speed=0;
@@ -217,10 +223,9 @@ function updateBoss(world,dt,oldX=world.player.x){
    if(!b.fired&&b.move==='soba'&&progress>=.37){b.fired=true;bossShot(world,b,'pin',b.dir);}
    if(b.timer<=0){b.phase='stunned';b.timer=b.stun;comment(world,'bossChance',b.stun);}
   }
-  if((b.phase==='stunned'||b.phase==='recover')&&b.timer<=0){b.cycle++;startBossWind(world,b);}
+  if((b.phase==='stunned'||b.phase==='recover')&&b.timer<=0){b.cycle++;prepareBossMove(world,b);}
  }
  let rise=0;
- if(b.phase==='windup'&&b.move==='pigeon')rise=30;
  if(b.phase==='charge'){const t=clampEngine(1-b.timer/BOSS_MOVES[b.move].time);if(b.move==='pigeon')rise=95*Math.sin(Math.PI*t)*Math.max(.35,1-t*.7);if(b.move==='monkey')rise=65*Math.abs(Math.sin(Math.PI*2*t));if(b.move==='deer')rise=108*Math.sin(Math.PI*t);if(b.move==='greatbear')rise=t<.38?82*Math.sin(Math.PI*t/.38):0;}
  b.y=FLOOR-b.h-rise;
  const box=attackBox(p),target={x:b.x-6,y:b.y-6,w:b.w+12,h:b.h+12};
@@ -500,7 +505,7 @@ function bossDraw(b){
  if(!b)return;
  const cx=b.x+b.w/2,cy=b.y+b.h/2,dir=b.dir,weak=b.phase==='stunned',done=b.defeated;
  ellipse(cx,FLOOR-2,b.w*.55,7,'#3c543e45');ctx.save();ctx.translate(cx,cy);ctx.scale(dir*b.w/92,b.h/92);if(done){ctx.globalAlpha=.32;ctx.translate(0,10);ctx.rotate(-.07);}
- const wobble=b.phase==='windup'?Math.sin(world.time*21)*1.4:0;ctx.translate(wobble,0);if(!done&&world.time<b.hitUntil&&Math.floor(world.time*18)%2)ctx.globalAlpha=.45;
+ if(b.phase==='reposition'&&!done)ctx.translate(0,Math.sin(world.time*14)*1.2);if(!done&&world.time<b.hitUntil&&Math.floor(world.time*18)%2)ctx.globalAlpha=.45;
  if(b.kind==='pigeon'){ellipse(-8,13,35,25,'#9ea4aa');ellipse(-18,12,23,16,'#748999');poly([[-35,8],[-49,26],[-25,29]],'#7b8f9d');ellipse(18,-13,23,23,'#b7b9bc');ellipse(10,1,15,22,'#8aa5a2');ellipse(29,-13,7,7,'#f4dfb3');animalEye(30,-13);poly([[38,-12],[51,-6],[38,-2]],'#cfad78');line(-10,34,-10,43,'#b27b68',3);line(15,34,15,43,'#b27b68',3);}
  else if(b.kind==='monkey'){ctx.strokeStyle='#8b6548';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-21,20);ctx.bezierCurveTo(-65,35,-62,-17,-35,-14);ctx.stroke();ellipse(-4,18,24,27,'#94714c');ellipse(-25,-13,11,14,'#b68d61');ellipse(27,-15,12,14,'#b68d61');ellipse(0,-12,30,31,'#916b47');ellipse(6,-10,23,23,'#e1b990');ellipse(10,3,16,11,'#e8c5a0');animalEye(-1,-13);animalEye(17,-13);line(8,7,15,7,'#7a5340',2);ellipse(-14,37,15,8,'#7e5e45');ellipse(17,37,14,8,'#7e5e45');}
  else if(b.kind==='deer'){ellipse(-10,13,34,21,'#b58c60');round(-24,20,9,24,3,'#8e704f');round(8,20,9,24,3,'#8e704f');ellipse(22,-9,20,27,'#c39a69');ellipse(33,-15,20,16,'#d3ad7c');ellipse(24,-39,8,14,'#c59a6c');ellipse(37,-36,8,14,'#c0986c');for(const x of [20,36]){line(x,-33,x-9,-53,'#806750',4);line(x-9,-53,x-22,-58,'#806750',3);line(x-7,-48,x+3,-58,'#806750',3);}ellipse(46,-10,6,4,'#665746');animalEye(34,-20);for(let i=0;i<5;i++)ellipse(-27+i*8,5+i%2*7,3,2.4,'#f2d9a8');}
@@ -510,7 +515,6 @@ function bossDraw(b){
  if(!done&&b.phase==='charge'&&b.move==='bear'){const t=1-b.timer/BOSS_MOVES.bear.time;if(t>=.48&&t<.87){ellipse(44,17,28,13,'#a58364');for(let i=0;i<3;i++)line(48+i*8,10,54+i*8,18,'#e6cfaa',2);}}
  if(weak){for(let i=0;i<3;i++)star(-22+i*22,-43-Math.sin(world.time*6+i)*4,6,'#f6d77d');}
  if(done){ellipse(-25,-10,5,3,'#e9ab87');ellipse(25,-10,5,3,'#e9ab87');}
- if(b.phase==='windup'&&!done){poly([[41,-37],[47,-37],[45,-17],[43,-17]],'#d7a45f');ellipse(44,-13,3,3,'#d7a45f');}
  ctx.restore();
 }
 function deviceDraw(d){
