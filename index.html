@@ -34,6 +34,18 @@
   <link rel="stylesheet" href="./style.css" />
   <link rel="stylesheet" href="./chat.css" />
   <link rel="icon" href="./favicon.ico" sizes="any">
+  <style>
+    .play-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .play-link{display:flex;align-items:center;gap:12px;min-width:0}
+    .play-link-copy{min-width:0}
+    .play-link-omikuji{background:#fffaf0;border-color:#dbc69b}
+    .play-link-omikuji img{width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+    .play-link-game{background:#f4f8f1;border-color:#b9cdb8}
+    .play-link-game img{width:100px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:7px;flex:0 0 100px}
+    .play-link-game .link-title{word-break:keep-all;overflow-wrap:anywhere}
+    @media(max-width:719px){.play-links{grid-template-columns:minmax(0,1fr);gap:9px}}
+    @media(max-width:360px){.play-link{gap:9px;padding:10px}.play-link-game img{width:84px;flex-basis:84px}}
+  </style>
 </head>
 <body>
   <main class="container">
@@ -47,13 +59,22 @@
         </p>
       </header>
 
-      <a class="link-card" href="/omikuji/" style="display:flex;align-items:center;gap:14px;background:#fffaf0;border-color:#dbc69b;margin-bottom:18px;">
-        <img src="/assets/tamanavi-kagamimochi.webp" alt="" loading="lazy" width="64" height="64" style="object-fit:contain;flex:0 0 64px;">
-        <div>
-          <div class="link-title">🎍 多摩.dev おみくじ</div>
-          <p class="link-desc">ラッキー多摩、アクション、過去の登壇資料を引いてみよう →</p>
-        </div>
-      </a>
+      <div class="play-links" aria-label="多摩.devのお楽しみコンテンツ">
+        <a class="link-card play-link play-link-omikuji" href="/omikuji/">
+          <img src="/assets/tamanavi-kagamimochi.webp" alt="" loading="lazy" width="64" height="64">
+          <div class="play-link-copy">
+            <div class="link-title">🎍 多摩.dev おみくじ</div>
+            <p class="link-desc">ラッキー多摩、アクション、過去の登壇資料を引いてみよう →</p>
+          </div>
+        </a>
+        <a class="link-card play-link play-link-game" href="/game/">
+          <img src="/game/share-card-ponpoko.jpg" alt="" loading="lazy" width="1200" height="630">
+          <div class="play-link-copy">
+            <div class="link-title">越境！<wbr>ぽんぽこ<wbr>多摩.dev道中記</div>
+            <p class="link-desc">多摩の街を冒険して、登壇資料や参加レポートを集めよう →</p>
+          </div>
+        </a>
+      </div>
 
       <!-- 次回開催情報とみんなのアウトプットをPCで2列、スマホで1列に配置 -->
       <div class="event-highlights" aria-label="開催情報・アウトプット企画">
