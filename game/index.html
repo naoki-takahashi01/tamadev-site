@@ -49,8 +49,8 @@ const BOSS_SPECS={
  '2026-06-12':{kind:'deer',name:'シカ',hp:4,w:84,h:92,speed:395,wind:1,stun:1.65,charge:.68,call:'シカが駆け抜けるぞ！'},
  '2026-08-07':{kind:'boar',name:'イノシシ',hp:5,w:92,h:63,speed:420,wind:1.12,stun:1.8,charge:.68,call:'イノシシの猛突進！'},
  '2026-10-16':{kind:'bear',name:'熊',hp:6,w:84,h:91,speed:355,wind:.96,stun:1.55,charge:.86,call:'熊が突進の構え！'},
- '2026-12-13':{kind:'greatbear',name:'大熊',hp:7,w:103,h:108,speed:390,wind:.84,stun:1.4,charge:.82,call:'大熊の猛突進をかわそう！'},
- '2026-12-26':{kind:'soba',name:'蕎麦打ち大魔神',hp:8,w:96,h:99,speed:330,wind:.92,stun:1.6,charge:.9,call:'蕎麦打ち大魔神、麺棒を構えた！'}
+ '2026-12-13':{kind:'greatbear',name:'大熊',hp:7,w:160,h:168,speed:390,wind:.84,stun:1.4,charge:.82,call:'大熊の猛突進をかわそう！'},
+ '2026-12-26':{kind:'soba',name:'蕎麦打ち大魔神',hp:8,w:154,h:160,speed:330,wind:.92,stun:1.6,charge:.9,call:'蕎麦打ち大魔神、麺棒を構えた！'}
 };
 function normalizeSkills(v){return [...new Set((Array.isArray(v)?v:[]).filter(k=>Object.hasOwn(SKILL_NAMES,k)))];}
 function hasSkill(w,k){return w.skills.includes(k);}
@@ -93,7 +93,7 @@ function makeStage(e,index){
  let x=0,boss=null;
  for(let i=0;i<segments;i++){
   const finalArena=!!bossSpec&&i===segments-1;const width=training?training.width:shortCourse?570:450+((i+index)%3)*25+(finalArena?460:0),end=x+width,high=i%2===1?302:314;
-  ground.push([x,end]);platforms.push([x+165,high,125]);if(finalArena)boss={...bossSpec,hpMax:bossSpec.hp,arenaStart:x+430,x:x+670,min:x+490,max:end-150};
+  ground.push([x,end]);platforms.push([x+165,high,125]);if(finalArena)boss={...bossSpec,hpMax:bossSpec.hp,arenaStart:x+430,x:x+670,min:x+490,max:end-Math.max(150,bossSpec.w+45)};
   for(let j=0;j<4;j++){const px=x+104+j*87;slots.push([px,j===1||j===2?high-32:345]);}
   const hazardKind=i===0&&['festival','dice','soba'].includes(theme)?theme:theme==='final'&&[3,8].includes(i)?(i===3?'festival':'dice'):null;
   if(hazardKind){hazards.push({kind:hazardKind,min:x+width-156,max:x+width-64,w:hazardKind==='soba'?64:44,h:hazardKind==='soba'?27:45,phase:i*.7});}
