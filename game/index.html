@@ -32,33 +32,33 @@ const COURSE_HINTS={
 function makeStage(e,index){
  const month=Number(e.date.slice(5,7)),season=month<=2||month===12?'winter':month<=5?'spring':month<=8?'summer':'autumn',count=e.items.length,shortCourse=e.name.includes('ゆるもく会'),segments=shortCourse?1:Math.max(2,Math.ceil(count/4));
  const theme=shortCourse?'short':e.date==='2026-12-13'?'final':e.date==='2026-11-24'?'dice':e.date==='2026-12-26'?'soba':e.place==='聖蹟桜ヶ丘'?'river':e.place==='多摩センター'?'steps':e.place==='立川'?'rail':'festival';
- const ground=[],platforms=[],gems=[],enemies=[],devices=[],hazards=[],markers=[],slots=[];
+ const ground=[],platforms=[],gems=[],enemies=[],devices=[],hazards=[],slots=[];
  let x=0;
  for(let i=0;i<segments;i++){
   const width=shortCourse?570:450+((i+index)%3)*25,end=x+width,high=i%2===1?302:314;
   ground.push([x,end]);platforms.push([x+165,high,125]);
   for(let j=0;j<4;j++){const px=x+104+j*87;slots.push([px,j===1||j===2?high-32:345]);}
   const hazardKind=i===0&&['festival','dice','soba'].includes(theme)?theme:theme==='final'&&[3,8].includes(i)?(i===3?'festival':'dice'):null;
-  if(hazardKind){hazards.push({kind:hazardKind,min:x+width-156,max:x+width-64,w:hazardKind==='soba'?64:44,h:hazardKind==='soba'?27:45,phase:i*.7});markers.push({x:x+width-158,y:248,text:hazardKind==='festival'?'大提灯に注意！':hazardKind==='dice'?'サイコロに注意！':'麺棒に注意！'});}
+  if(hazardKind){hazards.push({kind:hazardKind,min:x+width-156,max:x+width-64,w:hazardKind==='soba'?64:44,h:hazardKind==='soba'?27:45,phase:i*.7});}
   else if(i>0||index%3!==0){enemies.push([x+105,x+165,x+132]);}
   if(i===segments-1){x=end;continue;}
   const gapKind=theme==='final'?({0:'river',2:'steps',5:'rail',7:'river'}[i]||null):i===0&&['river','steps','rail'].includes(theme)?theme:null;
   let gap=102+((i+index)%3)*9;
   if(gapKind==='river'){
    gap=295;devices.push({kind:'stone',x:end+41,y:FLOOR-7,w:78,h:18},{kind:'stone',x:end+176,y:FLOOR-13,w:78,h:18});
-   markers.push({x:end+gap/2,y:236,text:'沈む飛び石'});
+   
   }else if(gapKind==='steps'){
    gap=285;devices.push({kind:'step',x:end+20,y:FLOOR-43,w:68,h:18},{kind:'step',x:end+112,y:FLOOR-89,w:69,h:18},{kind:'step',x:end+205,y:FLOOR-40,w:65,h:18});
-   markers.push({x:end+gap/2,y:220,text:'大階段'});
+   
   }else if(gapKind==='rail'){
    gap=310;devices.push({kind:'rail',x:end+12,y:FLOOR-49,w:118,h:26,min:end+12,max:end+185,period:4.6,phase:0});
-   markers.push({x:end+gap/2,y:235,text:theme==='final'?'移動足場':'モノレールに乗ろう'});
+   
   }
   x=end+gap;
  }
  for(let j=0;j<count;j++){let k=count===1?Math.floor(slots.length/2):Math.round(j*(slots.length-1)/(count-1));const [gx,gy]=slots[k];gems.push([gx,gy,e.items[j]]);}
  const eventLabel=e.name.includes('TechTAMA')?'TechTAMA #6':e.name.match(/多摩\.dev #[0-9.]+/)?.[0]||e.name;
- return {...e,name:e.name,shortName:eventLabel,area:e.place,length:x,ground,platforms,gems,enemies,devices,hazards,markers,theme,hint:COURSE_HINTS[theme],shortCourse,checkpoint:shortCourse?null:ground[Math.floor(segments/2)][0]+55,goal:x-94,season,palette:PALETTES[season]};
+ return {...e,name:e.name,shortName:eventLabel,area:e.place,length:x,ground,platforms,gems,enemies,devices,hazards,theme,hint:COURSE_HINTS[theme],shortCourse,checkpoint:shortCourse?null:ground[Math.floor(segments/2)][0]+55,goal:x-94,season,palette:PALETTES[season]};
 }
 const STAGES=EVENT_DATA.map(makeStage);
 const FINAL_INDEX=STAGES.findIndex(s=>s.date==='2026-12-13'),BONUS_INDEX=STAGES.findIndex(s=>s.date==='2026-12-26'),MAIN_STAGE_COUNT=STAGES.length-1;
@@ -373,7 +373,6 @@ function hazardDraw(h){if(!h.active)return;
  else{round(-30,-10,60,20,10,'#b78956');round(-25,-8,50,5,3,'#e3be88');round(-33,-5,10,10,5,'#957347');round(23,-5,10,10,5,'#957347');}
  ctx.restore();
 }
-function markerDraw(m){const width=Math.min(154,Math.max(86,m.text.length*14+14));sign(m.text,m.x-width/2,m.y,width,'#fff3d9e8','#486a56',12);}
 function gemDraw(g){if(g.taken)return;ctx.save();if(g.known)ctx.globalAlpha=.55;const x=g.x+15,y=g.y+14+Math.sin(world.time*4+g.x*.04)*3;const slide=g.item?.kind==='slide';ellipse(x,y,19,19,slide?'#f9dba477':'#d9f2d777');round(x-13,y-12,26,24,3,slide?'#f4ce79':'#d7ebcf');ctx.strokeStyle=slide?'#8f6934':'#47714c';ctx.lineWidth=2;ctx.strokeRect(x-12,y-11,24,22);if(slide){round(x-8,y-6,16,9,1,'#fff9e0');line(x-5,y+7,x+5,y+7,'#8f6934',2);}else{for(let i=0;i<3;i++)line(x-7,y-5+i*5,x+7,y-5+i*5,'#47714c',2); }ctx.restore();if(g.known){round(x+5,y-18,14,14,4,'#f3f3e5');line(x+8,y-11,x+11,y-8,'#497455',2);line(x+11,y-8,x+16,y-15,'#497455',2);}}
 function enemyDraw(e){if(!e.active)return;ellipse(e.x+16,e.y+e.h-1,18,4,'#3b5b4050');ellipse(e.x+16,e.y+15,15,15,'#bc813d');ellipse(e.x+12,e.y+12,9,10,'#d4984d');ctx.fillStyle='#fff0d4';ellipse(e.x+10,e.y+14,3.5,5,'#fff5da');ellipse(e.x+22,e.y+14,3.5,5,'#fff5da');ellipse(e.x+11,e.y+15,1.4,2.3,'#344336');ellipse(e.x+23,e.y+15,1.4,2.3,'#344336');line(e.x+17,e.y+3,e.x+21,e.y-6,'#56784e',3);ellipse(e.x+25,e.y-4,6,3,'#7bb66d');}
 function flag(x,active){line(x,FLOOR,x,FLOOR-83,'#68553c',5);ctx.fillStyle=active?'#337955':'#d5ad6d';ctx.beginPath();ctx.moveTo(x+3,FLOOR-84);ctx.lineTo(x+49,FLOOR-70);ctx.lineTo(x+3,FLOOR-56);ctx.closePath();ctx.fill();ellipse(x+1,FLOOR-85,5,5,'#f7d77d');ctx.font='bold 12px system-ui,sans-serif';ctx.fillStyle='#fffdf3';ctx.fillText('中継',x+8,FLOOR-66);}
@@ -401,7 +400,7 @@ function mascot(){const p=world.player,reacting=world.time<p.reactionUntil,kind=
  if(p.attack==='spin'&&p.attackTime>0){ctx.strokeStyle='#fce6a3';ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(p.x+p.w/2,p.y+p.h/2,33,26,world.time*7,0,Math.PI*1.45);ctx.stroke();}
  if(kind){if(kind==='hurt')ellipse(p.x+p.w/2-16*p.dir,p.y-4,3.5,6,'#86c9d9');if(kind==='happy')star(p.x+p.w/2-23*p.dir,p.y-10,6,'#efcf72');}
 }
-function draw(){background();ctx.save();const shake=!calmMotion.matches&&world.time<world.shakeUntil?Math.sin(world.time*95)*2.5:0;ctx.translate(-camera+shake,0);for(const q of world.solids)if(q.x+q.w>=camera&&q.x<=camera+canvas.width)groundBlock(q);for(const d of world.devices)if(d.x+d.w>=camera-100&&d.x<=camera+canvas.width+100)deviceDraw(d);for(const m of world.stage.markers)if(m.x>=camera-100&&m.x<=camera+canvas.width+100)markerDraw(m);for(const h of world.hazards)if(h.x+h.w>=camera&&h.x<=camera+canvas.width)hazardDraw(h);for(const g of world.gems)gemDraw(g);for(const e of world.enemies)enemyDraw(e);if(world.stage.checkpoint!==null)flag(world.stage.checkpoint,world.checkpoint);goal();mascot();effectDraw();ctx.restore();round(12,12,110,27,9,'#fffdf4cc');ctx.font='bold 13px system-ui,sans-serif';ctx.fillStyle='#315440';ctx.fillText(world.index===BONUS_INDEX?'蕎麦打ち BONUS':world.stage.place+' ／ '+(world.index+1),19,30);}
+function draw(){background();ctx.save();const shake=!calmMotion.matches&&world.time<world.shakeUntil?Math.sin(world.time*95)*2.5:0;ctx.translate(-camera+shake,0);for(const q of world.solids)if(q.x+q.w>=camera&&q.x<=camera+canvas.width)groundBlock(q);for(const d of world.devices)if(d.x+d.w>=camera-100&&d.x<=camera+canvas.width+100)deviceDraw(d);for(const h of world.hazards)if(h.x+h.w>=camera&&h.x<=camera+canvas.width)hazardDraw(h);for(const g of world.gems)gemDraw(g);for(const e of world.enemies)enemyDraw(e);if(world.stage.checkpoint!==null)flag(world.stage.checkpoint,world.checkpoint);goal();mascot();effectDraw();ctx.restore();round(12,12,110,27,9,'#fffdf4cc');ctx.font='bold 13px system-ui,sans-serif';ctx.fillStyle='#315440';ctx.fillText(world.index===BONUS_INDEX?'蕎麦打ち BONUS':world.stage.place+' ／ '+(world.index+1),19,30);}
 function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(mode==='playing'){if(hitFreeze>0){hitFreeze=Math.max(0,hitFreeze-dt);draw();requestAnimationFrame(frame);return;}acc+=dt;let n=0;while(acc>=STEP&&n++<6&&mode==='playing'){step(world,input());if(world.events.includes('comment'))announce(world.comment);if(world.events.includes('hit')){clearInput();announce(world.comment+' 残りの元気 '+world.hearts);camera=Math.max(0,Math.min(world.stage.length-canvas.width,world.player.x-canvas.width*.33));}if(world.events.includes('attackHit')&&!calmMotion.matches)hitFreeze=.055;if(world.picked?.length){let changed=false;for(const item of world.picked){const k=world.stage.id+'|'+item.id;if(!collected.has(k)){collected.add(k);changed=true;toast(item);}}if(changed){persist();renderCollection();}}acc-=STEP;handleEnd();if(hitFreeze>0){acc=0;break;}}const target=Math.max(0,Math.min(world.stage.length-canvas.width,world.player.x-canvas.width*.33));camera+=(target-camera)*Math.min(1,dt*10);hud();}else acc=0;draw();requestAnimationFrame(frame);}
 ready(stageIndex);renderCollection();resize();hud();requestAnimationFrame(frame);
 </script></body></html>
